@@ -13,9 +13,10 @@ define bfloat @test_prdx_fmla(<1 x bfloat> %acc, <1 x bfloat> %in) {
 ; CHECK-NEXT:    pslld $16, %xmm0
 ; CHECK-NEXT:    addss %xmm1, %xmm0
 ; CHECK-NEXT:    movd %xmm0, %eax
+; CHECK-NEXT:    xorl %ecx, %ecx
 ; CHECK-NEXT:    btl $16, %eax
-; CHECK-NEXT:    movl %eax, %ecx
 ; CHECK-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; CHECK-NEXT:    addl %eax, %ecx
 ; CHECK-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; CHECK-NEXT:    ucomiss %xmm0, %xmm0
 ; CHECK-NEXT:    cmovnpl %ecx, %eax
@@ -43,22 +44,38 @@ define i32 @test_prdx_mla(<1 x i32> %acc, <1 x i32> %in) {
 define bfloat @test_prdx_fmla_wide_input(<1 x bfloat> %acc, <8 x bfloat> %in) {
 ; CHECK-LABEL: test_prdx_fmla_wide_input:
 ; CHECK:       # %bb.0:
-; CHECK-NEXT:    pextrw $7, %xmm1, %eax
-; CHECK-NEXT:    pextrw $6, %xmm1, %ecx
-; CHECK-NEXT:    pextrw $5, %xmm1, %edx
-; CHECK-NEXT:    pextrw $3, %xmm1, %esi
-; CHECK-NEXT:    pextrw $2, %xmm1, %edi
-; CHECK-NEXT:    pextrw $1, %xmm1, %r8d
+; CHECK-NEXT:    pextrw $7, %xmm1, %ecx
+; CHECK-NEXT:    pextrw $6, %xmm1, %edx
+; CHECK-NEXT:    pextrw $5, %xmm1, %esi
+; CHECK-NEXT:    pextrw $3, %xmm1, %edi
+; CHECK-NEXT:    pextrw $2, %xmm1, %r8d
+; CHECK-NEXT:    pextrw $1, %xmm1, %eax
 ; CHECK-NEXT:    pxor %xmm2, %xmm2
 ; CHECK-NEXT:    punpckhwd {{.*#+}} xmm2 = xmm2[4],xmm1[4],xmm2[5],xmm1[5],xmm2[6],xmm1[6],xmm2[7],xmm1[7]
+; CHECK-NEXT:    pslld $16, %xmm1
+; CHECK-NEXT:    movd %eax, %xmm3
+; CHECK-NEXT:    pslld $16, %xmm3
+; CHECK-NEXT:    addss %xmm1, %xmm3
+; CHECK-NEXT:    movd %xmm3, %r9d
+; CHECK-NEXT:    xorl %eax, %eax
+; CHECK-NEXT:    btl $16, %r9d
+; CHECK-NEXT:    movl $0, %r10d
+; CHECK-NEXT:    adcl $32767, %r10d # imm = 0x7FFF
+; CHECK-NEXT:    addl %r9d, %r10d
+; CHECK-NEXT:    orl $4194304, %r9d # imm = 0x400000
+; CHECK-NEXT:    ucomiss %xmm3, %xmm3
+; CHECK-NEXT:    cmovnpl %r10d, %r9d
+; CHECK-NEXT:    movd %r9d, %xmm1
+; CHECK-NEXT:    psrld $16, %xmm1
 ; CHECK-NEXT:    pslld $16, %xmm1
 ; CHECK-NEXT:    movd %r8d, %xmm3
 ; CHECK-NEXT:    pslld $16, %xmm3
 ; CHECK-NEXT:    addss %xmm1, %xmm3
 ; CHECK-NEXT:    movd %xmm3, %r8d
 ; CHECK-NEXT:    btl $16, %r8d
-; CHECK-NEXT:    movl %r8d, %r9d
+; CHECK-NEXT:    movl $0, %r9d
 ; CHECK-NEXT:    adcl $32767, %r9d # imm = 0x7FFF
+; CHECK-NEXT:    addl %r8d, %r9d
 ; CHECK-NEXT:    orl $4194304, %r8d # imm = 0x400000
 ; CHECK-NEXT:    ucomiss %xmm3, %xmm3
 ; CHECK-NEXT:    cmovnpl %r9d, %r8d
@@ -70,32 +87,35 @@ define bfloat @test_prdx_fmla_wide_input(<1 x bfloat> %acc, <8 x bfloat> %in) {
 ; CHECK-NEXT:    addss %xmm1, %xmm3
 ; CHECK-NEXT:    movd %xmm3, %edi
 ; CHECK-NEXT:    btl $16, %edi
-; CHECK-NEXT:    movl %edi, %r8d
+; CHECK-NEXT:    movl $0, %r8d
 ; CHECK-NEXT:    adcl $32767, %r8d # imm = 0x7FFF
+; CHECK-NEXT:    addl %edi, %r8d
 ; CHECK-NEXT:    orl $4194304, %edi # imm = 0x400000
 ; CHECK-NEXT:    ucomiss %xmm3, %xmm3
 ; CHECK-NEXT:    cmovnpl %r8d, %edi
 ; CHECK-NEXT:    movd %edi, %xmm1
 ; CHECK-NEXT:    psrld $16, %xmm1
 ; CHECK-NEXT:    pslld $16, %xmm1
-; CHECK-NEXT:    movd %esi, %xmm3
-; CHECK-NEXT:    pslld $16, %xmm3
-; CHECK-NEXT:    addss %xmm1, %xmm3
-; CHECK-NEXT:    movd %xmm3, %esi
-; CHECK-NEXT:    btl $16, %esi
-; CHECK-NEXT:    movl %esi, %edi
-; CHECK-NEXT:    adcl $32767, %edi # imm = 0x7FFF
-; CHECK-NEXT:    orl $4194304, %esi # imm = 0x400000
-; CHECK-NEXT:    ucomiss %xmm3, %xmm3
-; CHECK-NEXT:    cmovnpl %edi, %esi
-; CHECK-NEXT:    movd %esi, %xmm1
+; CHECK-NEXT:    addss %xmm1, %xmm2
+; CHECK-NEXT:    movd %xmm2, %edi
+; CHECK-NEXT:    btl $16, %edi
+; CHECK-NEXT:    movl $0, %r8d
+; CHECK-NEXT:    adcl $32767, %r8d # imm = 0x7FFF
+; CHECK-NEXT:    addl %edi, %r8d
+; CHECK-NEXT:    orl $4194304, %edi # imm = 0x400000
+; CHECK-NEXT:    ucomiss %xmm2, %xmm2
+; CHECK-NEXT:    cmovnpl %r8d, %edi
+; CHECK-NEXT:    movd %edi, %xmm1
 ; CHECK-NEXT:    psrld $16, %xmm1
 ; CHECK-NEXT:    pslld $16, %xmm1
+; CHECK-NEXT:    movd %esi, %xmm2
+; CHECK-NEXT:    pslld $16, %xmm2
 ; CHECK-NEXT:    addss %xmm1, %xmm2
 ; CHECK-NEXT:    movd %xmm2, %esi
 ; CHECK-NEXT:    btl $16, %esi
-; CHECK-NEXT:    movl %esi, %edi
+; CHECK-NEXT:    movl $0, %edi
 ; CHECK-NEXT:    adcl $32767, %edi # imm = 0x7FFF
+; CHECK-NEXT:    addl %esi, %edi
 ; CHECK-NEXT:    orl $4194304, %esi # imm = 0x400000
 ; CHECK-NEXT:    ucomiss %xmm2, %xmm2
 ; CHECK-NEXT:    cmovnpl %edi, %esi
@@ -107,8 +127,9 @@ define bfloat @test_prdx_fmla_wide_input(<1 x bfloat> %acc, <8 x bfloat> %in) {
 ; CHECK-NEXT:    addss %xmm1, %xmm2
 ; CHECK-NEXT:    movd %xmm2, %edx
 ; CHECK-NEXT:    btl $16, %edx
-; CHECK-NEXT:    movl %edx, %esi
+; CHECK-NEXT:    movl $0, %esi
 ; CHECK-NEXT:    adcl $32767, %esi # imm = 0x7FFF
+; CHECK-NEXT:    addl %edx, %esi
 ; CHECK-NEXT:    orl $4194304, %edx # imm = 0x400000
 ; CHECK-NEXT:    ucomiss %xmm2, %xmm2
 ; CHECK-NEXT:    cmovnpl %esi, %edx
@@ -120,38 +141,26 @@ define bfloat @test_prdx_fmla_wide_input(<1 x bfloat> %acc, <8 x bfloat> %in) {
 ; CHECK-NEXT:    addss %xmm1, %xmm2
 ; CHECK-NEXT:    movd %xmm2, %ecx
 ; CHECK-NEXT:    btl $16, %ecx
-; CHECK-NEXT:    movl %ecx, %edx
+; CHECK-NEXT:    movl $0, %edx
 ; CHECK-NEXT:    adcl $32767, %edx # imm = 0x7FFF
+; CHECK-NEXT:    addl %ecx, %edx
 ; CHECK-NEXT:    orl $4194304, %ecx # imm = 0x400000
 ; CHECK-NEXT:    ucomiss %xmm2, %xmm2
 ; CHECK-NEXT:    cmovnpl %edx, %ecx
 ; CHECK-NEXT:    movd %ecx, %xmm1
 ; CHECK-NEXT:    psrld $16, %xmm1
 ; CHECK-NEXT:    pslld $16, %xmm1
-; CHECK-NEXT:    movd %eax, %xmm2
-; CHECK-NEXT:    pslld $16, %xmm2
-; CHECK-NEXT:    addss %xmm1, %xmm2
-; CHECK-NEXT:    movd %xmm2, %eax
-; CHECK-NEXT:    btl $16, %eax
-; CHECK-NEXT:    movl %eax, %ecx
-; CHECK-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
-; CHECK-NEXT:    orl $4194304, %eax # imm = 0x400000
-; CHECK-NEXT:    ucomiss %xmm2, %xmm2
-; CHECK-NEXT:    cmovnpl %ecx, %eax
-; CHECK-NEXT:    movd %eax, %xmm1
-; CHECK-NEXT:    psrld $16, %xmm1
-; CHECK-NEXT:    pslld $16, %xmm1
 ; CHECK-NEXT:    pslld $16, %xmm0
 ; CHECK-NEXT:    addss %xmm1, %xmm0
-; CHECK-NEXT:    movd %xmm0, %eax
-; CHECK-NEXT:    btl $16, %eax
-; CHECK-NEXT:    movl %eax, %ecx
-; CHECK-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
-; CHECK-NEXT:    orl $4194304, %eax # imm = 0x400000
+; CHECK-NEXT:    movd %xmm0, %ecx
+; CHECK-NEXT:    btl $16, %ecx
+; CHECK-NEXT:    adcl $32767, %eax # imm = 0x7FFF
+; CHECK-NEXT:    addl %ecx, %eax
+; CHECK-NEXT:    orl $4194304, %ecx # imm = 0x400000
 ; CHECK-NEXT:    ucomiss %xmm0, %xmm0
-; CHECK-NEXT:    cmovnpl %ecx, %eax
-; CHECK-NEXT:    shrl $16, %eax
-; CHECK-NEXT:    movd %eax, %xmm0
+; CHECK-NEXT:    cmovnpl %eax, %ecx
+; CHECK-NEXT:    shrl $16, %ecx
+; CHECK-NEXT:    movd %ecx, %xmm0
 ; CHECK-NEXT:    retq
   %prdx = call <1 x bfloat> @llvm.vector.partial.reduce.fadd(<1 x bfloat> %acc, <8 x bfloat> %in)
   %res = extractelement <1 x bfloat> %prdx, i32 0

@@ -931,28 +931,28 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    .cfi_offset w29, -16
 ; SVE-NEXT:    ptrue p0.h, vl8
 ; SVE-NEXT:    mov x8, #24 // =0x18
-; SVE-NEXT:    ld3h { z0.h - z2.h }, p0/z, [x0, x8, lsl #1]
-; SVE-NEXT:    addvl x8, sp, #2
-; SVE-NEXT:    str z2, [sp, #3, mul vl]
-; SVE-NEXT:    ld3h { z3.h - z5.h }, p0/z, [x0]
-; SVE-NEXT:    str z5, [sp]
-; SVE-NEXT:    str z1, [sp, #4, mul vl]
-; SVE-NEXT:    str z4, [sp, #1, mul vl]
-; SVE-NEXT:    str z0, [sp, #5, mul vl]
-; SVE-NEXT:    str z3, [sp, #2, mul vl]
+; SVE-NEXT:    ld3h { z0.h - z2.h }, p0/z, [x0]
+; SVE-NEXT:    str z2, [sp]
+; SVE-NEXT:    ld3h { z3.h - z5.h }, p0/z, [x0, x8, lsl #1]
+; SVE-NEXT:    addvl x8, sp, #5
+; SVE-NEXT:    str z5, [sp, #3, mul vl]
+; SVE-NEXT:    str z1, [sp, #1, mul vl]
+; SVE-NEXT:    str z4, [sp, #4, mul vl]
+; SVE-NEXT:    str z0, [sp, #2, mul vl]
+; SVE-NEXT:    str z3, [sp, #5, mul vl]
 ; SVE-NEXT:    ldr q0, [x8]
 ; SVE-NEXT:    addvl x8, sp, #3
-; SVE-NEXT:    ldr q2, [sp]
-; SVE-NEXT:    ldr q1, [x8]
-; SVE-NEXT:    addvl x8, sp, #5
+; SVE-NEXT:    ldr q1, [sp]
+; SVE-NEXT:    ldr q2, [x8]
+; SVE-NEXT:    addvl x8, sp, #2
 ; SVE-NEXT:    ldr q3, [x8]
-; SVE-NEXT:    addvl x8, sp, #4
-; SVE-NEXT:    ldr q4, [x8]
 ; SVE-NEXT:    addvl x8, sp, #1
+; SVE-NEXT:    ldr q4, [x8]
+; SVE-NEXT:    addvl x8, sp, #4
 ; SVE-NEXT:    ldr q5, [x8]
-; SVE-NEXT:    stp q0, q3, [x1]
-; SVE-NEXT:    stp q5, q4, [x1, #32]
-; SVE-NEXT:    stp q2, q1, [x1, #64]
+; SVE-NEXT:    stp q3, q0, [x1]
+; SVE-NEXT:    stp q4, q5, [x1, #32]
+; SVE-NEXT:    stp q1, q2, [x1, #64]
 ; SVE-NEXT:    addvl sp, sp, #6
 ; SVE-NEXT:    ldr x29, [sp], #16 // 8-byte Folded Reload
 ; SVE-NEXT:    ret

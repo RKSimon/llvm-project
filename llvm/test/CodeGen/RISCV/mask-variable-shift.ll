@@ -65,12 +65,12 @@ define i128 @mask_pair_128(i128 %x, i128 %y) {
 ; RV32-NEXT:    li a6, -1
 ; RV32-NEXT:    sw a6, 24(sp)
 ; RV32-NEXT:    sw a6, 28(sp)
-; RV32-NEXT:    srli a7, a3, 3
+; RV32-NEXT:    andi a7, a3, 96
 ; RV32-NEXT:    sw zero, 8(sp)
 ; RV32-NEXT:    sw zero, 12(sp)
 ; RV32-NEXT:    sw a6, 16(sp)
 ; RV32-NEXT:    sw a6, 20(sp)
-; RV32-NEXT:    andi a6, a7, 12
+; RV32-NEXT:    srli a6, a7, 3
 ; RV32-NEXT:    addi a7, sp, 16
 ; RV32-NEXT:    sw zero, 4(sp)
 ; RV32-NEXT:    sw zero, 0(sp)

@@ -11,25 +11,26 @@
 define i32 @or_and_shl(i32 %a, i32 %b) {
 ; MIPS32R2-LABEL: or_and_shl:
 ; MIPS32R2:       # %bb.0: # %entry
-; MIPS32R2-NEXT:    move $2, $4
-; MIPS32R2-NEXT:    ins $2, $5, 31, 1
+; MIPS32R2-NEXT:    sll $1, $5, 31
+; MIPS32R2-NEXT:    ext $2, $4, 0, 31
 ; MIPS32R2-NEXT:    jr $ra
-; MIPS32R2-NEXT:    nop
+; MIPS32R2-NEXT:    or $2, $2, $1
 ;
 ; MIPS64R2-LABEL: or_and_shl:
 ; MIPS64R2:       # %bb.0: # %entry
-; MIPS64R2-NEXT:    sll $2, $4, 0
-; MIPS64R2-NEXT:    sll $1, $5, 0
-; MIPS64R2-NEXT:    ins $2, $1, 31, 1
+; MIPS64R2-NEXT:    sll $2, $5, 0
+; MIPS64R2-NEXT:    dext $1, $4, 0, 31
+; MIPS64R2-NEXT:    sll $2, $2, 31
 ; MIPS64R2-NEXT:    jr $ra
-; MIPS64R2-NEXT:    nop
+; MIPS64R2-NEXT:    or $2, $1, $2
 ;
 ; MIPS64R6-LABEL: or_and_shl:
 ; MIPS64R6:       # %bb.0: # %entry
-; MIPS64R6-NEXT:    sll $2, $4, 0
-; MIPS64R6-NEXT:    sll $1, $5, 0
-; MIPS64R6-NEXT:    ins $2, $1, 31, 1
-; MIPS64R6-NEXT:    jrc $ra
+; MIPS64R6-NEXT:    sll $2, $5, 0
+; MIPS64R6-NEXT:    dext $1, $4, 0, 31
+; MIPS64R6-NEXT:    sll $2, $2, 31
+; MIPS64R6-NEXT:    jr $ra
+; MIPS64R6-NEXT:    or $2, $1, $2
 ;
 ; MIPS3-LABEL: or_and_shl:
 ; MIPS3:       # %bb.0: # %entry
@@ -51,25 +52,26 @@ entry:
 define i32 @or_shl_and(i32 %a, i32 %b) {
 ; MIPS32R2-LABEL: or_shl_and:
 ; MIPS32R2:       # %bb.0: # %entry
-; MIPS32R2-NEXT:    move $2, $4
-; MIPS32R2-NEXT:    ins $2, $5, 31, 1
+; MIPS32R2-NEXT:    ext $1, $4, 0, 31
+; MIPS32R2-NEXT:    sll $2, $5, 31
 ; MIPS32R2-NEXT:    jr $ra
-; MIPS32R2-NEXT:    nop
+; MIPS32R2-NEXT:    or $2, $2, $1
 ;
 ; MIPS64R2-LABEL: or_shl_and:
 ; MIPS64R2:       # %bb.0: # %entry
-; MIPS64R2-NEXT:    sll $2, $4, 0
-; MIPS64R2-NEXT:    sll $1, $5, 0
-; MIPS64R2-NEXT:    ins $2, $1, 31, 1
+; MIPS64R2-NEXT:    sll $2, $5, 0
+; MIPS64R2-NEXT:    dext $1, $4, 0, 31
+; MIPS64R2-NEXT:    sll $2, $2, 31
 ; MIPS64R2-NEXT:    jr $ra
-; MIPS64R2-NEXT:    nop
+; MIPS64R2-NEXT:    or $2, $2, $1
 ;
 ; MIPS64R6-LABEL: or_shl_and:
 ; MIPS64R6:       # %bb.0: # %entry
-; MIPS64R6-NEXT:    sll $2, $4, 0
-; MIPS64R6-NEXT:    sll $1, $5, 0
-; MIPS64R6-NEXT:    ins $2, $1, 31, 1
-; MIPS64R6-NEXT:    jrc $ra
+; MIPS64R6-NEXT:    sll $2, $5, 0
+; MIPS64R6-NEXT:    dext $1, $4, 0, 31
+; MIPS64R6-NEXT:    sll $2, $2, 31
+; MIPS64R6-NEXT:    jr $ra
+; MIPS64R6-NEXT:    or $2, $2, $1
 ;
 ; MIPS3-LABEL: or_shl_and:
 ; MIPS3:       # %bb.0: # %entry
@@ -91,25 +93,27 @@ entry:
 define i64 @dinsm(i64 %a, i64 %b) {
 ; MIPS32R2-LABEL: dinsm:
 ; MIPS32R2:       # %bb.0: # %entry
-; MIPS32R2-NEXT:    move $2, $4
-; MIPS32R2-NEXT:    srl $1, $6, 15
+; MIPS32R2-NEXT:    ext $1, $4, 0, 17
+; MIPS32R2-NEXT:    sll $2, $6, 17
 ; MIPS32R2-NEXT:    sll $3, $7, 17
-; MIPS32R2-NEXT:    ins $2, $6, 17, 15
+; MIPS32R2-NEXT:    or $2, $2, $1
+; MIPS32R2-NEXT:    srl $1, $6, 15
 ; MIPS32R2-NEXT:    jr $ra
 ; MIPS32R2-NEXT:    or $3, $3, $1
 ;
 ; MIPS64R2-LABEL: dinsm:
 ; MIPS64R2:       # %bb.0: # %entry
-; MIPS64R2-NEXT:    move $2, $4
-; MIPS64R2-NEXT:    dinsm $2, $5, 17, 47
+; MIPS64R2-NEXT:    dext $1, $4, 0, 17
+; MIPS64R2-NEXT:    dsll $2, $5, 17
 ; MIPS64R2-NEXT:    jr $ra
-; MIPS64R2-NEXT:    nop
+; MIPS64R2-NEXT:    or $2, $2, $1
 ;
 ; MIPS64R6-LABEL: dinsm:
 ; MIPS64R6:       # %bb.0: # %entry
-; MIPS64R6-NEXT:    move $2, $4
-; MIPS64R6-NEXT:    dinsm $2, $5, 17, 47
-; MIPS64R6-NEXT:    jrc $ra
+; MIPS64R6-NEXT:    dext $1, $4, 0, 17
+; MIPS64R6-NEXT:    dsll $2, $5, 17
+; MIPS64R6-NEXT:    jr $ra
+; MIPS64R6-NEXT:    or $2, $2, $1
 ;
 ; MIPS3-LABEL: dinsm:
 ; MIPS3:       # %bb.0: # %entry
@@ -137,16 +141,17 @@ define i64 @dinsu(i64 %a, i64 %b) {
 ;
 ; MIPS64R2-LABEL: dinsu:
 ; MIPS64R2:       # %bb.0: # %entry
-; MIPS64R2-NEXT:    move $2, $4
-; MIPS64R2-NEXT:    dinsu $2, $5, 35, 29
+; MIPS64R2-NEXT:    dextm $1, $4, 0, 35
+; MIPS64R2-NEXT:    dsll $2, $5, 35
 ; MIPS64R2-NEXT:    jr $ra
-; MIPS64R2-NEXT:    nop
+; MIPS64R2-NEXT:    or $2, $2, $1
 ;
 ; MIPS64R6-LABEL: dinsu:
 ; MIPS64R6:       # %bb.0: # %entry
-; MIPS64R6-NEXT:    move $2, $4
-; MIPS64R6-NEXT:    dinsu $2, $5, 35, 29
-; MIPS64R6-NEXT:    jrc $ra
+; MIPS64R6-NEXT:    dextm $1, $4, 0, 35
+; MIPS64R6-NEXT:    dsll $2, $5, 35
+; MIPS64R6-NEXT:    jr $ra
+; MIPS64R6-NEXT:    or $2, $2, $1
 ;
 ; MIPS3-LABEL: dinsu:
 ; MIPS3:       # %bb.0: # %entry
@@ -335,11 +340,12 @@ define i64 @masked_insert64_commuted(i64 %a, i64 %b) {
 define i64 @masked_insert_middle_commuted(i64 %a, i64 %b) {
 ; MIPS32R2-LABEL: masked_insert_middle_commuted:
 ; MIPS32R2:       # %bb.0:
-; MIPS32R2-NEXT:    lui $1, 32768
-; MIPS32R2-NEXT:    move $2, $4
+; MIPS32R2-NEXT:    ext $1, $4, 0, 31
+; MIPS32R2-NEXT:    sll $2, $6, 31
 ; MIPS32R2-NEXT:    srl $3, $6, 1
+; MIPS32R2-NEXT:    or $2, $2, $1
+; MIPS32R2-NEXT:    lui $1, 32768
 ; MIPS32R2-NEXT:    and $1, $5, $1
-; MIPS32R2-NEXT:    ins $2, $6, 31, 1
 ; MIPS32R2-NEXT:    jr $ra
 ; MIPS32R2-NEXT:    or $3, $3, $1
 ;
@@ -380,11 +386,12 @@ define i64 @masked_insert_middle_commuted(i64 %a, i64 %b) {
 define i64 @masked_insert_middle(i64 %a, i64 %b) {
 ; MIPS32R2-LABEL: masked_insert_middle:
 ; MIPS32R2:       # %bb.0:
-; MIPS32R2-NEXT:    lui $1, 32768
-; MIPS32R2-NEXT:    move $2, $4
+; MIPS32R2-NEXT:    sll $1, $6, 31
+; MIPS32R2-NEXT:    ext $2, $4, 0, 31
 ; MIPS32R2-NEXT:    srl $3, $6, 1
+; MIPS32R2-NEXT:    or $2, $2, $1
+; MIPS32R2-NEXT:    lui $1, 32768
 ; MIPS32R2-NEXT:    and $1, $5, $1
-; MIPS32R2-NEXT:    ins $2, $6, 31, 1
 ; MIPS32R2-NEXT:    jr $ra
 ; MIPS32R2-NEXT:    or $3, $1, $3
 ;
@@ -730,9 +737,10 @@ define i64 @masked_insert_constant(i64 %a) {
 define i64 @masked_insert_live_inputs(i64 %a, i64 %b) {
 ; MIPS32R2-LABEL: masked_insert_live_inputs:
 ; MIPS32R2:       # %bb.0:
-; MIPS32R2-NEXT:    move $1, $4
+; MIPS32R2-NEXT:    ext $1, $4, 0, 31
+; MIPS32R2-NEXT:    sll $2, $6, 31
 ; MIPS32R2-NEXT:    srl $3, $6, 1
-; MIPS32R2-NEXT:    ins $1, $6, 31, 1
+; MIPS32R2-NEXT:    or $1, $2, $1
 ; MIPS32R2-NEXT:    xor $1, $1, $4
 ; MIPS32R2-NEXT:    xor $2, $1, $6
 ; MIPS32R2-NEXT:    lui $1, 32768

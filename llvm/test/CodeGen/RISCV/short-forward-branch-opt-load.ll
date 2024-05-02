@@ -1545,8 +1545,8 @@ define i64 @test_i64_store_64(ptr %base, i1 zeroext %x, i64 %b, ptr %base1, i64 
 ; RV32I-NEXT:    mv t0, a1
 ; RV32I-NEXT:    lw a0, 32(a0)
 ; RV32I-NEXT:    lw a1, 36(a7)
-; RV32I-NEXT:    sw a5, 0(a4)
 ; RV32I-NEXT:    sw a6, 4(a4)
+; RV32I-NEXT:    sw a5, 0(a4)
 ; RV32I-NEXT:    bnez t0, .LBB21_2
 ; RV32I-NEXT:  # %bb.1: # %entry
 ; RV32I-NEXT:    mv a0, a2
@@ -1578,8 +1578,8 @@ define i64 @test_i64_store_64(ptr %base, i1 zeroext %x, i64 %b, ptr %base1, i64 
 ; RV32I-SFB-NEXT:  .LBB21_4: # %entry
 ; RV32I-SFB-NEXT:    mv a0, a7
 ; RV32I-SFB-NEXT:    mv a1, t0
-; RV32I-SFB-NEXT:    sw a5, 0(a4)
 ; RV32I-SFB-NEXT:    sw a6, 4(a4)
+; RV32I-SFB-NEXT:    sw a5, 0(a4)
 ; RV32I-SFB-NEXT:    ret
 ;
 ; RV64I-SFB-LABEL: test_i64_store_64:
@@ -1606,8 +1606,8 @@ define i64 @test_i64_store_64(ptr %base, i1 zeroext %x, i64 %b, ptr %base1, i64 
 ; RV32I-SFBILOAD-NEXT:  .LBB21_4: # %entry
 ; RV32I-SFBILOAD-NEXT:    mv a0, a7
 ; RV32I-SFBILOAD-NEXT:    mv a1, t0
-; RV32I-SFBILOAD-NEXT:    sw a5, 0(a4)
 ; RV32I-SFBILOAD-NEXT:    sw a6, 4(a4)
+; RV32I-SFBILOAD-NEXT:    sw a5, 0(a4)
 ; RV32I-SFBILOAD-NEXT:    ret
 ;
 ; RV64I-SFBILOAD-LABEL: test_i64_store_64:
@@ -4148,8 +4148,8 @@ define i64 @test_i64_store_64_op(ptr %base, i1 zeroext %x, i64 %b, ptr %base1, i
 ; RV32I-NEXT:    mv a0, a2
 ; RV32I-NEXT:    lw a3, 32(a7)
 ; RV32I-NEXT:    lw a2, 36(a7)
-; RV32I-NEXT:    sw a5, 0(a4)
 ; RV32I-NEXT:    sw a6, 4(a4)
+; RV32I-NEXT:    sw a5, 0(a4)
 ; RV32I-NEXT:    bnez t0, .LBB54_2
 ; RV32I-NEXT:  # %bb.1: # %entry
 ; RV32I-NEXT:    mv a0, a3
@@ -4183,8 +4183,8 @@ define i64 @test_i64_store_64_op(ptr %base, i1 zeroext %x, i64 %b, ptr %base1, i
 ; RV32I-SFB-NEXT:  .LBB54_4: # %entry
 ; RV32I-SFB-NEXT:    mv a0, a7
 ; RV32I-SFB-NEXT:    mv a1, t0
-; RV32I-SFB-NEXT:    sw a5, 0(a4)
 ; RV32I-SFB-NEXT:    sw a6, 4(a4)
+; RV32I-SFB-NEXT:    sw a5, 0(a4)
 ; RV32I-SFB-NEXT:    ret
 ;
 ; RV64I-SFB-LABEL: test_i64_store_64_op:
@@ -4211,8 +4211,8 @@ define i64 @test_i64_store_64_op(ptr %base, i1 zeroext %x, i64 %b, ptr %base1, i
 ; RV32I-SFBILOAD-NEXT:  .LBB54_4: # %entry
 ; RV32I-SFBILOAD-NEXT:    mv a0, a7
 ; RV32I-SFBILOAD-NEXT:    mv a1, t0
-; RV32I-SFBILOAD-NEXT:    sw a5, 0(a4)
 ; RV32I-SFBILOAD-NEXT:    sw a6, 4(a4)
+; RV32I-SFBILOAD-NEXT:    sw a5, 0(a4)
 ; RV32I-SFBILOAD-NEXT:    ret
 ;
 ; RV64I-SFBILOAD-LABEL: test_i64_store_64_op:

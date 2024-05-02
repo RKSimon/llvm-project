@@ -35,17 +35,17 @@ define void @varargs_probe_loop(ptr %fmt, ...) "probe-stack"="inline-asm" {
 ; CHECK-NEXT:    movaps %xmm6, 176(%rsp)
 ; CHECK-NEXT:    movaps %xmm7, 192(%rsp)
 ; CHECK-NEXT:  .LBB0_4: # %entry
-; CHECK-NEXT:    movq %rsi, 40(%rsp)
-; CHECK-NEXT:    movq %rdx, 48(%rsp)
-; CHECK-NEXT:    movq %rcx, 56(%rsp)
-; CHECK-NEXT:    movq %r8, 64(%rsp)
 ; CHECK-NEXT:    movq %r9, 72(%rsp)
+; CHECK-NEXT:    movq %r8, 64(%rsp)
+; CHECK-NEXT:    movq %rcx, 56(%rsp)
+; CHECK-NEXT:    movq %rdx, 48(%rsp)
+; CHECK-NEXT:    movq %rsi, 40(%rsp)
 ; CHECK-NEXT:    movabsq $206158430216, %rax # imm = 0x3000000008
 ; CHECK-NEXT:    movq %rax, (%rsp)
-; CHECK-NEXT:    leaq 32992(%rsp), %rax
-; CHECK-NEXT:    movq %rax, 8(%rsp)
 ; CHECK-NEXT:    leaq 32(%rsp), %rax
 ; CHECK-NEXT:    movq %rax, 16(%rsp)
+; CHECK-NEXT:    leaq 32992(%rsp), %rax
+; CHECK-NEXT:    movq %rax, 8(%rsp)
 ; CHECK-NEXT:    leaq 208(%rsp), %rdi
 ; CHECK-NEXT:    movq %rsp, %rsi
 ; CHECK-NEXT:    callq use@PLT
@@ -150,17 +150,17 @@ define void @varargs_probe_align(ptr %fmt, ...) "probe-stack"="inline-asm" {
 ; CHECK-NEXT:    movaps %xmm6, 4064(%rsp)
 ; CHECK-NEXT:    movaps %xmm7, 4080(%rsp)
 ; CHECK-NEXT:  .LBB1_6: # %entry
-; CHECK-NEXT:    movq %rsi, 3928(%rsp)
-; CHECK-NEXT:    movq %rdx, 3936(%rsp)
-; CHECK-NEXT:    movq %rcx, 3944(%rsp)
-; CHECK-NEXT:    movq %r8, 3952(%rsp)
 ; CHECK-NEXT:    movq %r9, 3960(%rsp)
+; CHECK-NEXT:    movq %r8, 3952(%rsp)
+; CHECK-NEXT:    movq %rcx, 3944(%rsp)
+; CHECK-NEXT:    movq %rdx, 3936(%rsp)
+; CHECK-NEXT:    movq %rsi, 3928(%rsp)
 ; CHECK-NEXT:    movabsq $206158430216, %rax # imm = 0x3000000008
 ; CHECK-NEXT:    movq %rax, 3888(%rsp)
-; CHECK-NEXT:    leaq 16(%rbp), %rax
-; CHECK-NEXT:    movq %rax, 3896(%rsp)
 ; CHECK-NEXT:    leaq 3920(%rsp), %rax
 ; CHECK-NEXT:    movq %rax, 3904(%rsp)
+; CHECK-NEXT:    leaq 16(%rbp), %rax
+; CHECK-NEXT:    movq %rax, 3896(%rsp)
 ; CHECK-NEXT:    leaq 4096(%rsp), %rdi
 ; CHECK-NEXT:    leaq 3888(%rsp), %rsi
 ; CHECK-NEXT:    callq use@PLT

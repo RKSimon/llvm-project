@@ -4838,19 +4838,17 @@ define float @v_fmaximum3_f32_nnan__clamp(float %a, float %b, float %c) {
 ; GFX12-NEXT:    s_wait_samplecnt 0x0
 ; GFX12-NEXT:    s_wait_bvhcnt 0x0
 ; GFX12-NEXT:    s_wait_kmcnt 0x0
-; GFX12-NEXT:    v_maximum_f32 v0, v0, v1
-; GFX12-NEXT:    s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_1)
-; GFX12-NEXT:    v_maximum3_f32 v0, v0, v2, 0
-; GFX12-NEXT:    v_minimum_f32 v0, v0, 1.0
+; GFX12-NEXT:    v_maximum3_f32 v0, v0, v1, v2
+; GFX12-NEXT:    s_delay_alu instid0(VALU_DEP_1)
+; GFX12-NEXT:    v_maximumminimum_f32 v0, v0, 0, 1.0
 ; GFX12-NEXT:    s_setpc_b64 s[30:31]
 ;
 ; GFX1170-LABEL: v_fmaximum3_f32_nnan__clamp:
 ; GFX1170:       ; %bb.0:
 ; GFX1170-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
-; GFX1170-NEXT:    v_maximum_f32 v0, v0, v1
-; GFX1170-NEXT:    s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_1)
-; GFX1170-NEXT:    v_maximum3_f32 v0, v0, v2, 0
-; GFX1170-NEXT:    v_minimum_f32 v0, v0, 1.0
+; GFX1170-NEXT:    v_maximum3_f32 v0, v0, v1, v2
+; GFX1170-NEXT:    s_delay_alu instid0(VALU_DEP_1)
+; GFX1170-NEXT:    v_maximumminimum_f32 v0, v0, 0, 1.0
 ; GFX1170-NEXT:    s_setpc_b64 s[30:31]
 ;
 ; GFX942-LABEL: v_fmaximum3_f32_nnan__clamp:
@@ -4862,8 +4860,8 @@ define float @v_fmaximum3_f32_nnan__clamp(float %a, float %b, float %c) {
 ; GFX950-LABEL: v_fmaximum3_f32_nnan__clamp:
 ; GFX950:       ; %bb.0:
 ; GFX950-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
-; GFX950-NEXT:    v_max_f32_e32 v0, v0, v1
-; GFX950-NEXT:    v_maximum3_f32 v0, v0, v2, 0
+; GFX950-NEXT:    v_max3_f32 v0, v0, v1, v2
+; GFX950-NEXT:    v_maximum3_f32 v0, v0, 0, 0
 ; GFX950-NEXT:    v_minimum3_f32 v0, v0, 1.0, 1.0
 ; GFX950-NEXT:    s_setpc_b64 s[30:31]
   %max0 = call nnan float @llvm.maximum.f32(float %a, float %b)
@@ -4881,19 +4879,17 @@ define float @v_fmaximum3_f32_nnan_commute__clamp(float %a, float %b, float %c) 
 ; GFX12-NEXT:    s_wait_samplecnt 0x0
 ; GFX12-NEXT:    s_wait_bvhcnt 0x0
 ; GFX12-NEXT:    s_wait_kmcnt 0x0
-; GFX12-NEXT:    v_maximum_f32 v0, v0, v1
-; GFX12-NEXT:    s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_1)
-; GFX12-NEXT:    v_maximum3_f32 v0, v2, v0, 0
-; GFX12-NEXT:    v_minimum_f32 v0, v0, 1.0
+; GFX12-NEXT:    v_maximum3_f32 v0, v2, v0, v1
+; GFX12-NEXT:    s_delay_alu instid0(VALU_DEP_1)
+; GFX12-NEXT:    v_maximumminimum_f32 v0, v0, 0, 1.0
 ; GFX12-NEXT:    s_setpc_b64 s[30:31]
 ;
 ; GFX1170-LABEL: v_fmaximum3_f32_nnan_commute__clamp:
 ; GFX1170:       ; %bb.0:
 ; GFX1170-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
-; GFX1170-NEXT:    v_maximum_f32 v0, v0, v1
-; GFX1170-NEXT:    s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_1)
-; GFX1170-NEXT:    v_maximum3_f32 v0, v2, v0, 0
-; GFX1170-NEXT:    v_minimum_f32 v0, v0, 1.0
+; GFX1170-NEXT:    v_maximum3_f32 v0, v2, v0, v1
+; GFX1170-NEXT:    s_delay_alu instid0(VALU_DEP_1)
+; GFX1170-NEXT:    v_maximumminimum_f32 v0, v0, 0, 1.0
 ; GFX1170-NEXT:    s_setpc_b64 s[30:31]
 ;
 ; GFX942-LABEL: v_fmaximum3_f32_nnan_commute__clamp:
@@ -4905,8 +4901,8 @@ define float @v_fmaximum3_f32_nnan_commute__clamp(float %a, float %b, float %c) 
 ; GFX950-LABEL: v_fmaximum3_f32_nnan_commute__clamp:
 ; GFX950:       ; %bb.0:
 ; GFX950-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
-; GFX950-NEXT:    v_max_f32_e32 v0, v0, v1
-; GFX950-NEXT:    v_maximum3_f32 v0, v2, v0, 0
+; GFX950-NEXT:    v_max3_f32 v0, v2, v0, v1
+; GFX950-NEXT:    v_maximum3_f32 v0, v0, 0, 0
 ; GFX950-NEXT:    v_minimum3_f32 v0, v0, 1.0, 1.0
 ; GFX950-NEXT:    s_setpc_b64 s[30:31]
   %max0 = call nnan float @llvm.maximum.f32(float %a, float %b)
@@ -4925,19 +4921,17 @@ define float @v_fmaximum3_f32_nnan_outer_only__clamp(float %a, float %b, float %
 ; GFX12-NEXT:    s_wait_samplecnt 0x0
 ; GFX12-NEXT:    s_wait_bvhcnt 0x0
 ; GFX12-NEXT:    s_wait_kmcnt 0x0
-; GFX12-NEXT:    v_maximum_f32 v0, v0, v1
-; GFX12-NEXT:    s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_1)
-; GFX12-NEXT:    v_maximum3_f32 v0, v0, v2, 0
-; GFX12-NEXT:    v_minimum_f32 v0, v0, 1.0
+; GFX12-NEXT:    v_maximum3_f32 v0, v0, v1, v2
+; GFX12-NEXT:    s_delay_alu instid0(VALU_DEP_1)
+; GFX12-NEXT:    v_maximumminimum_f32 v0, v0, 0, 1.0
 ; GFX12-NEXT:    s_setpc_b64 s[30:31]
 ;
 ; GFX1170-LABEL: v_fmaximum3_f32_nnan_outer_only__clamp:
 ; GFX1170:       ; %bb.0:
 ; GFX1170-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
-; GFX1170-NEXT:    v_maximum_f32 v0, v0, v1
-; GFX1170-NEXT:    s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_1)
-; GFX1170-NEXT:    v_maximum3_f32 v0, v0, v2, 0
-; GFX1170-NEXT:    v_minimum_f32 v0, v0, 1.0
+; GFX1170-NEXT:    v_maximum3_f32 v0, v0, v1, v2
+; GFX1170-NEXT:    s_delay_alu instid0(VALU_DEP_1)
+; GFX1170-NEXT:    v_maximumminimum_f32 v0, v0, 0, 1.0
 ; GFX1170-NEXT:    s_setpc_b64 s[30:31]
 ;
 ; GFX942-LABEL: v_fmaximum3_f32_nnan_outer_only__clamp:
@@ -4955,8 +4949,8 @@ define float @v_fmaximum3_f32_nnan_outer_only__clamp(float %a, float %b, float %
 ; GFX950-LABEL: v_fmaximum3_f32_nnan_outer_only__clamp:
 ; GFX950:       ; %bb.0:
 ; GFX950-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
-; GFX950-NEXT:    v_maximum3_f32 v0, v0, v1, v1
-; GFX950-NEXT:    v_maximum3_f32 v0, v0, v2, 0
+; GFX950-NEXT:    v_maximum3_f32 v0, v0, v1, v2
+; GFX950-NEXT:    v_maximum3_f32 v0, v0, 0, 0
 ; GFX950-NEXT:    v_minimum3_f32 v0, v0, 1.0, 1.0
 ; GFX950-NEXT:    s_setpc_b64 s[30:31]
   %max0 = call float @llvm.maximum.f32(float %a, float %b)

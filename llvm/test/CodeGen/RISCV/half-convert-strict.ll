@@ -2434,12 +2434,12 @@ define fp128 @fcvt_q_h(half %a) nounwind strictfp {
 ; CHECK32-IZFH-NEXT:    call __extendsftf2
 ; CHECK32-IZFH-NEXT:    lw a0, 16(sp)
 ; CHECK32-IZFH-NEXT:    lw a1, 20(sp)
-; CHECK32-IZFH-NEXT:    lw a2, 12(sp)
-; CHECK32-IZFH-NEXT:    lw a3, 8(sp)
+; CHECK32-IZFH-NEXT:    lw a2, 8(sp)
+; CHECK32-IZFH-NEXT:    lw a3, 12(sp)
 ; CHECK32-IZFH-NEXT:    sw a0, 8(s0)
 ; CHECK32-IZFH-NEXT:    sw a1, 12(s0)
-; CHECK32-IZFH-NEXT:    sw a3, 0(s0)
-; CHECK32-IZFH-NEXT:    sw a2, 4(s0)
+; CHECK32-IZFH-NEXT:    sw a3, 4(s0)
+; CHECK32-IZFH-NEXT:    sw a2, 0(s0)
 ; CHECK32-IZFH-NEXT:    lw ra, 28(sp) # 4-byte Folded Reload
 ; CHECK32-IZFH-NEXT:    lw s0, 24(sp) # 4-byte Folded Reload
 ; CHECK32-IZFH-NEXT:    addi sp, sp, 32
@@ -2466,12 +2466,12 @@ define fp128 @fcvt_q_h(half %a) nounwind strictfp {
 ; CHECK32-IZHINX-NEXT:    call __extendsftf2
 ; CHECK32-IZHINX-NEXT:    lw a0, 16(sp)
 ; CHECK32-IZHINX-NEXT:    lw a1, 20(sp)
-; CHECK32-IZHINX-NEXT:    lw a2, 12(sp)
-; CHECK32-IZHINX-NEXT:    lw a3, 8(sp)
+; CHECK32-IZHINX-NEXT:    lw a2, 8(sp)
+; CHECK32-IZHINX-NEXT:    lw a3, 12(sp)
 ; CHECK32-IZHINX-NEXT:    sw a0, 8(s0)
 ; CHECK32-IZHINX-NEXT:    sw a1, 12(s0)
-; CHECK32-IZHINX-NEXT:    sw a3, 0(s0)
-; CHECK32-IZHINX-NEXT:    sw a2, 4(s0)
+; CHECK32-IZHINX-NEXT:    sw a3, 4(s0)
+; CHECK32-IZHINX-NEXT:    sw a2, 0(s0)
 ; CHECK32-IZHINX-NEXT:    lw ra, 28(sp) # 4-byte Folded Reload
 ; CHECK32-IZHINX-NEXT:    lw s0, 24(sp) # 4-byte Folded Reload
 ; CHECK32-IZHINX-NEXT:    addi sp, sp, 32
@@ -2498,12 +2498,12 @@ define fp128 @fcvt_q_h(half %a) nounwind strictfp {
 ; CHECK32-IZFHMIN-NEXT:    call __extendsftf2
 ; CHECK32-IZFHMIN-NEXT:    lw a0, 16(sp)
 ; CHECK32-IZFHMIN-NEXT:    lw a1, 20(sp)
-; CHECK32-IZFHMIN-NEXT:    lw a2, 12(sp)
-; CHECK32-IZFHMIN-NEXT:    lw a3, 8(sp)
+; CHECK32-IZFHMIN-NEXT:    lw a2, 8(sp)
+; CHECK32-IZFHMIN-NEXT:    lw a3, 12(sp)
 ; CHECK32-IZFHMIN-NEXT:    sw a0, 8(s0)
 ; CHECK32-IZFHMIN-NEXT:    sw a1, 12(s0)
-; CHECK32-IZFHMIN-NEXT:    sw a3, 0(s0)
-; CHECK32-IZFHMIN-NEXT:    sw a2, 4(s0)
+; CHECK32-IZFHMIN-NEXT:    sw a3, 4(s0)
+; CHECK32-IZFHMIN-NEXT:    sw a2, 0(s0)
 ; CHECK32-IZFHMIN-NEXT:    lw ra, 28(sp) # 4-byte Folded Reload
 ; CHECK32-IZFHMIN-NEXT:    lw s0, 24(sp) # 4-byte Folded Reload
 ; CHECK32-IZFHMIN-NEXT:    addi sp, sp, 32
@@ -2530,12 +2530,12 @@ define fp128 @fcvt_q_h(half %a) nounwind strictfp {
 ; CHECK32-IZHINXMIN-NEXT:    call __extendsftf2
 ; CHECK32-IZHINXMIN-NEXT:    lw a0, 16(sp)
 ; CHECK32-IZHINXMIN-NEXT:    lw a1, 20(sp)
-; CHECK32-IZHINXMIN-NEXT:    lw a2, 12(sp)
-; CHECK32-IZHINXMIN-NEXT:    lw a3, 8(sp)
+; CHECK32-IZHINXMIN-NEXT:    lw a2, 8(sp)
+; CHECK32-IZHINXMIN-NEXT:    lw a3, 12(sp)
 ; CHECK32-IZHINXMIN-NEXT:    sw a0, 8(s0)
 ; CHECK32-IZHINXMIN-NEXT:    sw a1, 12(s0)
-; CHECK32-IZHINXMIN-NEXT:    sw a3, 0(s0)
-; CHECK32-IZHINXMIN-NEXT:    sw a2, 4(s0)
+; CHECK32-IZHINXMIN-NEXT:    sw a3, 4(s0)
+; CHECK32-IZHINXMIN-NEXT:    sw a2, 0(s0)
 ; CHECK32-IZHINXMIN-NEXT:    lw ra, 28(sp) # 4-byte Folded Reload
 ; CHECK32-IZHINXMIN-NEXT:    lw s0, 24(sp) # 4-byte Folded Reload
 ; CHECK32-IZHINXMIN-NEXT:    addi sp, sp, 32
@@ -2566,12 +2566,12 @@ define fp128 @fcvt_q_h(half %a) nounwind strictfp {
 ; CHECK32-D-NEXT:    call __extendsftf2
 ; CHECK32-D-NEXT:    lw a0, 16(sp)
 ; CHECK32-D-NEXT:    lw a1, 20(sp)
-; CHECK32-D-NEXT:    lw a2, 12(sp)
-; CHECK32-D-NEXT:    lw a3, 8(sp)
+; CHECK32-D-NEXT:    lw a2, 8(sp)
+; CHECK32-D-NEXT:    lw a3, 12(sp)
 ; CHECK32-D-NEXT:    sw a0, 8(s0)
 ; CHECK32-D-NEXT:    sw a1, 12(s0)
-; CHECK32-D-NEXT:    sw a3, 0(s0)
-; CHECK32-D-NEXT:    sw a2, 4(s0)
+; CHECK32-D-NEXT:    sw a3, 4(s0)
+; CHECK32-D-NEXT:    sw a2, 0(s0)
 ; CHECK32-D-NEXT:    lw ra, 28(sp) # 4-byte Folded Reload
 ; CHECK32-D-NEXT:    lw s0, 24(sp) # 4-byte Folded Reload
 ; CHECK32-D-NEXT:    addi sp, sp, 32

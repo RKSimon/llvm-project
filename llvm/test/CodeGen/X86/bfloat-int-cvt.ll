@@ -81,9 +81,8 @@ define <2 x bfloat> @sitofp_v2i64_to_v2bf16(<2 x i64> %a) {
 ; BF16-NEXT:    vmovq %xmm0, %rcx
 ; BF16-NEXT:    vcvtsi2ss %rcx, %xmm15, %xmm0
 ; BF16-NEXT:    vcvtneps2bf16 %xmm0, %xmm0
-; BF16-NEXT:    vmovd %xmm0, %ecx
-; BF16-NEXT:    movzwl %cx, %ecx
-; BF16-NEXT:    vmovd %ecx, %xmm0
+; BF16-NEXT:    vpxor %xmm1, %xmm1, %xmm1
+; BF16-NEXT:    vpblendw {{.*#+}} xmm0 = xmm0[0],xmm1[1,2,3,4,5,6,7]
 ; BF16-NEXT:    vpinsrw $1, %eax, %xmm0, %xmm0
 ; BF16-NEXT:    retq
 ;
@@ -117,9 +116,8 @@ define <4 x bfloat> @sitofp_v4i64_to_v4bf16(<4 x i64> %a) {
 ; BF16-NEXT:    vmovq %xmm0, %rsi
 ; BF16-NEXT:    vcvtsi2ss %rsi, %xmm15, %xmm0
 ; BF16-NEXT:    vcvtneps2bf16 %xmm0, %xmm0
-; BF16-NEXT:    vmovd %xmm0, %esi
-; BF16-NEXT:    movzwl %si, %esi
-; BF16-NEXT:    vmovd %esi, %xmm0
+; BF16-NEXT:    vpxor %xmm1, %xmm1, %xmm1
+; BF16-NEXT:    vpblendw {{.*#+}} xmm0 = xmm0[0],xmm1[1,2,3,4,5,6,7]
 ; BF16-NEXT:    vpinsrw $1, %edx, %xmm0, %xmm0
 ; BF16-NEXT:    vpinsrw $2, %ecx, %xmm0, %xmm0
 ; BF16-NEXT:    vpinsrw $3, %eax, %xmm0, %xmm0
@@ -167,13 +165,14 @@ define <8 x bfloat> @sitofp_v8i64_to_v8bf16(<8 x i64> %a) {
 ; BF16-NEXT:    vcvtsi2ss %r8, %xmm15, %xmm1
 ; BF16-NEXT:    vcvtneps2bf16 %xmm1, %xmm1
 ; BF16-NEXT:    vmovd %xmm1, %r8d
-; BF16-NEXT:    vpextrq $1, %xmm0, %r9
+; BF16-NEXT:    vmovq %xmm0, %r9
 ; BF16-NEXT:    vcvtsi2ss %r9, %xmm15, %xmm1
 ; BF16-NEXT:    vcvtneps2bf16 %xmm1, %xmm1
-; BF16-NEXT:    vmovq %xmm0, %r9
+; BF16-NEXT:    vpextrq $1, %xmm0, %r9
 ; BF16-NEXT:    vcvtsi2ss %r9, %xmm15, %xmm0
 ; BF16-NEXT:    vcvtneps2bf16 %xmm0, %xmm0
-; BF16-NEXT:    vpunpcklwd {{.*#+}} xmm0 = xmm0[0],xmm1[0],xmm0[1],xmm1[1],xmm0[2],xmm1[2],xmm0[3],xmm1[3]
+; BF16-NEXT:    vmovd %xmm0, %r9d
+; BF16-NEXT:    vpinsrw $1, %r9d, %xmm1, %xmm0
 ; BF16-NEXT:    vpinsrw $2, %r8d, %xmm0, %xmm0
 ; BF16-NEXT:    vpinsrw $3, %edi, %xmm0, %xmm0
 ; BF16-NEXT:    vpinsrw $4, %esi, %xmm0, %xmm0
@@ -272,9 +271,8 @@ define <2 x bfloat> @uitofp_v2i64_to_v2bf16(<2 x i64> %a) {
 ; BF16-NEXT:    vmovq %xmm0, %rcx
 ; BF16-NEXT:    vcvtusi2ss %rcx, %xmm15, %xmm0
 ; BF16-NEXT:    vcvtneps2bf16 %xmm0, %xmm0
-; BF16-NEXT:    vmovd %xmm0, %ecx
-; BF16-NEXT:    movzwl %cx, %ecx
-; BF16-NEXT:    vmovd %ecx, %xmm0
+; BF16-NEXT:    vpxor %xmm1, %xmm1, %xmm1
+; BF16-NEXT:    vpblendw {{.*#+}} xmm0 = xmm0[0],xmm1[1,2,3,4,5,6,7]
 ; BF16-NEXT:    vpinsrw $1, %eax, %xmm0, %xmm0
 ; BF16-NEXT:    retq
 ;
@@ -308,9 +306,8 @@ define <4 x bfloat> @uitofp_v4i64_to_v4bf16(<4 x i64> %a) {
 ; BF16-NEXT:    vmovq %xmm0, %rsi
 ; BF16-NEXT:    vcvtusi2ss %rsi, %xmm15, %xmm0
 ; BF16-NEXT:    vcvtneps2bf16 %xmm0, %xmm0
-; BF16-NEXT:    vmovd %xmm0, %esi
-; BF16-NEXT:    movzwl %si, %esi
-; BF16-NEXT:    vmovd %esi, %xmm0
+; BF16-NEXT:    vpxor %xmm1, %xmm1, %xmm1
+; BF16-NEXT:    vpblendw {{.*#+}} xmm0 = xmm0[0],xmm1[1,2,3,4,5,6,7]
 ; BF16-NEXT:    vpinsrw $1, %edx, %xmm0, %xmm0
 ; BF16-NEXT:    vpinsrw $2, %ecx, %xmm0, %xmm0
 ; BF16-NEXT:    vpinsrw $3, %eax, %xmm0, %xmm0
@@ -358,13 +355,14 @@ define <8 x bfloat> @uitofp_v8i64_to_v8bf16(<8 x i64> %a) {
 ; BF16-NEXT:    vcvtusi2ss %r8, %xmm15, %xmm1
 ; BF16-NEXT:    vcvtneps2bf16 %xmm1, %xmm1
 ; BF16-NEXT:    vmovd %xmm1, %r8d
-; BF16-NEXT:    vpextrq $1, %xmm0, %r9
+; BF16-NEXT:    vmovq %xmm0, %r9
 ; BF16-NEXT:    vcvtusi2ss %r9, %xmm15, %xmm1
 ; BF16-NEXT:    vcvtneps2bf16 %xmm1, %xmm1
-; BF16-NEXT:    vmovq %xmm0, %r9
+; BF16-NEXT:    vpextrq $1, %xmm0, %r9
 ; BF16-NEXT:    vcvtusi2ss %r9, %xmm15, %xmm0
 ; BF16-NEXT:    vcvtneps2bf16 %xmm0, %xmm0
-; BF16-NEXT:    vpunpcklwd {{.*#+}} xmm0 = xmm0[0],xmm1[0],xmm0[1],xmm1[1],xmm0[2],xmm1[2],xmm0[3],xmm1[3]
+; BF16-NEXT:    vmovd %xmm0, %r9d
+; BF16-NEXT:    vpinsrw $1, %r9d, %xmm1, %xmm0
 ; BF16-NEXT:    vpinsrw $2, %r8d, %xmm0, %xmm0
 ; BF16-NEXT:    vpinsrw $3, %edi, %xmm0, %xmm0
 ; BF16-NEXT:    vpinsrw $4, %esi, %xmm0, %xmm0
@@ -433,8 +431,7 @@ define <4 x i32> @fptosi_v4bf16_to_v4i32(<4 x bfloat> %a) {
 define <2 x i32> @fptosi_v2bf16_to_v2i32(<2 x bfloat> %a) {
 ; CHECK-LABEL: fptosi_v2bf16_to_v2i32:
 ; CHECK:       # %bb.0:
-; CHECK-NEXT:    vpxor %xmm1, %xmm1, %xmm1
-; CHECK-NEXT:    vpunpcklwd {{.*#+}} xmm0 = xmm1[0],xmm0[0],xmm1[1],xmm0[1],xmm1[2],xmm0[2],xmm1[3],xmm0[3]
+; CHECK-NEXT:    vpshufb {{.*#+}} xmm0 = zero,zero,xmm0[0,1],zero,zero,xmm0[2,3],zero,zero,xmm0[8,9],zero,zero,xmm0[12,13]
 ; CHECK-NEXT:    vcvttps2dq %xmm0, %xmm0
 ; CHECK-NEXT:    retq
   %cvt = fptosi <2 x bfloat> %a to <2 x i32>
@@ -619,8 +616,7 @@ define <4 x i32> @fptoui_v4bf16_to_v4i32(<4 x bfloat> %a) {
 define <2 x i32> @fptoui_v2bf16_to_v2i32(<2 x bfloat> %a) {
 ; CHECK-LABEL: fptoui_v2bf16_to_v2i32:
 ; CHECK:       # %bb.0:
-; CHECK-NEXT:    vpxor %xmm1, %xmm1, %xmm1
-; CHECK-NEXT:    vpunpcklwd {{.*#+}} xmm0 = xmm1[0],xmm0[0],xmm1[1],xmm0[1],xmm1[2],xmm0[2],xmm1[3],xmm0[3]
+; CHECK-NEXT:    vpshufb {{.*#+}} xmm0 = zero,zero,xmm0[0,1],zero,zero,xmm0[2,3],zero,zero,xmm0[8,9],zero,zero,xmm0[12,13]
 ; CHECK-NEXT:    vcvttps2udq %xmm0, %xmm0
 ; CHECK-NEXT:    retq
   %cvt = fptoui <2 x bfloat> %a to <2 x i32>

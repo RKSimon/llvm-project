@@ -65,7 +65,7 @@ define <3 x i32> @f_29(<12 x i16> %a, <12 x i16> %b) {
 ; CHECK-NEXT:    por %xmm3, %xmm7
 ; CHECK-NEXT:    punpcklwd {{.*#+}} xmm2 = xmm2[0],xmm6[0],xmm2[1],xmm6[1],xmm2[2],xmm6[2],xmm2[3],xmm6[3]
 ; CHECK-NEXT:    movdqa %xmm7, %xmm3
-; CHECK-NEXT:    shufps {{.*#+}} xmm3 = xmm3[1,1],xmm1[1,1]
+; CHECK-NEXT:    shufps {{.*#+}} xmm3 = xmm3[1,0],xmm1[1,1]
 ; CHECK-NEXT:    movdqa %xmm0, %xmm4
 ; CHECK-NEXT:    shufps {{.*#+}} xmm4 = xmm4[1,3],xmm3[2,0]
 ; CHECK-NEXT:    pshufd {{.*#+}} xmm3 = xmm7[3,3,3,3]

@@ -91,11 +91,11 @@ define void @hoisted_index(ptr %p, <8 x i32> %idx, ptr %q, i64 %n) {
 ; SKX-NEXT:    .p2align 4
 ; SKX-NEXT:  .LBB1_1: # %loop
 ; SKX-NEXT:    # =>This Inner Loop Header: Depth=1
+; SKX-NEXT:    kxnorb %k0, %k0, %k1
 ; SKX-NEXT:    vxorps %xmm1, %xmm1, %xmm1
-; SKX-NEXT:    kxnorb %k0, %k0, %k1
 ; SKX-NEXT:    vgatherqps 4(%rdi,%zmm0), %ymm1 {%k1}
-; SKX-NEXT:    vxorps %xmm2, %xmm2, %xmm2
 ; SKX-NEXT:    kxnorb %k0, %k0, %k1
+; SKX-NEXT:    vxorps %xmm2, %xmm2, %xmm2
 ; SKX-NEXT:    vgatherqps 8(%rdi,%zmm0), %ymm2 {%k1}
 ; SKX-NEXT:    vaddps %ymm2, %ymm1, %ymm1
 ; SKX-NEXT:    vmovaps %ymm1, (%rsi)
@@ -117,20 +117,20 @@ define void @hoisted_index(ptr %p, <8 x i32> %idx, ptr %q, i64 %n) {
 ; AVX2-NEXT:    .p2align 4
 ; AVX2-NEXT:  .LBB1_1: # %loop
 ; AVX2-NEXT:    # =>This Inner Loop Header: Depth=1
-; AVX2-NEXT:    vpxor %xmm2, %xmm2, %xmm2
-; AVX2-NEXT:    vpcmpeqd %xmm3, %xmm3, %xmm3
-; AVX2-NEXT:    vgatherqps %xmm3, 4(%rdi,%ymm1), %xmm2
+; AVX2-NEXT:    vpcmpeqd %xmm2, %xmm2, %xmm2
 ; AVX2-NEXT:    vxorps %xmm3, %xmm3, %xmm3
-; AVX2-NEXT:    vpcmpeqd %xmm4, %xmm4, %xmm4
-; AVX2-NEXT:    vgatherqps %xmm4, 4(%rdi,%ymm0), %xmm3
-; AVX2-NEXT:    vinsertf128 $1, %xmm2, %ymm3, %ymm2
-; AVX2-NEXT:    vxorps %xmm3, %xmm3, %xmm3
-; AVX2-NEXT:    vpcmpeqd %xmm4, %xmm4, %xmm4
-; AVX2-NEXT:    vgatherqps %xmm4, 8(%rdi,%ymm1), %xmm3
+; AVX2-NEXT:    vgatherqps %xmm2, 4(%rdi,%ymm1), %xmm3
+; AVX2-NEXT:    vpcmpeqd %xmm2, %xmm2, %xmm2
 ; AVX2-NEXT:    vxorps %xmm4, %xmm4, %xmm4
-; AVX2-NEXT:    vpcmpeqd %xmm5, %xmm5, %xmm5
-; AVX2-NEXT:    vgatherqps %xmm5, 8(%rdi,%ymm0), %xmm4
-; AVX2-NEXT:    vinsertf128 $1, %xmm3, %ymm4, %ymm3
+; AVX2-NEXT:    vgatherqps %xmm2, 4(%rdi,%ymm0), %xmm4
+; AVX2-NEXT:    vinsertf128 $1, %xmm3, %ymm4, %ymm2
+; AVX2-NEXT:    vpcmpeqd %xmm3, %xmm3, %xmm3
+; AVX2-NEXT:    vxorps %xmm4, %xmm4, %xmm4
+; AVX2-NEXT:    vgatherqps %xmm3, 8(%rdi,%ymm1), %xmm4
+; AVX2-NEXT:    vpcmpeqd %xmm3, %xmm3, %xmm3
+; AVX2-NEXT:    vxorps %xmm5, %xmm5, %xmm5
+; AVX2-NEXT:    vgatherqps %xmm3, 8(%rdi,%ymm0), %xmm5
+; AVX2-NEXT:    vinsertf128 $1, %xmm4, %ymm5, %ymm3
 ; AVX2-NEXT:    vaddps %ymm3, %ymm2, %ymm2
 ; AVX2-NEXT:    vmovaps %ymm2, (%rsi)
 ; AVX2-NEXT:    addq $32, %rsi

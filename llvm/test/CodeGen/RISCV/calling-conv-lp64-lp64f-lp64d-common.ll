@@ -300,10 +300,10 @@ define i64 @caller_large_struct() nounwind {
 ; RV64I-NEXT:    sd a1, 48(sp)
 ; RV64I-NEXT:    sd a2, 56(sp)
 ; RV64I-NEXT:    sd a3, 64(sp)
-; RV64I-NEXT:    sd a0, 8(sp)
-; RV64I-NEXT:    sd a1, 16(sp)
 ; RV64I-NEXT:    sd a2, 24(sp)
 ; RV64I-NEXT:    sd a3, 32(sp)
+; RV64I-NEXT:    sd a1, 16(sp)
+; RV64I-NEXT:    sd a0, 8(sp)
 ; RV64I-NEXT:    addi a0, sp, 8
 ; RV64I-NEXT:    call callee_large_struct
 ; RV64I-NEXT:    ld ra, 72(sp) # 8-byte Folded Reload

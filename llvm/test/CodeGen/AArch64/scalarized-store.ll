@@ -151,8 +151,8 @@ define void @div_v16i8(ptr %p, ptr %q) {
 define void @div_v8i16(ptr %p, ptr %q) {
 ; CHECK-SD-LABEL: div_v8i16:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    ldrh w8, [x0]
-; CHECK-SD-NEXT:    ldrh w9, [x1]
+; CHECK-SD-NEXT:    ldrh w8, [x0, #2]
+; CHECK-SD-NEXT:    ldrh w9, [x1, #2]
 ; CHECK-SD-NEXT:    ldrh w10, [x1, #4]
 ; CHECK-SD-NEXT:    ldrh w11, [x1, #6]
 ; CHECK-SD-NEXT:    ldrh w12, [x1, #8]
@@ -161,10 +161,10 @@ define void @div_v8i16(ptr %p, ptr %q) {
 ; CHECK-SD-NEXT:    ldrh w9, [x0, #4]
 ; CHECK-SD-NEXT:    ldrh w14, [x1, #12]
 ; CHECK-SD-NEXT:    ldrh w15, [x1, #14]
-; CHECK-SD-NEXT:    ldrh w16, [x1, #2]
+; CHECK-SD-NEXT:    ldrh w16, [x1]
 ; CHECK-SD-NEXT:    udiv w9, w9, w10
 ; CHECK-SD-NEXT:    ldrh w10, [x0, #6]
-; CHECK-SD-NEXT:    strh w8, [x0]
+; CHECK-SD-NEXT:    strh w8, [x0, #2]
 ; CHECK-SD-NEXT:    udiv w10, w10, w11
 ; CHECK-SD-NEXT:    ldrh w11, [x0, #8]
 ; CHECK-SD-NEXT:    strh w9, [x0, #4]
@@ -178,11 +178,11 @@ define void @div_v8i16(ptr %p, ptr %q) {
 ; CHECK-SD-NEXT:    ldrh w14, [x0, #14]
 ; CHECK-SD-NEXT:    strh w12, [x0, #10]
 ; CHECK-SD-NEXT:    udiv w14, w14, w15
-; CHECK-SD-NEXT:    ldrh w15, [x0, #2]
+; CHECK-SD-NEXT:    ldrh w15, [x0]
 ; CHECK-SD-NEXT:    strh w13, [x0, #12]
 ; CHECK-SD-NEXT:    udiv w15, w15, w16
 ; CHECK-SD-NEXT:    strh w14, [x0, #14]
-; CHECK-SD-NEXT:    strh w15, [x0, #2]
+; CHECK-SD-NEXT:    strh w15, [x0]
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: div_v8i16:
@@ -233,16 +233,17 @@ define void @div_v8i16(ptr %p, ptr %q) {
 define void @div_v4i32(ptr %p, ptr %q) {
 ; CHECK-SD-LABEL: div_v4i32:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    ldp w8, w11, [x1]
-; CHECK-SD-NEXT:    ldp w9, w10, [x0]
+; CHECK-SD-NEXT:    ldp w11, w8, [x0]
+; CHECK-SD-NEXT:    ldp w10, w9, [x1]
 ; CHECK-SD-NEXT:    ldp w12, w13, [x1, #8]
-; CHECK-SD-NEXT:    udiv w8, w9, w8
-; CHECK-SD-NEXT:    ldp w9, w14, [x0, #8]
+; CHECK-SD-NEXT:    udiv w8, w8, w9
+; CHECK-SD-NEXT:    ldr w9, [x0, #8]
 ; CHECK-SD-NEXT:    udiv w9, w9, w12
-; CHECK-SD-NEXT:    udiv w12, w14, w13
-; CHECK-SD-NEXT:    udiv w10, w10, w11
+; CHECK-SD-NEXT:    ldr w12, [x0, #12]
+; CHECK-SD-NEXT:    udiv w12, w12, w13
+; CHECK-SD-NEXT:    udiv w10, w11, w10
 ; CHECK-SD-NEXT:    stp w9, w12, [x0, #8]
-; CHECK-SD-NEXT:    stp w8, w10, [x0]
+; CHECK-SD-NEXT:    stp w10, w8, [x0]
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: div_v4i32:
@@ -277,11 +278,11 @@ define void @div_v4i32(ptr %p, ptr %q) {
 define void @div_v2i64(ptr %p, ptr %q) {
 ; CHECK-SD-LABEL: div_v2i64:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    ldp x8, x11, [x0]
-; CHECK-SD-NEXT:    ldp x9, x10, [x1]
+; CHECK-SD-NEXT:    ldp x11, x8, [x0]
+; CHECK-SD-NEXT:    ldp x10, x9, [x1]
 ; CHECK-SD-NEXT:    udiv x8, x8, x9
 ; CHECK-SD-NEXT:    udiv x9, x11, x10
-; CHECK-SD-NEXT:    stp x8, x9, [x0]
+; CHECK-SD-NEXT:    stp x9, x8, [x0]
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: div_v2i64:
@@ -696,17 +697,19 @@ define void @rem_v2f64(ptr %p, ptr %q) {
 define ptr @div_v4i32_preinc(ptr %p, ptr %q) {
 ; CHECK-SD-LABEL: div_v4i32_preinc:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    ldp w8, w11, [x0, #8]
-; CHECK-SD-NEXT:    ldp w9, w10, [x1, #8]
-; CHECK-SD-NEXT:    udiv w8, w8, w9
-; CHECK-SD-NEXT:    udiv w9, w11, w10
-; CHECK-SD-NEXT:    ldp w10, w13, [x1]
-; CHECK-SD-NEXT:    ldp w11, w12, [x0]
+; CHECK-SD-NEXT:    ldr w8, [x1]
+; CHECK-SD-NEXT:    ldr w9, [x0]
+; CHECK-SD-NEXT:    ldr w10, [x1, #12]
+; CHECK-SD-NEXT:    udiv w8, w9, w8
+; CHECK-SD-NEXT:    ldp w9, w11, [x1, #4]
+; CHECK-SD-NEXT:    str w8, [x0, #16]!
+; CHECK-SD-NEXT:    ldp w12, w8, [x0, #-12]
+; CHECK-SD-NEXT:    udiv w8, w8, w11
+; CHECK-SD-NEXT:    ldur w11, [x0, #-4]
 ; CHECK-SD-NEXT:    udiv w10, w11, w10
-; CHECK-SD-NEXT:    udiv w11, w12, w13
-; CHECK-SD-NEXT:    str w10, [x0, #16]!
-; CHECK-SD-NEXT:    stp w8, w9, [x0, #8]
-; CHECK-SD-NEXT:    str w11, [x0, #4]
+; CHECK-SD-NEXT:    udiv w9, w12, w9
+; CHECK-SD-NEXT:    stp w8, w10, [x0, #8]
+; CHECK-SD-NEXT:    str w9, [x0, #4]
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: div_v4i32_preinc:
@@ -742,17 +745,19 @@ define ptr @div_v4i32_preinc(ptr %p, ptr %q) {
 define ptr @div_v4i32_predec(ptr %p, ptr %q) {
 ; CHECK-SD-LABEL: div_v4i32_predec:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    ldp w8, w11, [x0, #8]
-; CHECK-SD-NEXT:    ldp w9, w10, [x1, #8]
-; CHECK-SD-NEXT:    udiv w8, w8, w9
-; CHECK-SD-NEXT:    udiv w9, w11, w10
-; CHECK-SD-NEXT:    ldp w10, w13, [x1]
-; CHECK-SD-NEXT:    ldp w11, w12, [x0]
+; CHECK-SD-NEXT:    ldr w8, [x1]
+; CHECK-SD-NEXT:    ldr w9, [x0]
+; CHECK-SD-NEXT:    ldr w10, [x1, #12]
+; CHECK-SD-NEXT:    udiv w8, w9, w8
+; CHECK-SD-NEXT:    ldp w9, w11, [x1, #4]
+; CHECK-SD-NEXT:    str w8, [x0, #-16]!
+; CHECK-SD-NEXT:    ldp w12, w8, [x0, #20]
+; CHECK-SD-NEXT:    udiv w8, w8, w11
+; CHECK-SD-NEXT:    ldr w11, [x0, #28]
 ; CHECK-SD-NEXT:    udiv w10, w11, w10
-; CHECK-SD-NEXT:    udiv w11, w12, w13
-; CHECK-SD-NEXT:    str w10, [x0, #-16]!
-; CHECK-SD-NEXT:    stp w8, w9, [x0, #8]
-; CHECK-SD-NEXT:    str w11, [x0, #4]
+; CHECK-SD-NEXT:    udiv w9, w12, w9
+; CHECK-SD-NEXT:    stp w8, w10, [x0, #8]
+; CHECK-SD-NEXT:    str w9, [x0, #4]
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: div_v4i32_predec:
@@ -788,18 +793,19 @@ define ptr @div_v4i32_predec(ptr %p, ptr %q) {
 define ptr @div_v4i32_postinc(ptr %p, ptr %q) {
 ; CHECK-SD-LABEL: div_v4i32_postinc:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    ldp w10, w14, [x1]
-; CHECK-SD-NEXT:    ldr w9, [x0]
+; CHECK-SD-NEXT:    ldp w12, w9, [x0]
+; CHECK-SD-NEXT:    ldp w11, w10, [x1]
+; CHECK-SD-NEXT:    ldp w13, w14, [x1, #8]
 ; CHECK-SD-NEXT:    mov x8, x0
-; CHECK-SD-NEXT:    ldp w11, w12, [x1, #8]
 ; CHECK-SD-NEXT:    udiv w9, w9, w10
-; CHECK-SD-NEXT:    ldp w10, w13, [x0, #8]
-; CHECK-SD-NEXT:    udiv w10, w10, w11
-; CHECK-SD-NEXT:    ldr w11, [x0, #4]
-; CHECK-SD-NEXT:    udiv w11, w11, w14
-; CHECK-SD-NEXT:    udiv w12, w13, w12
-; CHECK-SD-NEXT:    stp w9, w11, [x0], #16
-; CHECK-SD-NEXT:    stp w10, w12, [x8, #8]
+; CHECK-SD-NEXT:    ldr w10, [x0, #8]
+; CHECK-SD-NEXT:    udiv w10, w10, w13
+; CHECK-SD-NEXT:    ldr w13, [x0, #12]
+; CHECK-SD-NEXT:    udiv w13, w13, w14
+; CHECK-SD-NEXT:    udiv w11, w12, w11
+; CHECK-SD-NEXT:    stp w10, w13, [x0, #8]
+; CHECK-SD-NEXT:    add x0, x0, #16
+; CHECK-SD-NEXT:    stp w11, w9, [x8]
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: div_v4i32_postinc:
@@ -835,18 +841,20 @@ define ptr @div_v4i32_postinc(ptr %p, ptr %q) {
 define ptr @div_v4i32_postdec(ptr %p, ptr %q) {
 ; CHECK-SD-LABEL: div_v4i32_postdec:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    ldp w10, w14, [x1]
-; CHECK-SD-NEXT:    ldr w9, [x0]
+; CHECK-SD-NEXT:    ldp w12, w9, [x0]
+; CHECK-SD-NEXT:    ldp w11, w10, [x1]
+; CHECK-SD-NEXT:    ldp w13, w14, [x1, #8]
 ; CHECK-SD-NEXT:    mov x8, x0
-; CHECK-SD-NEXT:    ldp w11, w12, [x1, #8]
 ; CHECK-SD-NEXT:    udiv w9, w9, w10
-; CHECK-SD-NEXT:    ldp w10, w13, [x0, #8]
-; CHECK-SD-NEXT:    udiv w10, w10, w11
-; CHECK-SD-NEXT:    ldr w11, [x0, #4]
-; CHECK-SD-NEXT:    udiv w11, w11, w14
-; CHECK-SD-NEXT:    udiv w12, w13, w12
-; CHECK-SD-NEXT:    stp w9, w11, [x0], #-16
-; CHECK-SD-NEXT:    stp w10, w12, [x8, #8]
+; CHECK-SD-NEXT:    ldr w10, [x0, #8]
+; CHECK-SD-NEXT:    udiv w10, w10, w13
+; CHECK-SD-NEXT:    ldr w13, [x0, #12]
+; CHECK-SD-NEXT:    udiv w13, w13, w14
+; CHECK-SD-NEXT:    stp w9, w10, [x8, #4]
+; CHECK-SD-NEXT:    udiv w11, w12, w11
+; CHECK-SD-NEXT:    str w13, [x0, #12]
+; CHECK-SD-NEXT:    sub x0, x0, #16
+; CHECK-SD-NEXT:    str w11, [x8]
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: div_v4i32_postdec:
@@ -882,14 +890,11 @@ define ptr @div_v4i32_postdec(ptr %p, ptr %q) {
 define void @f(ptr %p) {
 ; CHECK-SD-LABEL: f:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    movi d0, #0000000000000000
-; CHECK-SD-NEXT:    movi v1.2d, #0000000000000000
-; CHECK-SD-NEXT:    movi v2.2d, #0000000000000000
-; CHECK-SD-NEXT:    fmov x8, d0
-; CHECK-SD-NEXT:    mov v1.d[1], x8
-; CHECK-SD-NEXT:    mov v2.d[1], x8
-; CHECK-SD-NEXT:    str q1, [x0]
-; CHECK-SD-NEXT:    stur q2, [x0, #24]
+; CHECK-SD-NEXT:    movi d1, #0000000000000000
+; CHECK-SD-NEXT:    fmov d0, xzr
+; CHECK-SD-NEXT:    str xzr, [x0, #24]
+; CHECK-SD-NEXT:    str q0, [x0]
+; CHECK-SD-NEXT:    str d1, [x0, #32]
 ; CHECK-SD-NEXT:    str xzr, [x0, #48]
 ; CHECK-SD-NEXT:    ret
 ;

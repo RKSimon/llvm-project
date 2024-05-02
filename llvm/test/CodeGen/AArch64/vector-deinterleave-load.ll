@@ -121,10 +121,13 @@ entry:
 define void @aarch64_vector_deinterleave_v8f64_load(ptr %src, ptr %dst0, ptr %dst1) {
 ; CHECK-LABEL: aarch64_vector_deinterleave_v8f64_load:
 ; CHECK:       // %bb.0: // %entry
-; CHECK-NEXT:    ld2 { v0.2d, v1.2d }, [x0], #32
-; CHECK-NEXT:    ld2 { v2.2d, v3.2d }, [x0]
-; CHECK-NEXT:    stp q0, q2, [x1]
-; CHECK-NEXT:    stp q1, q3, [x2]
+; CHECK-NEXT:    ldr q0, [x0, #48]
+; CHECK-NEXT:    ld2 { v1.2d, v2.2d }, [x0], #32
+; CHECK-NEXT:    ldr q3, [x0]
+; CHECK-NEXT:    zip1 v4.2d, v3.2d, v0.2d
+; CHECK-NEXT:    zip2 v0.2d, v3.2d, v0.2d
+; CHECK-NEXT:    stp q1, q4, [x1]
+; CHECK-NEXT:    stp q2, q0, [x2]
 ; CHECK-NEXT:    ret
 entry:
   %wide.vec = load <8 x double>, ptr %src, align 8
@@ -160,12 +163,19 @@ entry:
 define void @aarch64_vector_deinterleave_v16f64_load(ptr %src, ptr %dst0, ptr %dst1, ptr %dst2, ptr %dst3) {
 ; CHECK-LABEL: aarch64_vector_deinterleave_v16f64_load:
 ; CHECK:       // %bb.0: // %entry
-; CHECK-NEXT:    ld4 { v0.2d, v1.2d, v2.2d, v3.2d }, [x0], #64
-; CHECK-NEXT:    ld4 { v4.2d, v5.2d, v6.2d, v7.2d }, [x0]
-; CHECK-NEXT:    stp q0, q4, [x1]
-; CHECK-NEXT:    stp q1, q5, [x2]
-; CHECK-NEXT:    stp q2, q6, [x3]
-; CHECK-NEXT:    stp q3, q7, [x4]
+; CHECK-NEXT:    mov x8, x0
+; CHECK-NEXT:    ldp q6, q5, [x0, #80]
+; CHECK-NEXT:    ld4 { v0.2d, v1.2d, v2.2d, v3.2d }, [x8], #64
+; CHECK-NEXT:    ldr q4, [x8]
+; CHECK-NEXT:    ldr q16, [x0, #112]
+; CHECK-NEXT:    zip1 v7.2d, v4.2d, v5.2d
+; CHECK-NEXT:    zip2 v4.2d, v4.2d, v5.2d
+; CHECK-NEXT:    zip1 v5.2d, v6.2d, v16.2d
+; CHECK-NEXT:    zip2 v6.2d, v6.2d, v16.2d
+; CHECK-NEXT:    stp q0, q7, [x1]
+; CHECK-NEXT:    stp q1, q4, [x2]
+; CHECK-NEXT:    stp q2, q5, [x3]
+; CHECK-NEXT:    stp q3, q6, [x4]
 ; CHECK-NEXT:    ret
 entry:
   %wide.vec = load <16 x double>, ptr %src, align 8

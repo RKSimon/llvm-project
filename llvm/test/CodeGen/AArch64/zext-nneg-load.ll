@@ -4,12 +4,13 @@
 define i32 @select_signtest_ult_i8(ptr %p, i8 %a, i32 %b) {
 ; CHECK-LABEL: select_signtest_ult_i8:
 ; CHECK:       // %bb.0:
-; CHECK-NEXT:    ldrb w8, [x0]
+; CHECK-NEXT:    ldrsb w8, [x0]
+; CHECK-NEXT:    and w9, w8, #0xff
+; CHECK-NEXT:    cmp w9, w1, uxtb
 ; CHECK-NEXT:    mov w9, #11 // =0xb
-; CHECK-NEXT:    cmp w8, w1, uxtb
 ; CHECK-NEXT:    csel w9, w8, w9, lo
-; CHECK-NEXT:    tst w8, #0x80
-; CHECK-NEXT:    csel w0, w2, w9, ne
+; CHECK-NEXT:    cmp w8, #0
+; CHECK-NEXT:    csel w0, w2, w9, mi
 ; CHECK-NEXT:    ret
   %v = load i8, ptr %p, align 1
   %neg = icmp slt i8 %v, 0

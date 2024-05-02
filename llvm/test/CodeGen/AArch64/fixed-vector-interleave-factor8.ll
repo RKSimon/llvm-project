@@ -7786,29 +7786,29 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; NEON-NEXT:    ld4 { v16.16b, v17.16b, v18.16b, v19.16b }, [x0], #64
 ; NEON-NEXT:    ld4 { v20.16b, v21.16b, v22.16b, v23.16b }, [x0]
 ; NEON-NEXT:    uzp1 v24.16b, v4.16b, v0.16b
-; NEON-NEXT:    uzp1 v27.16b, v5.16b, v1.16b
+; NEON-NEXT:    uzp1 v26.16b, v5.16b, v1.16b
+; NEON-NEXT:    uzp1 v28.16b, v6.16b, v2.16b
 ; NEON-NEXT:    uzp1 v25.16b, v16.16b, v20.16b
-; NEON-NEXT:    uzp1 v26.16b, v17.16b, v21.16b
-; NEON-NEXT:    uzp1 v28.16b, v18.16b, v22.16b
+; NEON-NEXT:    uzp1 v27.16b, v17.16b, v21.16b
 ; NEON-NEXT:    stp q25, q24, [x1]
-; NEON-NEXT:    uzp1 v24.16b, v6.16b, v2.16b
-; NEON-NEXT:    uzp1 v25.16b, v19.16b, v23.16b
-; NEON-NEXT:    stp q26, q27, [x1, #32]
-; NEON-NEXT:    uzp1 v26.16b, v7.16b, v3.16b
-; NEON-NEXT:    uzp2 v27.16b, v16.16b, v20.16b
-; NEON-NEXT:    uzp2 v16.16b, v19.16b, v23.16b
-; NEON-NEXT:    stp q28, q24, [x1, #64]
-; NEON-NEXT:    uzp2 v28.16b, v4.16b, v0.16b
-; NEON-NEXT:    uzp2 v24.16b, v17.16b, v21.16b
-; NEON-NEXT:    stp q25, q26, [x1, #96]
-; NEON-NEXT:    uzp2 v25.16b, v5.16b, v1.16b
-; NEON-NEXT:    uzp2 v26.16b, v18.16b, v22.16b
+; NEON-NEXT:    uzp1 v24.16b, v18.16b, v22.16b
+; NEON-NEXT:    uzp1 v25.16b, v7.16b, v3.16b
+; NEON-NEXT:    stp q27, q26, [x1, #32]
+; NEON-NEXT:    uzp1 v26.16b, v19.16b, v23.16b
+; NEON-NEXT:    uzp2 v27.16b, v4.16b, v0.16b
 ; NEON-NEXT:    uzp2 v0.16b, v7.16b, v3.16b
-; NEON-NEXT:    stp q27, q28, [x1, #128]
-; NEON-NEXT:    uzp2 v27.16b, v6.16b, v2.16b
-; NEON-NEXT:    stp q24, q25, [x1, #160]
-; NEON-NEXT:    stp q26, q27, [x1, #192]
-; NEON-NEXT:    stp q16, q0, [x1, #224]
+; NEON-NEXT:    stp q24, q28, [x1, #64]
+; NEON-NEXT:    uzp2 v28.16b, v16.16b, v20.16b
+; NEON-NEXT:    uzp2 v24.16b, v5.16b, v1.16b
+; NEON-NEXT:    stp q26, q25, [x1, #96]
+; NEON-NEXT:    uzp2 v25.16b, v17.16b, v21.16b
+; NEON-NEXT:    uzp2 v26.16b, v6.16b, v2.16b
+; NEON-NEXT:    uzp2 v1.16b, v19.16b, v23.16b
+; NEON-NEXT:    stp q28, q27, [x1, #128]
+; NEON-NEXT:    uzp2 v27.16b, v18.16b, v22.16b
+; NEON-NEXT:    stp q25, q24, [x1, #160]
+; NEON-NEXT:    stp q27, q26, [x1, #192]
+; NEON-NEXT:    stp q1, q0, [x1, #224]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_i8:
@@ -7830,7 +7830,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    .cfi_offset b13, -64
 ; SVE-NEXT:    .cfi_offset b14, -72
 ; SVE-NEXT:    .cfi_offset b15, -80
-; SVE-NEXT:    ldp q18, q26, [x0, #224]
+; SVE-NEXT:    ldp q18, q26, [x0, #96]
 ; SVE-NEXT:    mov z0.b, z26.b[15]
 ; SVE-NEXT:    mov z1.b, z26.b[13]
 ; SVE-NEXT:    mov z2.b, z26.b[11]
@@ -7857,7 +7857,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z2.b, z17.b, z16.b
 ; SVE-NEXT:    zip1 z3.b, z5.b, z4.b
 ; SVE-NEXT:    zip1 z4.b, z7.b, z6.b
-; SVE-NEXT:    ldp q17, q6, [x0, #192]
+; SVE-NEXT:    ldp q17, q6, [x0, #64]
 ; SVE-NEXT:    zip1 z5.b, z20.b, z19.b
 ; SVE-NEXT:    zip1 z0.s, z1.s, z0.s
 ; SVE-NEXT:    zip1 z1.h, z3.h, z2.h
@@ -7894,7 +7894,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z0.h, z3.h, z2.h
 ; SVE-NEXT:    zip1 z1.h, z5.h, z4.h
 ; SVE-NEXT:    zip1 z2.h, z16.h, z6.h
-; SVE-NEXT:    ldp q17, q16, [x0, #160]
+; SVE-NEXT:    ldp q17, q16, [x0, #32]
 ; SVE-NEXT:    str z7, [sp, #43, mul vl] // 16-byte Folded Spill
 ; SVE-NEXT:    zip1 z3.h, z20.h, z19.h
 ; SVE-NEXT:    mov z4.b, z7.b[15]
@@ -7928,7 +7928,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z2.b, z7.b[7]
 ; SVE-NEXT:    mov z3.b, z7.b[5]
 ; SVE-NEXT:    zip1 z21.b, z20.b, z4.b
-; SVE-NEXT:    ldp q7, q5, [x0, #128]
+; SVE-NEXT:    ldp q7, q5, [x0]
 ; SVE-NEXT:    mov z4.b, z6.b[11]
 ; SVE-NEXT:    zip1 z22.b, z24.b, z23.b
 ; SVE-NEXT:    mov z20.b, z6.b[9]
@@ -7990,7 +7990,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z25.h, z8.h, z31.h
 ; SVE-NEXT:    zip1 z4.h, z4.h, z9.h
 ; SVE-NEXT:    zip1 z1.h, z21.h, z19.h
-; SVE-NEXT:    ldp q19, q16, [x0, #96]
+; SVE-NEXT:    ldp q19, q16, [x0, #224]
 ; SVE-NEXT:    zip1 z0.h, z0.h, z2.h
 ; SVE-NEXT:    zip1 z20.s, z28.s, z27.s
 ; SVE-NEXT:    zip1 z2.s, z5.s, z3.s
@@ -8051,7 +8051,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z15.b, z19.b[5]
 ; SVE-NEXT:    zip1 z30.b, z11.b, z10.b
 ; SVE-NEXT:    zip1 z31.b, z13.b, z12.b
-; SVE-NEXT:    ldp q9, q12, [x0, #64]
+; SVE-NEXT:    ldp q9, q12, [x0, #192]
 ; SVE-NEXT:    zip1 z1.b, z1.b, z2.b
 ; SVE-NEXT:    zip1 z0.b, z0.b, z27.b
 ; SVE-NEXT:    zip1 z2.h, z3.h, z4.h
@@ -8105,9 +8105,9 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z16.b, z23.b, z20.b
 ; SVE-NEXT:    zip1 z23.b, z30.b, z29.b
 ; SVE-NEXT:    zip1 z29.b, z10.b, z31.b
-; SVE-NEXT:    ldr q31, [x0, #32]
+; SVE-NEXT:    ldr q31, [x0, #160]
 ; SVE-NEXT:    zip1 z30.b, z13.b, z11.b
-; SVE-NEXT:    ldr q11, [x0, #48]
+; SVE-NEXT:    ldr q11, [x0, #176]
 ; SVE-NEXT:    zip1 z10.b, z15.b, z14.b
 ; SVE-NEXT:    zip1 z0.b, z0.b, z6.b
 ; SVE-NEXT:    zip1 z25.d, z3.d, z5.d
@@ -8164,7 +8164,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z5.h, z6.h, z5.h
 ; SVE-NEXT:    zip1 z0.h, z0.h, z2.h
 ; SVE-NEXT:    zip1 z22.b, z30.b, z16.b
-; SVE-NEXT:    ldp q30, q8, [x0]
+; SVE-NEXT:    ldp q30, q8, [x0, #128]
 ; SVE-NEXT:    zip1 z29.h, z23.h, z17.h
 ; SVE-NEXT:    zip1 z28.b, z7.b, z1.b
 ; SVE-NEXT:    zip1 z27.b, z14.b, z13.b
@@ -9397,7 +9397,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z3, [sp, #37, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z6.s, z18.s, z6.s
 ; SVE-NEXT:    ldr z18, [sp, #24, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q0, q1, [x1]
+; SVE-NEXT:    stp q1, q0, [x1]
 ; SVE-NEXT:    zip1 z2.s, z2.s, z7.s
 ; SVE-NEXT:    ldr z7, [sp, #25, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z16.s, z16.s, z18.s
@@ -9421,14 +9421,14 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z17, [sp, #10, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z4.s, z18.s, z4.s
 ; SVE-NEXT:    ldr z18, [sp, #51, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q2, q0, [x1, #32]
+; SVE-NEXT:    stp q0, q2, [x1, #32]
 ; SVE-NEXT:    ldr z0, [sp, #13, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z2.d, z5.d, z3.d
 ; SVE-NEXT:    ldr z3, [sp, #16, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr z5, [sp, #39, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z7.s, z17.s, z7.s
 ; SVE-NEXT:    ldr z17, [sp, #47, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q1, q2, [x1, #64]
+; SVE-NEXT:    stp q2, q1, [x1, #64]
 ; SVE-NEXT:    ldr z1, [sp, #44, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr z2, [sp, #52, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z3.s, z5.s, z3.s
@@ -9441,7 +9441,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z6, [sp, #41, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z4.h, z5.h, z4.h
 ; SVE-NEXT:    ldr z5, [sp, #31, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q0, q1, [x1, #96]
+; SVE-NEXT:    stp q1, q0, [x1, #96]
 ; SVE-NEXT:    ldr z0, [sp, #19, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr z1, [sp, #21, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z5.h, z7.h, z5.h
@@ -9452,7 +9452,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z4, [sp, #40, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z6.h, z7.h, z6.h
 ; SVE-NEXT:    ldr z7, [sp, #20, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q2, q0, [x1, #128]
+; SVE-NEXT:    stp q0, q2, [x1, #128]
 ; SVE-NEXT:    ldr z2, [sp, #33, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr z0, [sp, #42, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z3.s, z7.s, z3.s
@@ -9469,7 +9469,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z7, [sp, #45, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z2.d, z2.d, z4.d
 ; SVE-NEXT:    ldr z4, [sp, #55, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q1, q2, [x1, #160]
+; SVE-NEXT:    stp q2, q1, [x1, #160]
 ; SVE-NEXT:    zip1 z6.s, z7.s, z6.s
 ; SVE-NEXT:    ldr z7, [sp, #36, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z0.d, z0.d, z5.d
@@ -9478,7 +9478,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z3.s, z16.s, z3.s
 ; SVE-NEXT:    ldr z16, [sp, #48, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z5.d, z7.d, z6.d
-; SVE-NEXT:    stp q0, q5, [x1, #192]
+; SVE-NEXT:    stp q5, q0, [x1, #192]
 ; SVE-NEXT:    zip1 z16.s, z17.s, z16.s
 ; SVE-NEXT:    ldr z17, [sp, #54, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z4.s, z17.s, z4.s
@@ -9486,7 +9486,7 @@ define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z1.d, z16.d, z3.d
 ; SVE-NEXT:    zip1 z17.s, z18.s, z17.s
 ; SVE-NEXT:    zip1 z2.d, z17.d, z4.d
-; SVE-NEXT:    stp q1, q2, [x1, #224]
+; SVE-NEXT:    stp q2, q1, [x1, #224]
 ; SVE-NEXT:    addvl sp, sp, #31
 ; SVE-NEXT:    addvl sp, sp, #25
 ; SVE-NEXT:    ldp d9, d8, [sp, #48] // 16-byte Folded Reload
@@ -10184,29 +10184,29 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; NEON-NEXT:    ld4 { v16.8h, v17.8h, v18.8h, v19.8h }, [x0], #64
 ; NEON-NEXT:    ld4 { v20.8h, v21.8h, v22.8h, v23.8h }, [x0]
 ; NEON-NEXT:    uzp1 v24.8h, v4.8h, v0.8h
-; NEON-NEXT:    uzp1 v27.8h, v5.8h, v1.8h
+; NEON-NEXT:    uzp1 v26.8h, v5.8h, v1.8h
+; NEON-NEXT:    uzp1 v28.8h, v6.8h, v2.8h
 ; NEON-NEXT:    uzp1 v25.8h, v16.8h, v20.8h
-; NEON-NEXT:    uzp1 v26.8h, v17.8h, v21.8h
-; NEON-NEXT:    uzp1 v28.8h, v18.8h, v22.8h
+; NEON-NEXT:    uzp1 v27.8h, v17.8h, v21.8h
 ; NEON-NEXT:    stp q25, q24, [x1]
-; NEON-NEXT:    uzp1 v24.8h, v6.8h, v2.8h
-; NEON-NEXT:    uzp1 v25.8h, v19.8h, v23.8h
-; NEON-NEXT:    stp q26, q27, [x1, #32]
-; NEON-NEXT:    uzp1 v26.8h, v7.8h, v3.8h
-; NEON-NEXT:    uzp2 v27.8h, v16.8h, v20.8h
-; NEON-NEXT:    uzp2 v16.8h, v19.8h, v23.8h
-; NEON-NEXT:    stp q28, q24, [x1, #64]
-; NEON-NEXT:    uzp2 v28.8h, v4.8h, v0.8h
-; NEON-NEXT:    uzp2 v24.8h, v17.8h, v21.8h
-; NEON-NEXT:    stp q25, q26, [x1, #96]
-; NEON-NEXT:    uzp2 v25.8h, v5.8h, v1.8h
-; NEON-NEXT:    uzp2 v26.8h, v18.8h, v22.8h
+; NEON-NEXT:    uzp1 v24.8h, v18.8h, v22.8h
+; NEON-NEXT:    uzp1 v25.8h, v7.8h, v3.8h
+; NEON-NEXT:    stp q27, q26, [x1, #32]
+; NEON-NEXT:    uzp1 v26.8h, v19.8h, v23.8h
+; NEON-NEXT:    uzp2 v27.8h, v4.8h, v0.8h
 ; NEON-NEXT:    uzp2 v0.8h, v7.8h, v3.8h
-; NEON-NEXT:    stp q27, q28, [x1, #128]
-; NEON-NEXT:    uzp2 v27.8h, v6.8h, v2.8h
-; NEON-NEXT:    stp q24, q25, [x1, #160]
-; NEON-NEXT:    stp q26, q27, [x1, #192]
-; NEON-NEXT:    stp q16, q0, [x1, #224]
+; NEON-NEXT:    stp q24, q28, [x1, #64]
+; NEON-NEXT:    uzp2 v28.8h, v16.8h, v20.8h
+; NEON-NEXT:    uzp2 v24.8h, v5.8h, v1.8h
+; NEON-NEXT:    stp q26, q25, [x1, #96]
+; NEON-NEXT:    uzp2 v25.8h, v17.8h, v21.8h
+; NEON-NEXT:    uzp2 v26.8h, v6.8h, v2.8h
+; NEON-NEXT:    uzp2 v1.8h, v19.8h, v23.8h
+; NEON-NEXT:    stp q28, q27, [x1, #128]
+; NEON-NEXT:    uzp2 v27.8h, v18.8h, v22.8h
+; NEON-NEXT:    stp q25, q24, [x1, #160]
+; NEON-NEXT:    stp q27, q26, [x1, #192]
+; NEON-NEXT:    stp q1, q0, [x1, #224]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_i16:
@@ -10227,8 +10227,8 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    .cfi_offset b13, -64
 ; SVE-NEXT:    .cfi_offset b14, -72
 ; SVE-NEXT:    .cfi_offset b15, -80
-; SVE-NEXT:    ldp q5, q3, [x0, #224]
-; SVE-NEXT:    ldp q22, q8, [x0, #192]
+; SVE-NEXT:    ldp q5, q3, [x0, #96]
+; SVE-NEXT:    ldp q22, q8, [x0, #64]
 ; SVE-NEXT:    str z3, [sp, #31, mul vl] // 16-byte Folded Spill
 ; SVE-NEXT:    mov z0.h, z3.h[7]
 ; SVE-NEXT:    mov z1.h, z3.h[5]
@@ -10251,7 +10251,7 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z16.h, z22.h[7]
 ; SVE-NEXT:    mov z21.h, z22.h[3]
 ; SVE-NEXT:    mov z23.h, z22.h[1]
-; SVE-NEXT:    ldp q25, q5, [x0, #160]
+; SVE-NEXT:    ldp q25, q5, [x0, #32]
 ; SVE-NEXT:    zip1 z0.s, z1.s, z0.s
 ; SVE-NEXT:    zip1 z1.s, z3.s, z2.s
 ; SVE-NEXT:    zip1 z2.h, z18.h, z17.h
@@ -10261,7 +10261,7 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z16.d, z5.d
 ; SVE-NEXT:    mov z19.h, z5.h[7]
 ; SVE-NEXT:    mov z21.h, z5.h[5]
-; SVE-NEXT:    ldp q6, q7, [x0, #128]
+; SVE-NEXT:    ldp q6, q7, [x0]
 ; SVE-NEXT:    str z5, [sp, #25, mul vl] // 16-byte Folded Spill
 ; SVE-NEXT:    zip1 z5.d, z1.d, z0.d
 ; SVE-NEXT:    zip1 z0.s, z3.s, z2.s
@@ -10287,12 +10287,12 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z3.h, z4.h, z3.h
 ; SVE-NEXT:    zip1 z4.h, z19.h, z18.h
 ; SVE-NEXT:    zip1 z18.h, z23.h, z21.h
-; SVE-NEXT:    ldr q21, [x0]
+; SVE-NEXT:    ldr q21, [x0, #128]
 ; SVE-NEXT:    zip1 z6.d, z1.d, z0.d
 ; SVE-NEXT:    zip1 z0.h, z26.h, z24.h
 ; SVE-NEXT:    zip1 z1.h, z28.h, z27.h
 ; SVE-NEXT:    zip1 z23.h, z30.h, z29.h
-; SVE-NEXT:    ldp q28, q30, [x0, #96]
+; SVE-NEXT:    ldp q28, q30, [x0, #224]
 ; SVE-NEXT:    zip1 z24.h, z9.h, z31.h
 ; SVE-NEXT:    str z6, [sp, #18, mul vl] // 16-byte Folded Spill
 ; SVE-NEXT:    zip1 z2.s, z3.s, z2.s
@@ -10337,9 +10337,9 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z26.h, z9.h, z31.h
 ; SVE-NEXT:    zip1 z27.h, z11.h, z10.h
 ; SVE-NEXT:    zip1 z29.h, z13.h, z12.h
-; SVE-NEXT:    ldr q13, [x0, #16]
+; SVE-NEXT:    ldr q13, [x0, #144]
 ; SVE-NEXT:    zip1 z31.h, z15.h, z14.h
-; SVE-NEXT:    ldp q14, q11, [x0, #64]
+; SVE-NEXT:    ldp q14, q11, [x0, #192]
 ; SVE-NEXT:    zip1 z0.h, z0.h, z1.h
 ; SVE-NEXT:    zip1 z1.s, z5.s, z6.s
 ; SVE-NEXT:    zip1 z2.s, z2.s, z3.s
@@ -10347,7 +10347,7 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z4.s, z26.s, z24.s
 ; SVE-NEXT:    zip1 z5.s, z29.s, z27.s
 ; SVE-NEXT:    zip1 z0.s, z0.s, z31.s
-; SVE-NEXT:    ldp q29, q31, [x0, #32]
+; SVE-NEXT:    ldp q29, q31, [x0, #160]
 ; SVE-NEXT:    mov z6.h, z11.h[7]
 ; SVE-NEXT:    mov z24.h, z11.h[5]
 ; SVE-NEXT:    zip1 z16.d, z2.d, z1.d
@@ -10953,16 +10953,16 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z4.s, z17.s, z4.s
 ; SVE-NEXT:    ldr z17, [sp, #23, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z0.d, z0.d, z16.d
-; SVE-NEXT:    stp q3, q6, [x1]
+; SVE-NEXT:    stp q6, q3, [x1]
 ; SVE-NEXT:    zip1 z2.d, z5.d, z2.d
 ; SVE-NEXT:    mov z3.h, z23.h[3]
-; SVE-NEXT:    stp q1, q18, [x1, #64]
+; SVE-NEXT:    stp q18, q1, [x1, #64]
 ; SVE-NEXT:    ldr z18, [sp, #27, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    mov z5.h, z23.h[1]
 ; SVE-NEXT:    zip1 z17.s, z11.s, z17.s
 ; SVE-NEXT:    mov z6.h, z31.h[1]
 ; SVE-NEXT:    zip1 z7.d, z12.d, z7.d
-; SVE-NEXT:    stp q0, q2, [x1, #32]
+; SVE-NEXT:    stp q2, q0, [x1, #32]
 ; SVE-NEXT:    mov z0.h, z31.h[3]
 ; SVE-NEXT:    mov z2.h, z20.h[3]
 ; SVE-NEXT:    zip1 z3.h, z5.h, z3.h
@@ -10975,7 +10975,7 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z6, [sp, #3, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z2.h, z16.h, z2.h
 ; SVE-NEXT:    ldr z16, [sp, #12, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q7, q1, [x1, #96]
+; SVE-NEXT:    stp q1, q7, [x1, #96]
 ; SVE-NEXT:    ldr z7, [sp, #6, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr z1, [sp, #5, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z4.d, z5.d, z4.d
@@ -10984,7 +10984,7 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z3, [sp, #9, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z5.d, z6.d, z5.d
 ; SVE-NEXT:    ldr z6, [sp, #10, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q4, q5, [x1, #128]
+; SVE-NEXT:    stp q5, q4, [x1, #128]
 ; SVE-NEXT:    ldr z4, [sp, #13, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr z5, [sp, #21, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z6.s, z7.s, z6.s
@@ -11001,7 +11001,7 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z7, [sp, #16, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z0.d, z0.d, z3.d
 ; SVE-NEXT:    ldr z3, [sp, #30, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q1, q0, [x1, #160]
+; SVE-NEXT:    stp q0, q1, [x1, #160]
 ; SVE-NEXT:    zip1 z5.s, z7.s, z5.s
 ; SVE-NEXT:    ldr z7, [sp, #14, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z2.d, z2.d, z4.d
@@ -11010,7 +11010,7 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z6.s, z16.s, z6.s
 ; SVE-NEXT:    ldr z16, [sp, #24, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z4.d, z7.d, z5.d
-; SVE-NEXT:    stp q2, q4, [x1, #192]
+; SVE-NEXT:    stp q4, q2, [x1, #192]
 ; SVE-NEXT:    zip1 z16.s, z17.s, z16.s
 ; SVE-NEXT:    ldr z17, [sp, #29, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z3.s, z17.s, z3.s
@@ -11018,7 +11018,7 @@ define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z0.d, z16.d, z6.d
 ; SVE-NEXT:    zip1 z17.s, z18.s, z17.s
 ; SVE-NEXT:    zip1 z1.d, z17.d, z3.d
-; SVE-NEXT:    stp q0, q1, [x1, #224]
+; SVE-NEXT:    stp q1, q0, [x1, #224]
 ; SVE-NEXT:    addvl sp, sp, #31
 ; SVE-NEXT:    addvl sp, sp, #1
 ; SVE-NEXT:    ldp d9, d8, [sp, #48] // 16-byte Folded Reload
@@ -11060,33 +11060,37 @@ define void @deinterleave_intrinsic_64_f16(ptr %src, ptr %dst) {
 ; NEON:       // %bb.0:
 ; NEON-NEXT:    ldp q1, q0, [x0, #32]
 ; NEON-NEXT:    ldp q2, q3, [x0]
-; NEON-NEXT:    uzp2 v4.8h, v0.8h, v0.8h
-; NEON-NEXT:    uzp1 v0.8h, v0.8h, v0.8h
-; NEON-NEXT:    uzp1 v5.8h, v1.8h, v0.8h
-; NEON-NEXT:    uzp1 v6.8h, v3.8h, v0.8h
-; NEON-NEXT:    uzp1 v7.8h, v2.8h, v0.8h
-; NEON-NEXT:    uzp2 v1.8h, v1.8h, v0.8h
-; NEON-NEXT:    uzp2 v3.8h, v3.8h, v0.8h
-; NEON-NEXT:    uzp2 v2.8h, v2.8h, v0.8h
-; NEON-NEXT:    uzp1 v16.4h, v5.4h, v0.4h
-; NEON-NEXT:    uzp1 v17.4h, v7.4h, v6.4h
-; NEON-NEXT:    uzp2 v0.4h, v5.4h, v0.4h
-; NEON-NEXT:    uzp1 v18.4h, v1.4h, v4.4h
+; NEON-NEXT:    mov d4, v0.d[1]
+; NEON-NEXT:    mov d5, v1.d[1]
+; NEON-NEXT:    mov d6, v3.d[1]
+; NEON-NEXT:    mov d7, v2.d[1]
+; NEON-NEXT:    uzp2 v16.4h, v0.4h, v4.4h
+; NEON-NEXT:    uzp1 v0.4h, v0.4h, v4.4h
+; NEON-NEXT:    uzp1 v4.4h, v1.4h, v5.4h
+; NEON-NEXT:    uzp1 v17.4h, v3.4h, v6.4h
+; NEON-NEXT:    uzp1 v18.4h, v2.4h, v7.4h
+; NEON-NEXT:    uzp2 v1.4h, v1.4h, v5.4h
+; NEON-NEXT:    uzp2 v3.4h, v3.4h, v6.4h
+; NEON-NEXT:    uzp2 v2.4h, v2.4h, v7.4h
+; NEON-NEXT:    uzp1 v5.4h, v4.4h, v0.4h
+; NEON-NEXT:    uzp2 v0.4h, v4.4h, v0.4h
+; NEON-NEXT:    uzp1 v6.4h, v18.4h, v17.4h
+; NEON-NEXT:    uzp1 v7.4h, v1.4h, v16.4h
+; NEON-NEXT:    uzp2 v4.4h, v18.4h, v17.4h
 ; NEON-NEXT:    uzp1 v19.4h, v2.4h, v3.4h
-; NEON-NEXT:    uzp2 v5.4h, v7.4h, v6.4h
-; NEON-NEXT:    uzp2 v1.4h, v1.4h, v4.4h
+; NEON-NEXT:    uzp2 v1.4h, v1.4h, v16.4h
 ; NEON-NEXT:    uzp2 v2.4h, v2.4h, v3.4h
-; NEON-NEXT:    uzp1 v3.4h, v17.4h, v16.4h
-; NEON-NEXT:    uzp2 v16.4h, v17.4h, v16.4h
-; NEON-NEXT:    uzp1 v4.4h, v19.4h, v18.4h
-; NEON-NEXT:    uzp1 v6.4h, v5.4h, v0.4h
-; NEON-NEXT:    uzp2 v0.4h, v5.4h, v0.4h
-; NEON-NEXT:    uzp1 v7.4h, v2.4h, v1.4h
+; NEON-NEXT:    uzp1 v3.4h, v6.4h, v5.4h
+; NEON-NEXT:    uzp1 v17.4h, v4.4h, v0.4h
+; NEON-NEXT:    uzp2 v5.4h, v6.4h, v5.4h
+; NEON-NEXT:    uzp1 v16.4h, v19.4h, v7.4h
+; NEON-NEXT:    uzp1 v18.4h, v2.4h, v1.4h
+; NEON-NEXT:    uzp2 v0.4h, v4.4h, v0.4h
 ; NEON-NEXT:    uzp2 v1.4h, v2.4h, v1.4h
-; NEON-NEXT:    stp d3, d4, [x1]
-; NEON-NEXT:    uzp2 v3.4h, v19.4h, v18.4h
-; NEON-NEXT:    stp d6, d7, [x1, #16]
-; NEON-NEXT:    stp d16, d3, [x1, #32]
+; NEON-NEXT:    stp d3, d16, [x1]
+; NEON-NEXT:    uzp2 v3.4h, v19.4h, v7.4h
+; NEON-NEXT:    stp d17, d18, [x1, #16]
+; NEON-NEXT:    stp d5, d3, [x1, #32]
 ; NEON-NEXT:    stp d0, d1, [x1, #48]
 ; NEON-NEXT:    ret
 ;
@@ -11284,33 +11288,37 @@ define void @deinterleave_intrinsic_64_bf16(ptr %src, ptr %dst) {
 ; NEON:       // %bb.0:
 ; NEON-NEXT:    ldp q1, q0, [x0, #32]
 ; NEON-NEXT:    ldp q2, q3, [x0]
-; NEON-NEXT:    uzp2 v4.8h, v0.8h, v0.8h
-; NEON-NEXT:    uzp1 v0.8h, v0.8h, v0.8h
-; NEON-NEXT:    uzp1 v5.8h, v1.8h, v0.8h
-; NEON-NEXT:    uzp1 v6.8h, v3.8h, v0.8h
-; NEON-NEXT:    uzp1 v7.8h, v2.8h, v0.8h
-; NEON-NEXT:    uzp2 v1.8h, v1.8h, v0.8h
-; NEON-NEXT:    uzp2 v3.8h, v3.8h, v0.8h
-; NEON-NEXT:    uzp2 v2.8h, v2.8h, v0.8h
-; NEON-NEXT:    uzp1 v16.4h, v5.4h, v0.4h
-; NEON-NEXT:    uzp1 v17.4h, v7.4h, v6.4h
-; NEON-NEXT:    uzp2 v0.4h, v5.4h, v0.4h
-; NEON-NEXT:    uzp1 v18.4h, v1.4h, v4.4h
+; NEON-NEXT:    mov d4, v0.d[1]
+; NEON-NEXT:    mov d5, v1.d[1]
+; NEON-NEXT:    mov d6, v3.d[1]
+; NEON-NEXT:    mov d7, v2.d[1]
+; NEON-NEXT:    uzp2 v16.4h, v0.4h, v4.4h
+; NEON-NEXT:    uzp1 v0.4h, v0.4h, v4.4h
+; NEON-NEXT:    uzp1 v4.4h, v1.4h, v5.4h
+; NEON-NEXT:    uzp1 v17.4h, v3.4h, v6.4h
+; NEON-NEXT:    uzp1 v18.4h, v2.4h, v7.4h
+; NEON-NEXT:    uzp2 v1.4h, v1.4h, v5.4h
+; NEON-NEXT:    uzp2 v3.4h, v3.4h, v6.4h
+; NEON-NEXT:    uzp2 v2.4h, v2.4h, v7.4h
+; NEON-NEXT:    uzp1 v5.4h, v4.4h, v0.4h
+; NEON-NEXT:    uzp2 v0.4h, v4.4h, v0.4h
+; NEON-NEXT:    uzp1 v6.4h, v18.4h, v17.4h
+; NEON-NEXT:    uzp1 v7.4h, v1.4h, v16.4h
+; NEON-NEXT:    uzp2 v4.4h, v18.4h, v17.4h
 ; NEON-NEXT:    uzp1 v19.4h, v2.4h, v3.4h
-; NEON-NEXT:    uzp2 v5.4h, v7.4h, v6.4h
-; NEON-NEXT:    uzp2 v1.4h, v1.4h, v4.4h
+; NEON-NEXT:    uzp2 v1.4h, v1.4h, v16.4h
 ; NEON-NEXT:    uzp2 v2.4h, v2.4h, v3.4h
-; NEON-NEXT:    uzp1 v3.4h, v17.4h, v16.4h
-; NEON-NEXT:    uzp2 v16.4h, v17.4h, v16.4h
-; NEON-NEXT:    uzp1 v4.4h, v19.4h, v18.4h
-; NEON-NEXT:    uzp1 v6.4h, v5.4h, v0.4h
-; NEON-NEXT:    uzp2 v0.4h, v5.4h, v0.4h
-; NEON-NEXT:    uzp1 v7.4h, v2.4h, v1.4h
+; NEON-NEXT:    uzp1 v3.4h, v6.4h, v5.4h
+; NEON-NEXT:    uzp1 v17.4h, v4.4h, v0.4h
+; NEON-NEXT:    uzp2 v5.4h, v6.4h, v5.4h
+; NEON-NEXT:    uzp1 v16.4h, v19.4h, v7.4h
+; NEON-NEXT:    uzp1 v18.4h, v2.4h, v1.4h
+; NEON-NEXT:    uzp2 v0.4h, v4.4h, v0.4h
 ; NEON-NEXT:    uzp2 v1.4h, v2.4h, v1.4h
-; NEON-NEXT:    stp d3, d4, [x1]
-; NEON-NEXT:    uzp2 v3.4h, v19.4h, v18.4h
-; NEON-NEXT:    stp d6, d7, [x1, #16]
-; NEON-NEXT:    stp d16, d3, [x1, #32]
+; NEON-NEXT:    stp d3, d16, [x1]
+; NEON-NEXT:    uzp2 v3.4h, v19.4h, v7.4h
+; NEON-NEXT:    stp d17, d18, [x1, #16]
+; NEON-NEXT:    stp d5, d3, [x1, #32]
 ; NEON-NEXT:    stp d0, d1, [x1, #48]
 ; NEON-NEXT:    ret
 ;
@@ -12503,29 +12511,29 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; NEON-NEXT:    ld4 { v16.8h, v17.8h, v18.8h, v19.8h }, [x0], #64
 ; NEON-NEXT:    ld4 { v20.8h, v21.8h, v22.8h, v23.8h }, [x0]
 ; NEON-NEXT:    uzp1 v24.8h, v4.8h, v0.8h
-; NEON-NEXT:    uzp1 v27.8h, v5.8h, v1.8h
+; NEON-NEXT:    uzp1 v26.8h, v5.8h, v1.8h
+; NEON-NEXT:    uzp1 v28.8h, v6.8h, v2.8h
 ; NEON-NEXT:    uzp1 v25.8h, v16.8h, v20.8h
-; NEON-NEXT:    uzp1 v26.8h, v17.8h, v21.8h
-; NEON-NEXT:    uzp1 v28.8h, v18.8h, v22.8h
+; NEON-NEXT:    uzp1 v27.8h, v17.8h, v21.8h
 ; NEON-NEXT:    stp q25, q24, [x1]
-; NEON-NEXT:    uzp1 v24.8h, v6.8h, v2.8h
-; NEON-NEXT:    uzp1 v25.8h, v19.8h, v23.8h
-; NEON-NEXT:    stp q26, q27, [x1, #32]
-; NEON-NEXT:    uzp1 v26.8h, v7.8h, v3.8h
-; NEON-NEXT:    uzp2 v27.8h, v16.8h, v20.8h
-; NEON-NEXT:    uzp2 v16.8h, v19.8h, v23.8h
-; NEON-NEXT:    stp q28, q24, [x1, #64]
-; NEON-NEXT:    uzp2 v28.8h, v4.8h, v0.8h
-; NEON-NEXT:    uzp2 v24.8h, v17.8h, v21.8h
-; NEON-NEXT:    stp q25, q26, [x1, #96]
-; NEON-NEXT:    uzp2 v25.8h, v5.8h, v1.8h
-; NEON-NEXT:    uzp2 v26.8h, v18.8h, v22.8h
+; NEON-NEXT:    uzp1 v24.8h, v18.8h, v22.8h
+; NEON-NEXT:    uzp1 v25.8h, v7.8h, v3.8h
+; NEON-NEXT:    stp q27, q26, [x1, #32]
+; NEON-NEXT:    uzp1 v26.8h, v19.8h, v23.8h
+; NEON-NEXT:    uzp2 v27.8h, v4.8h, v0.8h
 ; NEON-NEXT:    uzp2 v0.8h, v7.8h, v3.8h
-; NEON-NEXT:    stp q27, q28, [x1, #128]
-; NEON-NEXT:    uzp2 v27.8h, v6.8h, v2.8h
-; NEON-NEXT:    stp q24, q25, [x1, #160]
-; NEON-NEXT:    stp q26, q27, [x1, #192]
-; NEON-NEXT:    stp q16, q0, [x1, #224]
+; NEON-NEXT:    stp q24, q28, [x1, #64]
+; NEON-NEXT:    uzp2 v28.8h, v16.8h, v20.8h
+; NEON-NEXT:    uzp2 v24.8h, v5.8h, v1.8h
+; NEON-NEXT:    stp q26, q25, [x1, #96]
+; NEON-NEXT:    uzp2 v25.8h, v17.8h, v21.8h
+; NEON-NEXT:    uzp2 v26.8h, v6.8h, v2.8h
+; NEON-NEXT:    uzp2 v1.8h, v19.8h, v23.8h
+; NEON-NEXT:    stp q28, q27, [x1, #128]
+; NEON-NEXT:    uzp2 v27.8h, v18.8h, v22.8h
+; NEON-NEXT:    stp q25, q24, [x1, #160]
+; NEON-NEXT:    stp q27, q26, [x1, #192]
+; NEON-NEXT:    stp q1, q0, [x1, #224]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_f16:
@@ -12547,8 +12555,8 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    .cfi_offset b13, -64
 ; SVE-NEXT:    .cfi_offset b14, -72
 ; SVE-NEXT:    .cfi_offset b15, -80
-; SVE-NEXT:    ldp q5, q3, [x0, #224]
-; SVE-NEXT:    ldp q30, q22, [x0, #192]
+; SVE-NEXT:    ldp q5, q3, [x0, #96]
+; SVE-NEXT:    ldp q30, q22, [x0, #64]
 ; SVE-NEXT:    str z3, [sp, #31, mul vl] // 16-byte Folded Spill
 ; SVE-NEXT:    mov z0.h, z3.h[7]
 ; SVE-NEXT:    mov z1.h, z3.h[5]
@@ -12571,7 +12579,7 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z17.h, z30.h[7]
 ; SVE-NEXT:    mov z23.h, z30.h[3]
 ; SVE-NEXT:    mov z24.h, z30.h[1]
-; SVE-NEXT:    ldp q8, q5, [x0, #160]
+; SVE-NEXT:    ldp q8, q5, [x0, #32]
 ; SVE-NEXT:    zip1 z0.s, z1.s, z0.s
 ; SVE-NEXT:    zip1 z1.s, z3.s, z2.s
 ; SVE-NEXT:    zip1 z2.h, z19.h, z18.h
@@ -12581,7 +12589,7 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z16.d, z5.d
 ; SVE-NEXT:    mov z19.h, z5.h[7]
 ; SVE-NEXT:    mov z21.h, z5.h[5]
-; SVE-NEXT:    ldp q6, q7, [x0, #128]
+; SVE-NEXT:    ldp q6, q7, [x0]
 ; SVE-NEXT:    str z5, [sp, #25, mul vl] // 16-byte Folded Spill
 ; SVE-NEXT:    zip1 z5.d, z1.d, z0.d
 ; SVE-NEXT:    zip1 z0.s, z3.s, z2.s
@@ -12607,12 +12615,12 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z3.h, z4.h, z3.h
 ; SVE-NEXT:    zip1 z4.h, z19.h, z18.h
 ; SVE-NEXT:    zip1 z18.h, z23.h, z21.h
-; SVE-NEXT:    ldr q21, [x0]
+; SVE-NEXT:    ldr q21, [x0, #128]
 ; SVE-NEXT:    zip1 z6.d, z1.d, z0.d
 ; SVE-NEXT:    zip1 z0.h, z25.h, z24.h
 ; SVE-NEXT:    zip1 z1.h, z27.h, z26.h
 ; SVE-NEXT:    zip1 z23.h, z29.h, z28.h
-; SVE-NEXT:    ldp q28, q29, [x0, #96]
+; SVE-NEXT:    ldp q28, q29, [x0, #224]
 ; SVE-NEXT:    zip1 z24.h, z9.h, z31.h
 ; SVE-NEXT:    str z6, [sp, #20, mul vl] // 16-byte Folded Spill
 ; SVE-NEXT:    zip1 z2.s, z3.s, z2.s
@@ -12657,9 +12665,9 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z25.h, z9.h, z31.h
 ; SVE-NEXT:    zip1 z26.h, z11.h, z10.h
 ; SVE-NEXT:    zip1 z27.h, z13.h, z12.h
-; SVE-NEXT:    ldr q13, [x0, #16]
+; SVE-NEXT:    ldr q13, [x0, #144]
 ; SVE-NEXT:    zip1 z31.h, z15.h, z14.h
-; SVE-NEXT:    ldp q14, q12, [x0, #64]
+; SVE-NEXT:    ldp q14, q12, [x0, #192]
 ; SVE-NEXT:    zip1 z0.h, z0.h, z1.h
 ; SVE-NEXT:    zip1 z1.s, z5.s, z6.s
 ; SVE-NEXT:    zip1 z2.s, z2.s, z3.s
@@ -12667,7 +12675,7 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z4.s, z25.s, z24.s
 ; SVE-NEXT:    zip1 z5.s, z27.s, z26.s
 ; SVE-NEXT:    zip1 z0.s, z0.s, z31.s
-; SVE-NEXT:    ldp q26, q31, [x0, #32]
+; SVE-NEXT:    ldp q26, q31, [x0, #160]
 ; SVE-NEXT:    mov z6.h, z12.h[7]
 ; SVE-NEXT:    mov z24.h, z12.h[5]
 ; SVE-NEXT:    zip1 z16.d, z2.d, z1.d
@@ -13274,10 +13282,10 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z6.s, z18.s, z6.s
 ; SVE-NEXT:    ldr z18, [sp, #23, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    mov z16.h, z26.h[1]
-; SVE-NEXT:    stp q5, q2, [x1]
+; SVE-NEXT:    stp q2, q5, [x1]
 ; SVE-NEXT:    mov z2.h, z31.h[3]
 ; SVE-NEXT:    mov z5.h, z31.h[1]
-; SVE-NEXT:    stp q1, q19, [x1, #64]
+; SVE-NEXT:    stp q19, q1, [x1, #64]
 ; SVE-NEXT:    zip1 z4.d, z11.d, z4.d
 ; SVE-NEXT:    zip1 z0.d, z0.d, z17.d
 ; SVE-NEXT:    ldr z17, [sp, #20, mul vl] // 16-byte Folded Reload
@@ -13286,13 +13294,13 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z2.h, z5.h, z2.h
 ; SVE-NEXT:    ldr z5, [sp, #2, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    mov z7.h, z8.h[1]
-; SVE-NEXT:    stp q0, q3, [x1, #32]
+; SVE-NEXT:    stp q3, q0, [x1, #32]
 ; SVE-NEXT:    zip1 z1.d, z18.d, z6.d
 ; SVE-NEXT:    ldr z6, [sp, #1, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr z18, [sp, #27, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    mov z0.h, z8.h[3]
 ; SVE-NEXT:    mov z3.h, z26.h[3]
-; SVE-NEXT:    stp q4, q1, [x1, #96]
+; SVE-NEXT:    stp q1, q4, [x1, #96]
 ; SVE-NEXT:    ldr z4, [sp, #4, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr z1, [sp, #5, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z5.d, z6.d, z5.d
@@ -13305,7 +13313,7 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z2, [sp, #12, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z4.d, z6.d, z4.d
 ; SVE-NEXT:    ldr z6, [sp, #8, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q5, q4, [x1, #128]
+; SVE-NEXT:    stp q4, q5, [x1, #128]
 ; SVE-NEXT:    ldr z5, [sp, #11, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr z4, [sp, #22, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z6.s, z7.s, z6.s
@@ -13322,7 +13330,7 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr z7, [sp, #17, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z0.d, z0.d, z2.d
 ; SVE-NEXT:    ldr z2, [sp, #30, mul vl] // 16-byte Folded Reload
-; SVE-NEXT:    stp q1, q0, [x1, #160]
+; SVE-NEXT:    stp q0, q1, [x1, #160]
 ; SVE-NEXT:    zip1 z4.s, z7.s, z4.s
 ; SVE-NEXT:    ldr z7, [sp, #15, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z3.d, z3.d, z5.d
@@ -13331,7 +13339,7 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z6.s, z16.s, z6.s
 ; SVE-NEXT:    ldr z16, [sp, #24, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z4.d, z7.d, z4.d
-; SVE-NEXT:    stp q3, q4, [x1, #192]
+; SVE-NEXT:    stp q4, q3, [x1, #192]
 ; SVE-NEXT:    zip1 z16.s, z17.s, z16.s
 ; SVE-NEXT:    ldr z17, [sp, #29, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z2.s, z17.s, z2.s
@@ -13339,7 +13347,7 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z0.d, z16.d, z6.d
 ; SVE-NEXT:    zip1 z17.s, z18.s, z17.s
 ; SVE-NEXT:    zip1 z1.d, z17.d, z2.d
-; SVE-NEXT:    stp q0, q1, [x1, #224]
+; SVE-NEXT:    stp q1, q0, [x1, #224]
 ; SVE-NEXT:    addvl sp, sp, #31
 ; SVE-NEXT:    addvl sp, sp, #2
 ; SVE-NEXT:    ldp d9, d8, [sp, #48] // 16-byte Folded Reload
@@ -13386,29 +13394,29 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; NEON-NEXT:    ld4 { v16.8h, v17.8h, v18.8h, v19.8h }, [x0], #64
 ; NEON-NEXT:    ld4 { v20.8h, v21.8h, v22.8h, v23.8h }, [x0]
 ; NEON-NEXT:    uzp1 v24.8h, v4.8h, v0.8h
-; NEON-NEXT:    uzp1 v27.8h, v5.8h, v1.8h
+; NEON-NEXT:    uzp1 v26.8h, v5.8h, v1.8h
+; NEON-NEXT:    uzp1 v28.8h, v6.8h, v2.8h
 ; NEON-NEXT:    uzp1 v25.8h, v16.8h, v20.8h
-; NEON-NEXT:    uzp1 v26.8h, v17.8h, v21.8h
-; NEON-NEXT:    uzp1 v28.8h, v18.8h, v22.8h
+; NEON-NEXT:    uzp1 v27.8h, v17.8h, v21.8h
 ; NEON-NEXT:    stp q25, q24, [x1]
-; NEON-NEXT:    uzp1 v24.8h, v6.8h, v2.8h
-; NEON-NEXT:    uzp1 v25.8h, v19.8h, v23.8h
-; NEON-NEXT:    stp q26, q27, [x1, #32]
-; NEON-NEXT:    uzp1 v26.8h, v7.8h, v3.8h
-; NEON-NEXT:    uzp2 v27.8h, v16.8h, v20.8h
-; NEON-NEXT:    uzp2 v16.8h, v19.8h, v23.8h
-; NEON-NEXT:    stp q28, q24, [x1, #64]
-; NEON-NEXT:    uzp2 v28.8h, v4.8h, v0.8h
-; NEON-NEXT:    uzp2 v24.8h, v17.8h, v21.8h
-; NEON-NEXT:    stp q25, q26, [x1, #96]
-; NEON-NEXT:    uzp2 v25.8h, v5.8h, v1.8h
-; NEON-NEXT:    uzp2 v26.8h, v18.8h, v22.8h
+; NEON-NEXT:    uzp1 v24.8h, v18.8h, v22.8h
+; NEON-NEXT:    uzp1 v25.8h, v7.8h, v3.8h
+; NEON-NEXT:    stp q27, q26, [x1, #32]
+; NEON-NEXT:    uzp1 v26.8h, v19.8h, v23.8h
+; NEON-NEXT:    uzp2 v27.8h, v4.8h, v0.8h
 ; NEON-NEXT:    uzp2 v0.8h, v7.8h, v3.8h
-; NEON-NEXT:    stp q27, q28, [x1, #128]
-; NEON-NEXT:    uzp2 v27.8h, v6.8h, v2.8h
-; NEON-NEXT:    stp q24, q25, [x1, #160]
-; NEON-NEXT:    stp q26, q27, [x1, #192]
-; NEON-NEXT:    stp q16, q0, [x1, #224]
+; NEON-NEXT:    stp q24, q28, [x1, #64]
+; NEON-NEXT:    uzp2 v28.8h, v16.8h, v20.8h
+; NEON-NEXT:    uzp2 v24.8h, v5.8h, v1.8h
+; NEON-NEXT:    stp q26, q25, [x1, #96]
+; NEON-NEXT:    uzp2 v25.8h, v17.8h, v21.8h
+; NEON-NEXT:    uzp2 v26.8h, v6.8h, v2.8h
+; NEON-NEXT:    uzp2 v1.8h, v19.8h, v23.8h
+; NEON-NEXT:    stp q28, q27, [x1, #128]
+; NEON-NEXT:    uzp2 v27.8h, v18.8h, v22.8h
+; NEON-NEXT:    stp q25, q24, [x1, #160]
+; NEON-NEXT:    stp q27, q26, [x1, #192]
+; NEON-NEXT:    stp q1, q0, [x1, #224]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_bf16:
@@ -13417,95 +13425,30 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    sub sp, sp, #1536
 ; SVE-NEXT:    .cfi_def_cfa_offset 1552
 ; SVE-NEXT:    .cfi_offset w29, -16
-; SVE-NEXT:    ldp q16, q17, [x0, #224]
-; SVE-NEXT:    ldp q0, q1, [x0]
-; SVE-NEXT:    ldp q2, q3, [x0, #32]
-; SVE-NEXT:    ldp q4, q5, [x0, #64]
-; SVE-NEXT:    ldp q6, q7, [x0, #96]
-; SVE-NEXT:    ldp q18, q19, [x0, #128]
-; SVE-NEXT:    ldp q20, q21, [x0, #160]
-; SVE-NEXT:    ldp q22, q23, [x0, #192]
-; SVE-NEXT:    str q17, [sp, #1504]
-; SVE-NEXT:    str q16, [sp, #1488]
-; SVE-NEXT:    str q23, [sp, #1440]
-; SVE-NEXT:    str q22, [sp, #1424]
-; SVE-NEXT:    str q21, [sp, #1376]
-; SVE-NEXT:    str q20, [sp, #1360]
-; SVE-NEXT:    str q19, [sp, #1056]
-; SVE-NEXT:    str q18, [sp, #1040]
-; SVE-NEXT:    str q7, [sp, #1312]
-; SVE-NEXT:    str q6, [sp, #1296]
-; SVE-NEXT:    str q5, [sp, #1120]
-; SVE-NEXT:    str q4, [sp, #1104]
-; SVE-NEXT:    str q3, [sp, #1184]
-; SVE-NEXT:    str q2, [sp, #1168]
-; SVE-NEXT:    str q1, [sp, #1248]
-; SVE-NEXT:    str q0, [sp, #1232]
-; SVE-NEXT:    ldr h0, [sp, #1518]
-; SVE-NEXT:    str h0, [sp, #1534]
-; SVE-NEXT:    ldr h0, [sp, #1514]
-; SVE-NEXT:    str h0, [sp, #1532]
-; SVE-NEXT:    ldr h0, [sp, #1510]
-; SVE-NEXT:    str h0, [sp, #1530]
-; SVE-NEXT:    ldr h0, [sp, #1506]
-; SVE-NEXT:    str h0, [sp, #1528]
-; SVE-NEXT:    ldr h0, [sp, #1502]
-; SVE-NEXT:    str h0, [sp, #1526]
-; SVE-NEXT:    ldr h0, [sp, #1498]
-; SVE-NEXT:    str h0, [sp, #1524]
-; SVE-NEXT:    ldr h0, [sp, #1494]
-; SVE-NEXT:    str h0, [sp, #1522]
-; SVE-NEXT:    ldr h0, [sp, #1490]
-; SVE-NEXT:    str h0, [sp, #1520]
-; SVE-NEXT:    ldr h0, [sp, #1454]
-; SVE-NEXT:    ldr q1, [sp, #1520]
-; SVE-NEXT:    str h0, [sp, #1470]
-; SVE-NEXT:    ldr h0, [sp, #1450]
-; SVE-NEXT:    str h0, [sp, #1468]
-; SVE-NEXT:    ldr h0, [sp, #1446]
-; SVE-NEXT:    str h0, [sp, #1466]
-; SVE-NEXT:    ldr h0, [sp, #1442]
-; SVE-NEXT:    str h0, [sp, #1464]
-; SVE-NEXT:    ldr h0, [sp, #1438]
-; SVE-NEXT:    str h0, [sp, #1462]
-; SVE-NEXT:    ldr h0, [sp, #1434]
-; SVE-NEXT:    str h0, [sp, #1460]
-; SVE-NEXT:    ldr h0, [sp, #1430]
-; SVE-NEXT:    str h0, [sp, #1458]
-; SVE-NEXT:    ldr h0, [sp, #1426]
-; SVE-NEXT:    str h0, [sp, #1456]
-; SVE-NEXT:    ldr h0, [sp, #1390]
-; SVE-NEXT:    str h0, [sp, #1406]
-; SVE-NEXT:    ldr h0, [sp, #1386]
-; SVE-NEXT:    str h0, [sp, #1404]
-; SVE-NEXT:    ldr h0, [sp, #1382]
-; SVE-NEXT:    str h0, [sp, #1402]
-; SVE-NEXT:    ldr h0, [sp, #1378]
-; SVE-NEXT:    str h0, [sp, #1400]
-; SVE-NEXT:    ldr h0, [sp, #1374]
-; SVE-NEXT:    str h0, [sp, #1398]
-; SVE-NEXT:    ldr h0, [sp, #1370]
-; SVE-NEXT:    str h0, [sp, #1396]
-; SVE-NEXT:    ldr h0, [sp, #1366]
-; SVE-NEXT:    str h0, [sp, #1394]
-; SVE-NEXT:    ldr h0, [sp, #1362]
-; SVE-NEXT:    str h0, [sp, #1392]
-; SVE-NEXT:    ldr h0, [sp, #1070]
-; SVE-NEXT:    str h0, [sp, #1086]
-; SVE-NEXT:    ldr h0, [sp, #1066]
-; SVE-NEXT:    str h0, [sp, #1084]
-; SVE-NEXT:    ldr h0, [sp, #1062]
-; SVE-NEXT:    str h0, [sp, #1082]
-; SVE-NEXT:    ldr h0, [sp, #1058]
-; SVE-NEXT:    str h0, [sp, #1080]
-; SVE-NEXT:    ldr h0, [sp, #1054]
-; SVE-NEXT:    str h0, [sp, #1078]
-; SVE-NEXT:    ldr h0, [sp, #1050]
-; SVE-NEXT:    str h0, [sp, #1076]
-; SVE-NEXT:    ldr h0, [sp, #1046]
-; SVE-NEXT:    str h0, [sp, #1074]
-; SVE-NEXT:    ldr h0, [sp, #1042]
-; SVE-NEXT:    str h0, [sp, #1072]
+; SVE-NEXT:    ldp q16, q17, [x0, #96]
+; SVE-NEXT:    ldp q0, q1, [x0, #128]
+; SVE-NEXT:    ldp q2, q3, [x0, #160]
+; SVE-NEXT:    ldp q4, q5, [x0, #192]
+; SVE-NEXT:    ldp q6, q7, [x0, #224]
+; SVE-NEXT:    ldp q18, q19, [x0]
+; SVE-NEXT:    ldp q20, q21, [x0, #32]
+; SVE-NEXT:    ldp q22, q23, [x0, #64]
+; SVE-NEXT:    str q17, [sp, #1312]
+; SVE-NEXT:    str q16, [sp, #1296]
+; SVE-NEXT:    str q23, [sp, #1120]
+; SVE-NEXT:    str q22, [sp, #1104]
+; SVE-NEXT:    str q21, [sp, #1184]
+; SVE-NEXT:    str q20, [sp, #1168]
+; SVE-NEXT:    str q19, [sp, #1248]
+; SVE-NEXT:    str q18, [sp, #1232]
+; SVE-NEXT:    str q7, [sp, #1504]
+; SVE-NEXT:    str q6, [sp, #1488]
+; SVE-NEXT:    str q5, [sp, #1440]
+; SVE-NEXT:    str q4, [sp, #1424]
+; SVE-NEXT:    str q3, [sp, #1376]
+; SVE-NEXT:    str q2, [sp, #1360]
+; SVE-NEXT:    str q1, [sp, #1056]
+; SVE-NEXT:    str q0, [sp, #1040]
 ; SVE-NEXT:    ldr h0, [sp, #1326]
 ; SVE-NEXT:    str h0, [sp, #1342]
 ; SVE-NEXT:    ldr h0, [sp, #1322]
@@ -13523,6 +13466,7 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr h0, [sp, #1298]
 ; SVE-NEXT:    str h0, [sp, #1328]
 ; SVE-NEXT:    ldr h0, [sp, #1134]
+; SVE-NEXT:    ldr q1, [sp, #1328]
 ; SVE-NEXT:    str h0, [sp, #1150]
 ; SVE-NEXT:    ldr h0, [sp, #1130]
 ; SVE-NEXT:    str h0, [sp, #1148]
@@ -13570,70 +13514,70 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #1266]
 ; SVE-NEXT:    ldr h0, [sp, #1234]
 ; SVE-NEXT:    str h0, [sp, #1264]
-; SVE-NEXT:    ldr h0, [sp, #1516]
-; SVE-NEXT:    str h0, [sp, #1486]
-; SVE-NEXT:    ldr h0, [sp, #1512]
-; SVE-NEXT:    str h0, [sp, #1484]
-; SVE-NEXT:    ldr h0, [sp, #1508]
-; SVE-NEXT:    str h0, [sp, #1482]
-; SVE-NEXT:    ldr h0, [sp, #1504]
-; SVE-NEXT:    str h0, [sp, #1480]
-; SVE-NEXT:    ldr h0, [sp, #1500]
-; SVE-NEXT:    str h0, [sp, #1478]
-; SVE-NEXT:    ldr h0, [sp, #1496]
-; SVE-NEXT:    str h0, [sp, #1476]
-; SVE-NEXT:    ldr h0, [sp, #1492]
-; SVE-NEXT:    str h0, [sp, #1474]
-; SVE-NEXT:    ldr h0, [sp, #1488]
-; SVE-NEXT:    str h0, [sp, #1472]
-; SVE-NEXT:    ldr h0, [sp, #1452]
-; SVE-NEXT:    str h0, [sp, #1422]
-; SVE-NEXT:    ldr h0, [sp, #1448]
-; SVE-NEXT:    str h0, [sp, #1420]
-; SVE-NEXT:    ldr h0, [sp, #1444]
-; SVE-NEXT:    str h0, [sp, #1418]
-; SVE-NEXT:    ldr h0, [sp, #1440]
-; SVE-NEXT:    str h0, [sp, #1416]
-; SVE-NEXT:    ldr h0, [sp, #1436]
-; SVE-NEXT:    str h0, [sp, #1414]
-; SVE-NEXT:    ldr h0, [sp, #1432]
-; SVE-NEXT:    str h0, [sp, #1412]
-; SVE-NEXT:    ldr h0, [sp, #1428]
-; SVE-NEXT:    str h0, [sp, #1410]
-; SVE-NEXT:    ldr h0, [sp, #1424]
-; SVE-NEXT:    str h0, [sp, #1408]
-; SVE-NEXT:    ldr h0, [sp, #1388]
-; SVE-NEXT:    str h0, [sp, #1358]
-; SVE-NEXT:    ldr h0, [sp, #1384]
-; SVE-NEXT:    str h0, [sp, #1356]
-; SVE-NEXT:    ldr h0, [sp, #1380]
-; SVE-NEXT:    str h0, [sp, #1354]
-; SVE-NEXT:    ldr h0, [sp, #1376]
-; SVE-NEXT:    str h0, [sp, #1352]
-; SVE-NEXT:    ldr h0, [sp, #1372]
-; SVE-NEXT:    str h0, [sp, #1350]
-; SVE-NEXT:    ldr h0, [sp, #1368]
-; SVE-NEXT:    str h0, [sp, #1348]
-; SVE-NEXT:    ldr h0, [sp, #1364]
-; SVE-NEXT:    str h0, [sp, #1346]
-; SVE-NEXT:    ldr h0, [sp, #1360]
-; SVE-NEXT:    str h0, [sp, #1344]
-; SVE-NEXT:    ldr h0, [sp, #1068]
-; SVE-NEXT:    str h0, [sp, #1038]
-; SVE-NEXT:    ldr h0, [sp, #1064]
-; SVE-NEXT:    str h0, [sp, #1036]
-; SVE-NEXT:    ldr h0, [sp, #1060]
-; SVE-NEXT:    str h0, [sp, #1034]
-; SVE-NEXT:    ldr h0, [sp, #1056]
-; SVE-NEXT:    str h0, [sp, #1032]
-; SVE-NEXT:    ldr h0, [sp, #1052]
-; SVE-NEXT:    str h0, [sp, #1030]
-; SVE-NEXT:    ldr h0, [sp, #1048]
-; SVE-NEXT:    str h0, [sp, #1028]
-; SVE-NEXT:    ldr h0, [sp, #1044]
-; SVE-NEXT:    str h0, [sp, #1026]
-; SVE-NEXT:    ldr h0, [sp, #1040]
-; SVE-NEXT:    str h0, [sp, #1024]
+; SVE-NEXT:    ldr h0, [sp, #1518]
+; SVE-NEXT:    str h0, [sp, #1534]
+; SVE-NEXT:    ldr h0, [sp, #1514]
+; SVE-NEXT:    str h0, [sp, #1532]
+; SVE-NEXT:    ldr h0, [sp, #1510]
+; SVE-NEXT:    str h0, [sp, #1530]
+; SVE-NEXT:    ldr h0, [sp, #1506]
+; SVE-NEXT:    str h0, [sp, #1528]
+; SVE-NEXT:    ldr h0, [sp, #1502]
+; SVE-NEXT:    str h0, [sp, #1526]
+; SVE-NEXT:    ldr h0, [sp, #1498]
+; SVE-NEXT:    str h0, [sp, #1524]
+; SVE-NEXT:    ldr h0, [sp, #1494]
+; SVE-NEXT:    str h0, [sp, #1522]
+; SVE-NEXT:    ldr h0, [sp, #1490]
+; SVE-NEXT:    str h0, [sp, #1520]
+; SVE-NEXT:    ldr h0, [sp, #1454]
+; SVE-NEXT:    str h0, [sp, #1470]
+; SVE-NEXT:    ldr h0, [sp, #1450]
+; SVE-NEXT:    str h0, [sp, #1468]
+; SVE-NEXT:    ldr h0, [sp, #1446]
+; SVE-NEXT:    str h0, [sp, #1466]
+; SVE-NEXT:    ldr h0, [sp, #1442]
+; SVE-NEXT:    str h0, [sp, #1464]
+; SVE-NEXT:    ldr h0, [sp, #1438]
+; SVE-NEXT:    str h0, [sp, #1462]
+; SVE-NEXT:    ldr h0, [sp, #1434]
+; SVE-NEXT:    str h0, [sp, #1460]
+; SVE-NEXT:    ldr h0, [sp, #1430]
+; SVE-NEXT:    str h0, [sp, #1458]
+; SVE-NEXT:    ldr h0, [sp, #1426]
+; SVE-NEXT:    str h0, [sp, #1456]
+; SVE-NEXT:    ldr h0, [sp, #1390]
+; SVE-NEXT:    str h0, [sp, #1406]
+; SVE-NEXT:    ldr h0, [sp, #1386]
+; SVE-NEXT:    str h0, [sp, #1404]
+; SVE-NEXT:    ldr h0, [sp, #1382]
+; SVE-NEXT:    str h0, [sp, #1402]
+; SVE-NEXT:    ldr h0, [sp, #1378]
+; SVE-NEXT:    str h0, [sp, #1400]
+; SVE-NEXT:    ldr h0, [sp, #1374]
+; SVE-NEXT:    str h0, [sp, #1398]
+; SVE-NEXT:    ldr h0, [sp, #1370]
+; SVE-NEXT:    str h0, [sp, #1396]
+; SVE-NEXT:    ldr h0, [sp, #1366]
+; SVE-NEXT:    str h0, [sp, #1394]
+; SVE-NEXT:    ldr h0, [sp, #1362]
+; SVE-NEXT:    str h0, [sp, #1392]
+; SVE-NEXT:    ldr h0, [sp, #1070]
+; SVE-NEXT:    str h0, [sp, #1086]
+; SVE-NEXT:    ldr h0, [sp, #1066]
+; SVE-NEXT:    str h0, [sp, #1084]
+; SVE-NEXT:    ldr h0, [sp, #1062]
+; SVE-NEXT:    str h0, [sp, #1082]
+; SVE-NEXT:    ldr h0, [sp, #1058]
+; SVE-NEXT:    str h0, [sp, #1080]
+; SVE-NEXT:    ldr h0, [sp, #1054]
+; SVE-NEXT:    str h0, [sp, #1078]
+; SVE-NEXT:    ldr h0, [sp, #1050]
+; SVE-NEXT:    str h0, [sp, #1076]
+; SVE-NEXT:    ldr h0, [sp, #1046]
+; SVE-NEXT:    str h0, [sp, #1074]
+; SVE-NEXT:    ldr h0, [sp, #1042]
+; SVE-NEXT:    str h0, [sp, #1072]
 ; SVE-NEXT:    ldr h0, [sp, #1324]
 ; SVE-NEXT:    str h0, [sp, #1294]
 ; SVE-NEXT:    ldr h0, [sp, #1320]
@@ -13698,62 +13642,93 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #1218]
 ; SVE-NEXT:    ldr h0, [sp, #1232]
 ; SVE-NEXT:    str h0, [sp, #1216]
-; SVE-NEXT:    ldr q0, [sp, #1456]
-; SVE-NEXT:    stp q0, q1, [sp, #976]
-; SVE-NEXT:    ldr q1, [sp, #1392]
-; SVE-NEXT:    ldr q0, [sp, #1072]
-; SVE-NEXT:    stp q0, q1, [sp, #592]
-; SVE-NEXT:    ldr q1, [sp, #1328]
+; SVE-NEXT:    ldr h0, [sp, #1516]
+; SVE-NEXT:    str h0, [sp, #1486]
+; SVE-NEXT:    ldr h0, [sp, #1512]
+; SVE-NEXT:    str h0, [sp, #1484]
+; SVE-NEXT:    ldr h0, [sp, #1508]
+; SVE-NEXT:    str h0, [sp, #1482]
+; SVE-NEXT:    ldr h0, [sp, #1504]
+; SVE-NEXT:    str h0, [sp, #1480]
+; SVE-NEXT:    ldr h0, [sp, #1500]
+; SVE-NEXT:    str h0, [sp, #1478]
+; SVE-NEXT:    ldr h0, [sp, #1496]
+; SVE-NEXT:    str h0, [sp, #1476]
+; SVE-NEXT:    ldr h0, [sp, #1492]
+; SVE-NEXT:    str h0, [sp, #1474]
+; SVE-NEXT:    ldr h0, [sp, #1488]
+; SVE-NEXT:    str h0, [sp, #1472]
+; SVE-NEXT:    ldr h0, [sp, #1452]
+; SVE-NEXT:    str h0, [sp, #1422]
+; SVE-NEXT:    ldr h0, [sp, #1448]
+; SVE-NEXT:    str h0, [sp, #1420]
+; SVE-NEXT:    ldr h0, [sp, #1444]
+; SVE-NEXT:    str h0, [sp, #1418]
+; SVE-NEXT:    ldr h0, [sp, #1440]
+; SVE-NEXT:    str h0, [sp, #1416]
+; SVE-NEXT:    ldr h0, [sp, #1436]
+; SVE-NEXT:    str h0, [sp, #1414]
+; SVE-NEXT:    ldr h0, [sp, #1432]
+; SVE-NEXT:    str h0, [sp, #1412]
+; SVE-NEXT:    ldr h0, [sp, #1428]
+; SVE-NEXT:    str h0, [sp, #1410]
+; SVE-NEXT:    ldr h0, [sp, #1424]
+; SVE-NEXT:    str h0, [sp, #1408]
+; SVE-NEXT:    ldr h0, [sp, #1388]
+; SVE-NEXT:    str h0, [sp, #1358]
+; SVE-NEXT:    ldr h0, [sp, #1384]
+; SVE-NEXT:    str h0, [sp, #1356]
+; SVE-NEXT:    ldr h0, [sp, #1380]
+; SVE-NEXT:    str h0, [sp, #1354]
+; SVE-NEXT:    ldr h0, [sp, #1376]
+; SVE-NEXT:    str h0, [sp, #1352]
+; SVE-NEXT:    ldr h0, [sp, #1372]
+; SVE-NEXT:    str h0, [sp, #1350]
+; SVE-NEXT:    ldr h0, [sp, #1368]
+; SVE-NEXT:    str h0, [sp, #1348]
+; SVE-NEXT:    ldr h0, [sp, #1364]
+; SVE-NEXT:    str h0, [sp, #1346]
+; SVE-NEXT:    ldr h0, [sp, #1360]
+; SVE-NEXT:    str h0, [sp, #1344]
+; SVE-NEXT:    ldr h0, [sp, #1068]
+; SVE-NEXT:    str h0, [sp, #1038]
+; SVE-NEXT:    ldr h0, [sp, #1064]
+; SVE-NEXT:    str h0, [sp, #1036]
+; SVE-NEXT:    ldr h0, [sp, #1060]
+; SVE-NEXT:    str h0, [sp, #1034]
+; SVE-NEXT:    ldr h0, [sp, #1056]
+; SVE-NEXT:    str h0, [sp, #1032]
+; SVE-NEXT:    ldr h0, [sp, #1052]
+; SVE-NEXT:    str h0, [sp, #1030]
+; SVE-NEXT:    ldr h0, [sp, #1048]
+; SVE-NEXT:    str h0, [sp, #1028]
+; SVE-NEXT:    ldr h0, [sp, #1044]
+; SVE-NEXT:    str h0, [sp, #1026]
+; SVE-NEXT:    ldr h0, [sp, #1040]
+; SVE-NEXT:    str h0, [sp, #1024]
 ; SVE-NEXT:    ldr q0, [sp, #1136]
 ; SVE-NEXT:    stp q0, q1, [sp, #720]
 ; SVE-NEXT:    ldr q1, [sp, #1200]
 ; SVE-NEXT:    ldr q0, [sp, #1264]
 ; SVE-NEXT:    stp q0, q1, [sp, #848]
-; SVE-NEXT:    ldr q1, [sp, #1472]
-; SVE-NEXT:    ldr q0, [sp, #1408]
-; SVE-NEXT:    stp q0, q1, [sp, #912]
-; SVE-NEXT:    ldr q1, [sp, #1344]
-; SVE-NEXT:    ldr q0, [sp, #1024]
-; SVE-NEXT:    stp q0, q1, [sp, #528]
+; SVE-NEXT:    ldr q1, [sp, #1520]
+; SVE-NEXT:    ldr q0, [sp, #1456]
+; SVE-NEXT:    stp q0, q1, [sp, #976]
+; SVE-NEXT:    ldr q1, [sp, #1392]
+; SVE-NEXT:    ldr q0, [sp, #1072]
+; SVE-NEXT:    stp q0, q1, [sp, #592]
 ; SVE-NEXT:    ldr q1, [sp, #1280]
 ; SVE-NEXT:    ldr q0, [sp, #1088]
 ; SVE-NEXT:    stp q0, q1, [sp, #656]
 ; SVE-NEXT:    ldr q1, [sp, #1152]
 ; SVE-NEXT:    ldr q0, [sp, #1216]
 ; SVE-NEXT:    stp q0, q1, [sp, #784]
-; SVE-NEXT:    ldr h0, [sp, #1006]
-; SVE-NEXT:    str h0, [sp, #1022]
-; SVE-NEXT:    ldr h0, [sp, #1002]
-; SVE-NEXT:    str h0, [sp, #1020]
-; SVE-NEXT:    ldr h0, [sp, #998]
-; SVE-NEXT:    str h0, [sp, #1018]
-; SVE-NEXT:    ldr h0, [sp, #994]
-; SVE-NEXT:    str h0, [sp, #1016]
-; SVE-NEXT:    ldr h0, [sp, #990]
-; SVE-NEXT:    str h0, [sp, #1014]
-; SVE-NEXT:    ldr h0, [sp, #986]
-; SVE-NEXT:    str h0, [sp, #1012]
-; SVE-NEXT:    ldr h0, [sp, #982]
-; SVE-NEXT:    str h0, [sp, #1010]
-; SVE-NEXT:    ldr h0, [sp, #978]
-; SVE-NEXT:    str h0, [sp, #1008]
-; SVE-NEXT:    ldr h0, [sp, #622]
-; SVE-NEXT:    ldr q1, [sp, #1008]
-; SVE-NEXT:    str h0, [sp, #638]
-; SVE-NEXT:    ldr h0, [sp, #618]
-; SVE-NEXT:    str h0, [sp, #636]
-; SVE-NEXT:    ldr h0, [sp, #614]
-; SVE-NEXT:    str h0, [sp, #634]
-; SVE-NEXT:    ldr h0, [sp, #610]
-; SVE-NEXT:    str h0, [sp, #632]
-; SVE-NEXT:    ldr h0, [sp, #606]
-; SVE-NEXT:    str h0, [sp, #630]
-; SVE-NEXT:    ldr h0, [sp, #602]
-; SVE-NEXT:    str h0, [sp, #628]
-; SVE-NEXT:    ldr h0, [sp, #598]
-; SVE-NEXT:    str h0, [sp, #626]
-; SVE-NEXT:    ldr h0, [sp, #594]
-; SVE-NEXT:    str h0, [sp, #624]
+; SVE-NEXT:    ldr q1, [sp, #1472]
+; SVE-NEXT:    ldr q0, [sp, #1408]
+; SVE-NEXT:    stp q0, q1, [sp, #912]
+; SVE-NEXT:    ldr q1, [sp, #1344]
+; SVE-NEXT:    ldr q0, [sp, #1024]
+; SVE-NEXT:    stp q0, q1, [sp, #528]
 ; SVE-NEXT:    ldr h0, [sp, #750]
 ; SVE-NEXT:    str h0, [sp, #766]
 ; SVE-NEXT:    ldr h0, [sp, #746]
@@ -13771,6 +13746,7 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    ldr h0, [sp, #722]
 ; SVE-NEXT:    str h0, [sp, #752]
 ; SVE-NEXT:    ldr h0, [sp, #878]
+; SVE-NEXT:    ldr q1, [sp, #752]
 ; SVE-NEXT:    str h0, [sp, #894]
 ; SVE-NEXT:    ldr h0, [sp, #874]
 ; SVE-NEXT:    str h0, [sp, #892]
@@ -13786,38 +13762,38 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #882]
 ; SVE-NEXT:    ldr h0, [sp, #850]
 ; SVE-NEXT:    str h0, [sp, #880]
-; SVE-NEXT:    ldr h0, [sp, #942]
-; SVE-NEXT:    str h0, [sp, #958]
-; SVE-NEXT:    ldr h0, [sp, #938]
-; SVE-NEXT:    str h0, [sp, #956]
-; SVE-NEXT:    ldr h0, [sp, #934]
-; SVE-NEXT:    str h0, [sp, #954]
-; SVE-NEXT:    ldr h0, [sp, #930]
-; SVE-NEXT:    str h0, [sp, #952]
-; SVE-NEXT:    ldr h0, [sp, #926]
-; SVE-NEXT:    str h0, [sp, #950]
-; SVE-NEXT:    ldr h0, [sp, #922]
-; SVE-NEXT:    str h0, [sp, #948]
-; SVE-NEXT:    ldr h0, [sp, #918]
-; SVE-NEXT:    str h0, [sp, #946]
-; SVE-NEXT:    ldr h0, [sp, #914]
-; SVE-NEXT:    str h0, [sp, #944]
-; SVE-NEXT:    ldr h0, [sp, #558]
-; SVE-NEXT:    str h0, [sp, #574]
-; SVE-NEXT:    ldr h0, [sp, #554]
-; SVE-NEXT:    str h0, [sp, #572]
-; SVE-NEXT:    ldr h0, [sp, #550]
-; SVE-NEXT:    str h0, [sp, #570]
-; SVE-NEXT:    ldr h0, [sp, #546]
-; SVE-NEXT:    str h0, [sp, #568]
-; SVE-NEXT:    ldr h0, [sp, #542]
-; SVE-NEXT:    str h0, [sp, #566]
-; SVE-NEXT:    ldr h0, [sp, #538]
-; SVE-NEXT:    str h0, [sp, #564]
-; SVE-NEXT:    ldr h0, [sp, #534]
-; SVE-NEXT:    str h0, [sp, #562]
-; SVE-NEXT:    ldr h0, [sp, #530]
-; SVE-NEXT:    str h0, [sp, #560]
+; SVE-NEXT:    ldr h0, [sp, #1006]
+; SVE-NEXT:    str h0, [sp, #1022]
+; SVE-NEXT:    ldr h0, [sp, #1002]
+; SVE-NEXT:    str h0, [sp, #1020]
+; SVE-NEXT:    ldr h0, [sp, #998]
+; SVE-NEXT:    str h0, [sp, #1018]
+; SVE-NEXT:    ldr h0, [sp, #994]
+; SVE-NEXT:    str h0, [sp, #1016]
+; SVE-NEXT:    ldr h0, [sp, #990]
+; SVE-NEXT:    str h0, [sp, #1014]
+; SVE-NEXT:    ldr h0, [sp, #986]
+; SVE-NEXT:    str h0, [sp, #1012]
+; SVE-NEXT:    ldr h0, [sp, #982]
+; SVE-NEXT:    str h0, [sp, #1010]
+; SVE-NEXT:    ldr h0, [sp, #978]
+; SVE-NEXT:    str h0, [sp, #1008]
+; SVE-NEXT:    ldr h0, [sp, #622]
+; SVE-NEXT:    str h0, [sp, #638]
+; SVE-NEXT:    ldr h0, [sp, #618]
+; SVE-NEXT:    str h0, [sp, #636]
+; SVE-NEXT:    ldr h0, [sp, #614]
+; SVE-NEXT:    str h0, [sp, #634]
+; SVE-NEXT:    ldr h0, [sp, #610]
+; SVE-NEXT:    str h0, [sp, #632]
+; SVE-NEXT:    ldr h0, [sp, #606]
+; SVE-NEXT:    str h0, [sp, #630]
+; SVE-NEXT:    ldr h0, [sp, #602]
+; SVE-NEXT:    str h0, [sp, #628]
+; SVE-NEXT:    ldr h0, [sp, #598]
+; SVE-NEXT:    str h0, [sp, #626]
+; SVE-NEXT:    ldr h0, [sp, #594]
+; SVE-NEXT:    str h0, [sp, #624]
 ; SVE-NEXT:    ldr h0, [sp, #686]
 ; SVE-NEXT:    str h0, [sp, #702]
 ; SVE-NEXT:    ldr h0, [sp, #682]
@@ -13850,38 +13826,38 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #818]
 ; SVE-NEXT:    ldr h0, [sp, #786]
 ; SVE-NEXT:    str h0, [sp, #816]
-; SVE-NEXT:    ldr h0, [sp, #1004]
-; SVE-NEXT:    str h0, [sp, #974]
-; SVE-NEXT:    ldr h0, [sp, #1000]
-; SVE-NEXT:    str h0, [sp, #972]
-; SVE-NEXT:    ldr h0, [sp, #996]
-; SVE-NEXT:    str h0, [sp, #970]
-; SVE-NEXT:    ldr h0, [sp, #992]
-; SVE-NEXT:    str h0, [sp, #968]
-; SVE-NEXT:    ldr h0, [sp, #988]
-; SVE-NEXT:    str h0, [sp, #966]
-; SVE-NEXT:    ldr h0, [sp, #984]
-; SVE-NEXT:    str h0, [sp, #964]
-; SVE-NEXT:    ldr h0, [sp, #980]
-; SVE-NEXT:    str h0, [sp, #962]
-; SVE-NEXT:    ldr h0, [sp, #976]
-; SVE-NEXT:    str h0, [sp, #960]
-; SVE-NEXT:    ldr h0, [sp, #620]
-; SVE-NEXT:    str h0, [sp, #590]
-; SVE-NEXT:    ldr h0, [sp, #616]
-; SVE-NEXT:    str h0, [sp, #588]
-; SVE-NEXT:    ldr h0, [sp, #612]
-; SVE-NEXT:    str h0, [sp, #586]
-; SVE-NEXT:    ldr h0, [sp, #608]
-; SVE-NEXT:    str h0, [sp, #584]
-; SVE-NEXT:    ldr h0, [sp, #604]
-; SVE-NEXT:    str h0, [sp, #582]
-; SVE-NEXT:    ldr h0, [sp, #600]
-; SVE-NEXT:    str h0, [sp, #580]
-; SVE-NEXT:    ldr h0, [sp, #596]
-; SVE-NEXT:    str h0, [sp, #578]
-; SVE-NEXT:    ldr h0, [sp, #592]
-; SVE-NEXT:    str h0, [sp, #576]
+; SVE-NEXT:    ldr h0, [sp, #942]
+; SVE-NEXT:    str h0, [sp, #958]
+; SVE-NEXT:    ldr h0, [sp, #938]
+; SVE-NEXT:    str h0, [sp, #956]
+; SVE-NEXT:    ldr h0, [sp, #934]
+; SVE-NEXT:    str h0, [sp, #954]
+; SVE-NEXT:    ldr h0, [sp, #930]
+; SVE-NEXT:    str h0, [sp, #952]
+; SVE-NEXT:    ldr h0, [sp, #926]
+; SVE-NEXT:    str h0, [sp, #950]
+; SVE-NEXT:    ldr h0, [sp, #922]
+; SVE-NEXT:    str h0, [sp, #948]
+; SVE-NEXT:    ldr h0, [sp, #918]
+; SVE-NEXT:    str h0, [sp, #946]
+; SVE-NEXT:    ldr h0, [sp, #914]
+; SVE-NEXT:    str h0, [sp, #944]
+; SVE-NEXT:    ldr h0, [sp, #558]
+; SVE-NEXT:    str h0, [sp, #574]
+; SVE-NEXT:    ldr h0, [sp, #554]
+; SVE-NEXT:    str h0, [sp, #572]
+; SVE-NEXT:    ldr h0, [sp, #550]
+; SVE-NEXT:    str h0, [sp, #570]
+; SVE-NEXT:    ldr h0, [sp, #546]
+; SVE-NEXT:    str h0, [sp, #568]
+; SVE-NEXT:    ldr h0, [sp, #542]
+; SVE-NEXT:    str h0, [sp, #566]
+; SVE-NEXT:    ldr h0, [sp, #538]
+; SVE-NEXT:    str h0, [sp, #564]
+; SVE-NEXT:    ldr h0, [sp, #534]
+; SVE-NEXT:    str h0, [sp, #562]
+; SVE-NEXT:    ldr h0, [sp, #530]
+; SVE-NEXT:    str h0, [sp, #560]
 ; SVE-NEXT:    ldr h0, [sp, #748]
 ; SVE-NEXT:    str h0, [sp, #718]
 ; SVE-NEXT:    ldr h0, [sp, #744]
@@ -13914,38 +13890,38 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #834]
 ; SVE-NEXT:    ldr h0, [sp, #848]
 ; SVE-NEXT:    str h0, [sp, #832]
-; SVE-NEXT:    ldr h0, [sp, #940]
-; SVE-NEXT:    str h0, [sp, #910]
-; SVE-NEXT:    ldr h0, [sp, #936]
-; SVE-NEXT:    str h0, [sp, #908]
-; SVE-NEXT:    ldr h0, [sp, #932]
-; SVE-NEXT:    str h0, [sp, #906]
-; SVE-NEXT:    ldr h0, [sp, #928]
-; SVE-NEXT:    str h0, [sp, #904]
-; SVE-NEXT:    ldr h0, [sp, #924]
-; SVE-NEXT:    str h0, [sp, #902]
-; SVE-NEXT:    ldr h0, [sp, #920]
-; SVE-NEXT:    str h0, [sp, #900]
-; SVE-NEXT:    ldr h0, [sp, #916]
-; SVE-NEXT:    str h0, [sp, #898]
-; SVE-NEXT:    ldr h0, [sp, #912]
-; SVE-NEXT:    str h0, [sp, #896]
-; SVE-NEXT:    ldr h0, [sp, #556]
-; SVE-NEXT:    str h0, [sp, #526]
-; SVE-NEXT:    ldr h0, [sp, #552]
-; SVE-NEXT:    str h0, [sp, #524]
-; SVE-NEXT:    ldr h0, [sp, #548]
-; SVE-NEXT:    str h0, [sp, #522]
-; SVE-NEXT:    ldr h0, [sp, #544]
-; SVE-NEXT:    str h0, [sp, #520]
-; SVE-NEXT:    ldr h0, [sp, #540]
-; SVE-NEXT:    str h0, [sp, #518]
-; SVE-NEXT:    ldr h0, [sp, #536]
-; SVE-NEXT:    str h0, [sp, #516]
-; SVE-NEXT:    ldr h0, [sp, #532]
-; SVE-NEXT:    str h0, [sp, #514]
-; SVE-NEXT:    ldr h0, [sp, #528]
-; SVE-NEXT:    str h0, [sp, #512]
+; SVE-NEXT:    ldr h0, [sp, #1004]
+; SVE-NEXT:    str h0, [sp, #974]
+; SVE-NEXT:    ldr h0, [sp, #1000]
+; SVE-NEXT:    str h0, [sp, #972]
+; SVE-NEXT:    ldr h0, [sp, #996]
+; SVE-NEXT:    str h0, [sp, #970]
+; SVE-NEXT:    ldr h0, [sp, #992]
+; SVE-NEXT:    str h0, [sp, #968]
+; SVE-NEXT:    ldr h0, [sp, #988]
+; SVE-NEXT:    str h0, [sp, #966]
+; SVE-NEXT:    ldr h0, [sp, #984]
+; SVE-NEXT:    str h0, [sp, #964]
+; SVE-NEXT:    ldr h0, [sp, #980]
+; SVE-NEXT:    str h0, [sp, #962]
+; SVE-NEXT:    ldr h0, [sp, #976]
+; SVE-NEXT:    str h0, [sp, #960]
+; SVE-NEXT:    ldr h0, [sp, #620]
+; SVE-NEXT:    str h0, [sp, #590]
+; SVE-NEXT:    ldr h0, [sp, #616]
+; SVE-NEXT:    str h0, [sp, #588]
+; SVE-NEXT:    ldr h0, [sp, #612]
+; SVE-NEXT:    str h0, [sp, #586]
+; SVE-NEXT:    ldr h0, [sp, #608]
+; SVE-NEXT:    str h0, [sp, #584]
+; SVE-NEXT:    ldr h0, [sp, #604]
+; SVE-NEXT:    str h0, [sp, #582]
+; SVE-NEXT:    ldr h0, [sp, #600]
+; SVE-NEXT:    str h0, [sp, #580]
+; SVE-NEXT:    ldr h0, [sp, #596]
+; SVE-NEXT:    str h0, [sp, #578]
+; SVE-NEXT:    ldr h0, [sp, #592]
+; SVE-NEXT:    str h0, [sp, #576]
 ; SVE-NEXT:    ldr h0, [sp, #684]
 ; SVE-NEXT:    str h0, [sp, #654]
 ; SVE-NEXT:    ldr h0, [sp, #680]
@@ -13978,45 +13954,61 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #770]
 ; SVE-NEXT:    ldr h0, [sp, #784]
 ; SVE-NEXT:    str h0, [sp, #768]
-; SVE-NEXT:    ldr q0, [sp, #624]
-; SVE-NEXT:    stp q0, q1, [sp, #208]
-; SVE-NEXT:    ldr q1, [sp, #752]
+; SVE-NEXT:    ldr h0, [sp, #940]
+; SVE-NEXT:    str h0, [sp, #910]
+; SVE-NEXT:    ldr h0, [sp, #936]
+; SVE-NEXT:    str h0, [sp, #908]
+; SVE-NEXT:    ldr h0, [sp, #932]
+; SVE-NEXT:    str h0, [sp, #906]
+; SVE-NEXT:    ldr h0, [sp, #928]
+; SVE-NEXT:    str h0, [sp, #904]
+; SVE-NEXT:    ldr h0, [sp, #924]
+; SVE-NEXT:    str h0, [sp, #902]
+; SVE-NEXT:    ldr h0, [sp, #920]
+; SVE-NEXT:    str h0, [sp, #900]
+; SVE-NEXT:    ldr h0, [sp, #916]
+; SVE-NEXT:    str h0, [sp, #898]
+; SVE-NEXT:    ldr h0, [sp, #912]
+; SVE-NEXT:    str h0, [sp, #896]
+; SVE-NEXT:    ldr h0, [sp, #556]
+; SVE-NEXT:    str h0, [sp, #526]
+; SVE-NEXT:    ldr h0, [sp, #552]
+; SVE-NEXT:    str h0, [sp, #524]
+; SVE-NEXT:    ldr h0, [sp, #548]
+; SVE-NEXT:    str h0, [sp, #522]
+; SVE-NEXT:    ldr h0, [sp, #544]
+; SVE-NEXT:    str h0, [sp, #520]
+; SVE-NEXT:    ldr h0, [sp, #540]
+; SVE-NEXT:    str h0, [sp, #518]
+; SVE-NEXT:    ldr h0, [sp, #536]
+; SVE-NEXT:    str h0, [sp, #516]
+; SVE-NEXT:    ldr h0, [sp, #532]
+; SVE-NEXT:    str h0, [sp, #514]
+; SVE-NEXT:    ldr h0, [sp, #528]
+; SVE-NEXT:    str h0, [sp, #512]
 ; SVE-NEXT:    ldr q0, [sp, #880]
 ; SVE-NEXT:    stp q0, q1, [sp, #464]
-; SVE-NEXT:    ldr q1, [sp, #944]
-; SVE-NEXT:    ldr q0, [sp, #560]
-; SVE-NEXT:    stp q0, q1, [sp, #80]
+; SVE-NEXT:    ldr q1, [sp, #1008]
+; SVE-NEXT:    ldr q0, [sp, #624]
+; SVE-NEXT:    stp q0, q1, [sp, #208]
 ; SVE-NEXT:    ldr q1, [sp, #688]
 ; SVE-NEXT:    ldr q0, [sp, #816]
 ; SVE-NEXT:    stp q0, q1, [sp, #336]
-; SVE-NEXT:    ldr q1, [sp, #960]
-; SVE-NEXT:    ldr q0, [sp, #576]
-; SVE-NEXT:    stp q0, q1, [sp, #144]
+; SVE-NEXT:    ldr q1, [sp, #944]
+; SVE-NEXT:    ldr q0, [sp, #560]
+; SVE-NEXT:    stp q0, q1, [sp, #80]
 ; SVE-NEXT:    ldr q1, [sp, #704]
 ; SVE-NEXT:    ldr q0, [sp, #832]
 ; SVE-NEXT:    stp q0, q1, [sp, #400]
-; SVE-NEXT:    ldr q1, [sp, #896]
-; SVE-NEXT:    ldr q0, [sp, #512]
-; SVE-NEXT:    stp q0, q1, [sp, #16]
+; SVE-NEXT:    ldr q1, [sp, #960]
+; SVE-NEXT:    ldr q0, [sp, #576]
+; SVE-NEXT:    stp q0, q1, [sp, #144]
 ; SVE-NEXT:    ldr q1, [sp, #640]
 ; SVE-NEXT:    ldr q0, [sp, #768]
 ; SVE-NEXT:    stp q0, q1, [sp, #272]
-; SVE-NEXT:    ldr h0, [sp, #238]
-; SVE-NEXT:    str h0, [sp, #254]
-; SVE-NEXT:    ldr h0, [sp, #234]
-; SVE-NEXT:    str h0, [sp, #252]
-; SVE-NEXT:    ldr h0, [sp, #230]
-; SVE-NEXT:    str h0, [sp, #250]
-; SVE-NEXT:    ldr h0, [sp, #226]
-; SVE-NEXT:    str h0, [sp, #248]
-; SVE-NEXT:    ldr h0, [sp, #222]
-; SVE-NEXT:    str h0, [sp, #246]
-; SVE-NEXT:    ldr h0, [sp, #218]
-; SVE-NEXT:    str h0, [sp, #244]
-; SVE-NEXT:    ldr h0, [sp, #214]
-; SVE-NEXT:    str h0, [sp, #242]
-; SVE-NEXT:    ldr h0, [sp, #210]
-; SVE-NEXT:    str h0, [sp, #240]
+; SVE-NEXT:    ldr q1, [sp, #896]
+; SVE-NEXT:    ldr q0, [sp, #512]
+; SVE-NEXT:    stp q0, q1, [sp, #16]
 ; SVE-NEXT:    ldr h0, [sp, #494]
 ; SVE-NEXT:    str h0, [sp, #510]
 ; SVE-NEXT:    ldr h0, [sp, #490]
@@ -14033,23 +14025,22 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #498]
 ; SVE-NEXT:    ldr h0, [sp, #466]
 ; SVE-NEXT:    str h0, [sp, #496]
-; SVE-NEXT:    ldr h0, [sp, #110]
-; SVE-NEXT:    ldr q1, [sp, #496]
-; SVE-NEXT:    str h0, [sp, #126]
-; SVE-NEXT:    ldr h0, [sp, #106]
-; SVE-NEXT:    str h0, [sp, #124]
-; SVE-NEXT:    ldr h0, [sp, #102]
-; SVE-NEXT:    str h0, [sp, #122]
-; SVE-NEXT:    ldr h0, [sp, #98]
-; SVE-NEXT:    str h0, [sp, #120]
-; SVE-NEXT:    ldr h0, [sp, #94]
-; SVE-NEXT:    str h0, [sp, #118]
-; SVE-NEXT:    ldr h0, [sp, #90]
-; SVE-NEXT:    str h0, [sp, #116]
-; SVE-NEXT:    ldr h0, [sp, #86]
-; SVE-NEXT:    str h0, [sp, #114]
-; SVE-NEXT:    ldr h0, [sp, #82]
-; SVE-NEXT:    str h0, [sp, #112]
+; SVE-NEXT:    ldr h0, [sp, #238]
+; SVE-NEXT:    str h0, [sp, #254]
+; SVE-NEXT:    ldr h0, [sp, #234]
+; SVE-NEXT:    str h0, [sp, #252]
+; SVE-NEXT:    ldr h0, [sp, #230]
+; SVE-NEXT:    str h0, [sp, #250]
+; SVE-NEXT:    ldr h0, [sp, #226]
+; SVE-NEXT:    str h0, [sp, #248]
+; SVE-NEXT:    ldr h0, [sp, #222]
+; SVE-NEXT:    str h0, [sp, #246]
+; SVE-NEXT:    ldr h0, [sp, #218]
+; SVE-NEXT:    str h0, [sp, #244]
+; SVE-NEXT:    ldr h0, [sp, #214]
+; SVE-NEXT:    str h0, [sp, #242]
+; SVE-NEXT:    ldr h0, [sp, #210]
+; SVE-NEXT:    str h0, [sp, #240]
 ; SVE-NEXT:    ldr h0, [sp, #366]
 ; SVE-NEXT:    str h0, [sp, #382]
 ; SVE-NEXT:    ldr h0, [sp, #362]
@@ -14066,22 +14057,22 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #370]
 ; SVE-NEXT:    ldr h0, [sp, #338]
 ; SVE-NEXT:    str h0, [sp, #368]
-; SVE-NEXT:    ldr h0, [sp, #174]
-; SVE-NEXT:    str h0, [sp, #190]
-; SVE-NEXT:    ldr h0, [sp, #170]
-; SVE-NEXT:    str h0, [sp, #188]
-; SVE-NEXT:    ldr h0, [sp, #166]
-; SVE-NEXT:    str h0, [sp, #186]
-; SVE-NEXT:    ldr h0, [sp, #162]
-; SVE-NEXT:    str h0, [sp, #184]
-; SVE-NEXT:    ldr h0, [sp, #158]
-; SVE-NEXT:    str h0, [sp, #182]
-; SVE-NEXT:    ldr h0, [sp, #154]
-; SVE-NEXT:    str h0, [sp, #180]
-; SVE-NEXT:    ldr h0, [sp, #150]
-; SVE-NEXT:    str h0, [sp, #178]
-; SVE-NEXT:    ldr h0, [sp, #146]
-; SVE-NEXT:    str h0, [sp, #176]
+; SVE-NEXT:    ldr h0, [sp, #110]
+; SVE-NEXT:    str h0, [sp, #126]
+; SVE-NEXT:    ldr h0, [sp, #106]
+; SVE-NEXT:    str h0, [sp, #124]
+; SVE-NEXT:    ldr h0, [sp, #102]
+; SVE-NEXT:    str h0, [sp, #122]
+; SVE-NEXT:    ldr h0, [sp, #98]
+; SVE-NEXT:    str h0, [sp, #120]
+; SVE-NEXT:    ldr h0, [sp, #94]
+; SVE-NEXT:    str h0, [sp, #118]
+; SVE-NEXT:    ldr h0, [sp, #90]
+; SVE-NEXT:    str h0, [sp, #116]
+; SVE-NEXT:    ldr h0, [sp, #86]
+; SVE-NEXT:    str h0, [sp, #114]
+; SVE-NEXT:    ldr h0, [sp, #82]
+; SVE-NEXT:    str h0, [sp, #112]
 ; SVE-NEXT:    ldr h0, [sp, #430]
 ; SVE-NEXT:    str h0, [sp, #446]
 ; SVE-NEXT:    ldr h0, [sp, #426]
@@ -14098,22 +14089,22 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #434]
 ; SVE-NEXT:    ldr h0, [sp, #402]
 ; SVE-NEXT:    str h0, [sp, #432]
-; SVE-NEXT:    ldr h0, [sp, #46]
-; SVE-NEXT:    str h0, [sp, #62]
-; SVE-NEXT:    ldr h0, [sp, #42]
-; SVE-NEXT:    str h0, [sp, #60]
-; SVE-NEXT:    ldr h0, [sp, #38]
-; SVE-NEXT:    str h0, [sp, #58]
-; SVE-NEXT:    ldr h0, [sp, #34]
-; SVE-NEXT:    str h0, [sp, #56]
-; SVE-NEXT:    ldr h0, [sp, #30]
-; SVE-NEXT:    str h0, [sp, #54]
-; SVE-NEXT:    ldr h0, [sp, #26]
-; SVE-NEXT:    str h0, [sp, #52]
-; SVE-NEXT:    ldr h0, [sp, #22]
-; SVE-NEXT:    str h0, [sp, #50]
-; SVE-NEXT:    ldr h0, [sp, #18]
-; SVE-NEXT:    str h0, [sp, #48]
+; SVE-NEXT:    ldr h0, [sp, #174]
+; SVE-NEXT:    str h0, [sp, #190]
+; SVE-NEXT:    ldr h0, [sp, #170]
+; SVE-NEXT:    str h0, [sp, #188]
+; SVE-NEXT:    ldr h0, [sp, #166]
+; SVE-NEXT:    str h0, [sp, #186]
+; SVE-NEXT:    ldr h0, [sp, #162]
+; SVE-NEXT:    str h0, [sp, #184]
+; SVE-NEXT:    ldr h0, [sp, #158]
+; SVE-NEXT:    str h0, [sp, #182]
+; SVE-NEXT:    ldr h0, [sp, #154]
+; SVE-NEXT:    str h0, [sp, #180]
+; SVE-NEXT:    ldr h0, [sp, #150]
+; SVE-NEXT:    str h0, [sp, #178]
+; SVE-NEXT:    ldr h0, [sp, #146]
+; SVE-NEXT:    str h0, [sp, #176]
 ; SVE-NEXT:    ldr h0, [sp, #302]
 ; SVE-NEXT:    str h0, [sp, #318]
 ; SVE-NEXT:    ldr h0, [sp, #298]
@@ -14130,24 +14121,23 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #306]
 ; SVE-NEXT:    ldr h0, [sp, #274]
 ; SVE-NEXT:    str h0, [sp, #304]
-; SVE-NEXT:    ldr h0, [sp, #236]
-; SVE-NEXT:    str h0, [sp, #206]
-; SVE-NEXT:    ldr h0, [sp, #232]
-; SVE-NEXT:    str h0, [sp, #204]
-; SVE-NEXT:    ldr h0, [sp, #228]
-; SVE-NEXT:    str h0, [sp, #202]
-; SVE-NEXT:    ldr h0, [sp, #224]
-; SVE-NEXT:    str h0, [sp, #200]
-; SVE-NEXT:    ldr h0, [sp, #220]
-; SVE-NEXT:    str h0, [sp, #198]
-; SVE-NEXT:    ldr h0, [sp, #216]
-; SVE-NEXT:    str h0, [sp, #196]
-; SVE-NEXT:    ldr h0, [sp, #212]
-; SVE-NEXT:    str h0, [sp, #194]
-; SVE-NEXT:    ldr h0, [sp, #208]
-; SVE-NEXT:    str h0, [sp, #192]
+; SVE-NEXT:    ldr h0, [sp, #46]
+; SVE-NEXT:    str h0, [sp, #62]
+; SVE-NEXT:    ldr h0, [sp, #42]
+; SVE-NEXT:    str h0, [sp, #60]
+; SVE-NEXT:    ldr h0, [sp, #38]
+; SVE-NEXT:    str h0, [sp, #58]
+; SVE-NEXT:    ldr h0, [sp, #34]
+; SVE-NEXT:    str h0, [sp, #56]
+; SVE-NEXT:    ldr h0, [sp, #30]
+; SVE-NEXT:    str h0, [sp, #54]
+; SVE-NEXT:    ldr h0, [sp, #26]
+; SVE-NEXT:    str h0, [sp, #52]
+; SVE-NEXT:    ldr h0, [sp, #22]
+; SVE-NEXT:    str h0, [sp, #50]
+; SVE-NEXT:    ldr h0, [sp, #18]
+; SVE-NEXT:    str h0, [sp, #48]
 ; SVE-NEXT:    ldr h0, [sp, #492]
-; SVE-NEXT:    ldp q4, q16, [sp, #176]
 ; SVE-NEXT:    str h0, [sp, #462]
 ; SVE-NEXT:    ldr h0, [sp, #488]
 ; SVE-NEXT:    str h0, [sp, #460]
@@ -14163,25 +14153,25 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #450]
 ; SVE-NEXT:    ldr h0, [sp, #464]
 ; SVE-NEXT:    str h0, [sp, #448]
-; SVE-NEXT:    ldr h0, [sp, #108]
-; SVE-NEXT:    ldp q5, q17, [sp, #432]
-; SVE-NEXT:    str h0, [sp, #78]
-; SVE-NEXT:    ldr h0, [sp, #104]
-; SVE-NEXT:    str h0, [sp, #76]
-; SVE-NEXT:    ldr h0, [sp, #100]
-; SVE-NEXT:    str h0, [sp, #74]
-; SVE-NEXT:    ldr h0, [sp, #96]
-; SVE-NEXT:    str h0, [sp, #72]
-; SVE-NEXT:    ldr h0, [sp, #92]
-; SVE-NEXT:    str h0, [sp, #70]
-; SVE-NEXT:    ldr h0, [sp, #88]
-; SVE-NEXT:    str h0, [sp, #68]
-; SVE-NEXT:    ldr h0, [sp, #84]
-; SVE-NEXT:    str h0, [sp, #66]
-; SVE-NEXT:    ldr h0, [sp, #80]
-; SVE-NEXT:    str h0, [sp, #64]
+; SVE-NEXT:    ldr h0, [sp, #236]
+; SVE-NEXT:    ldp q4, q16, [sp, #432]
+; SVE-NEXT:    str h0, [sp, #206]
+; SVE-NEXT:    ldr h0, [sp, #232]
+; SVE-NEXT:    str h0, [sp, #204]
+; SVE-NEXT:    ldr h0, [sp, #228]
+; SVE-NEXT:    str h0, [sp, #202]
+; SVE-NEXT:    ldr h0, [sp, #224]
+; SVE-NEXT:    str h0, [sp, #200]
+; SVE-NEXT:    ldr h0, [sp, #220]
+; SVE-NEXT:    str h0, [sp, #198]
+; SVE-NEXT:    ldr h0, [sp, #216]
+; SVE-NEXT:    str h0, [sp, #196]
+; SVE-NEXT:    ldr h0, [sp, #212]
+; SVE-NEXT:    str h0, [sp, #194]
+; SVE-NEXT:    ldr h0, [sp, #208]
+; SVE-NEXT:    str h0, [sp, #192]
 ; SVE-NEXT:    ldr h0, [sp, #364]
-; SVE-NEXT:    ldp q6, q19, [sp, #48]
+; SVE-NEXT:    ldp q5, q17, [sp, #176]
 ; SVE-NEXT:    str h0, [sp, #334]
 ; SVE-NEXT:    ldr h0, [sp, #360]
 ; SVE-NEXT:    str h0, [sp, #332]
@@ -14197,25 +14187,25 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #322]
 ; SVE-NEXT:    ldr h0, [sp, #336]
 ; SVE-NEXT:    str h0, [sp, #320]
-; SVE-NEXT:    ldr h0, [sp, #172]
-; SVE-NEXT:    ldp q7, q20, [sp, #304]
-; SVE-NEXT:    str h0, [sp, #142]
-; SVE-NEXT:    ldr h0, [sp, #168]
-; SVE-NEXT:    str h0, [sp, #140]
-; SVE-NEXT:    ldr h0, [sp, #164]
-; SVE-NEXT:    str h0, [sp, #138]
-; SVE-NEXT:    ldr h0, [sp, #160]
-; SVE-NEXT:    str h0, [sp, #136]
-; SVE-NEXT:    ldr h0, [sp, #156]
-; SVE-NEXT:    str h0, [sp, #134]
-; SVE-NEXT:    ldr h0, [sp, #152]
-; SVE-NEXT:    str h0, [sp, #132]
-; SVE-NEXT:    ldr h0, [sp, #148]
-; SVE-NEXT:    str h0, [sp, #130]
-; SVE-NEXT:    ldr h0, [sp, #144]
-; SVE-NEXT:    str h0, [sp, #128]
+; SVE-NEXT:    ldr h0, [sp, #108]
+; SVE-NEXT:    ldp q6, q19, [sp, #304]
+; SVE-NEXT:    str h0, [sp, #78]
+; SVE-NEXT:    ldr h0, [sp, #104]
+; SVE-NEXT:    str h0, [sp, #76]
+; SVE-NEXT:    ldr h0, [sp, #100]
+; SVE-NEXT:    str h0, [sp, #74]
+; SVE-NEXT:    ldr h0, [sp, #96]
+; SVE-NEXT:    str h0, [sp, #72]
+; SVE-NEXT:    ldr h0, [sp, #92]
+; SVE-NEXT:    str h0, [sp, #70]
+; SVE-NEXT:    ldr h0, [sp, #88]
+; SVE-NEXT:    str h0, [sp, #68]
+; SVE-NEXT:    ldr h0, [sp, #84]
+; SVE-NEXT:    str h0, [sp, #66]
+; SVE-NEXT:    ldr h0, [sp, #80]
+; SVE-NEXT:    str h0, [sp, #64]
 ; SVE-NEXT:    ldr h0, [sp, #428]
-; SVE-NEXT:    ldp q2, q22, [sp, #112]
+; SVE-NEXT:    ldp q7, q20, [sp, #48]
 ; SVE-NEXT:    str h0, [sp, #398]
 ; SVE-NEXT:    ldr h0, [sp, #424]
 ; SVE-NEXT:    str h0, [sp, #396]
@@ -14231,25 +14221,25 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #386]
 ; SVE-NEXT:    ldr h0, [sp, #400]
 ; SVE-NEXT:    str h0, [sp, #384]
-; SVE-NEXT:    ldr h0, [sp, #44]
-; SVE-NEXT:    ldp q3, q23, [sp, #368]
-; SVE-NEXT:    str h0, [sp, #14]
-; SVE-NEXT:    ldr h0, [sp, #40]
-; SVE-NEXT:    str h0, [sp, #12]
-; SVE-NEXT:    ldr h0, [sp, #36]
-; SVE-NEXT:    str h0, [sp, #10]
-; SVE-NEXT:    ldr h0, [sp, #32]
-; SVE-NEXT:    str h0, [sp, #8]
-; SVE-NEXT:    ldr h0, [sp, #28]
-; SVE-NEXT:    str h0, [sp, #6]
-; SVE-NEXT:    ldr h0, [sp, #24]
-; SVE-NEXT:    str h0, [sp, #4]
-; SVE-NEXT:    ldr h0, [sp, #20]
-; SVE-NEXT:    str h0, [sp, #2]
-; SVE-NEXT:    ldr h0, [sp, #16]
-; SVE-NEXT:    str h0, [sp]
+; SVE-NEXT:    ldr h0, [sp, #172]
+; SVE-NEXT:    ldp q2, q22, [sp, #368]
+; SVE-NEXT:    str h0, [sp, #142]
+; SVE-NEXT:    ldr h0, [sp, #168]
+; SVE-NEXT:    str h0, [sp, #140]
+; SVE-NEXT:    ldr h0, [sp, #164]
+; SVE-NEXT:    str h0, [sp, #138]
+; SVE-NEXT:    ldr h0, [sp, #160]
+; SVE-NEXT:    str h0, [sp, #136]
+; SVE-NEXT:    ldr h0, [sp, #156]
+; SVE-NEXT:    str h0, [sp, #134]
+; SVE-NEXT:    ldr h0, [sp, #152]
+; SVE-NEXT:    str h0, [sp, #132]
+; SVE-NEXT:    ldr h0, [sp, #148]
+; SVE-NEXT:    str h0, [sp, #130]
+; SVE-NEXT:    ldr h0, [sp, #144]
+; SVE-NEXT:    str h0, [sp, #128]
 ; SVE-NEXT:    ldr h0, [sp, #300]
-; SVE-NEXT:    ldr q21, [sp]
+; SVE-NEXT:    ldp q3, q23, [sp, #112]
 ; SVE-NEXT:    str h0, [sp, #270]
 ; SVE-NEXT:    ldr h0, [sp, #296]
 ; SVE-NEXT:    str h0, [sp, #268]
@@ -14265,15 +14255,33 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    str h0, [sp, #258]
 ; SVE-NEXT:    ldr h0, [sp, #272]
 ; SVE-NEXT:    str h0, [sp, #256]
-; SVE-NEXT:    ldp q0, q18, [sp, #240]
-; SVE-NEXT:    stp q23, q22, [x1, #32]
-; SVE-NEXT:    stp q20, q19, [x1, #64]
-; SVE-NEXT:    stp q17, q16, [x1, #96]
-; SVE-NEXT:    stp q18, q21, [x1]
-; SVE-NEXT:    stp q7, q6, [x1, #128]
-; SVE-NEXT:    stp q5, q4, [x1, #160]
-; SVE-NEXT:    stp q3, q2, [x1, #192]
-; SVE-NEXT:    stp q1, q0, [x1, #224]
+; SVE-NEXT:    ldr h0, [sp, #44]
+; SVE-NEXT:    ldp q1, q21, [sp, #240]
+; SVE-NEXT:    str h0, [sp, #14]
+; SVE-NEXT:    ldr h0, [sp, #40]
+; SVE-NEXT:    str h0, [sp, #12]
+; SVE-NEXT:    ldr h0, [sp, #36]
+; SVE-NEXT:    str h0, [sp, #10]
+; SVE-NEXT:    ldr h0, [sp, #32]
+; SVE-NEXT:    str h0, [sp, #8]
+; SVE-NEXT:    ldr h0, [sp, #28]
+; SVE-NEXT:    str h0, [sp, #6]
+; SVE-NEXT:    ldr h0, [sp, #24]
+; SVE-NEXT:    str h0, [sp, #4]
+; SVE-NEXT:    ldr h0, [sp, #20]
+; SVE-NEXT:    str h0, [sp, #2]
+; SVE-NEXT:    ldr h0, [sp, #16]
+; SVE-NEXT:    str h0, [sp]
+; SVE-NEXT:    ldr q0, [sp, #496]
+; SVE-NEXT:    ldr q18, [sp]
+; SVE-NEXT:    stp q22, q23, [x1, #32]
+; SVE-NEXT:    stp q19, q20, [x1, #64]
+; SVE-NEXT:    stp q21, q18, [x1]
+; SVE-NEXT:    stp q16, q17, [x1, #96]
+; SVE-NEXT:    stp q6, q7, [x1, #128]
+; SVE-NEXT:    stp q4, q5, [x1, #160]
+; SVE-NEXT:    stp q2, q3, [x1, #192]
+; SVE-NEXT:    stp q0, q1, [x1, #224]
 ; SVE-NEXT:    add sp, sp, #1536
 ; SVE-NEXT:    ldr x29, [sp], #16 // 8-byte Folded Reload
 ; SVE-NEXT:    ret
@@ -14595,29 +14603,29 @@ define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; NEON-NEXT:    ld4 { v16.4s, v17.4s, v18.4s, v19.4s }, [x0], #64
 ; NEON-NEXT:    ld4 { v20.4s, v21.4s, v22.4s, v23.4s }, [x0]
 ; NEON-NEXT:    uzp1 v24.4s, v4.4s, v0.4s
-; NEON-NEXT:    uzp1 v27.4s, v5.4s, v1.4s
+; NEON-NEXT:    uzp1 v26.4s, v5.4s, v1.4s
+; NEON-NEXT:    uzp1 v28.4s, v6.4s, v2.4s
 ; NEON-NEXT:    uzp1 v25.4s, v16.4s, v20.4s
-; NEON-NEXT:    uzp1 v26.4s, v17.4s, v21.4s
-; NEON-NEXT:    uzp1 v28.4s, v18.4s, v22.4s
+; NEON-NEXT:    uzp1 v27.4s, v17.4s, v21.4s
 ; NEON-NEXT:    stp q25, q24, [x1]
-; NEON-NEXT:    uzp1 v24.4s, v6.4s, v2.4s
-; NEON-NEXT:    uzp1 v25.4s, v19.4s, v23.4s
-; NEON-NEXT:    stp q26, q27, [x1, #32]
-; NEON-NEXT:    uzp1 v26.4s, v7.4s, v3.4s
-; NEON-NEXT:    uzp2 v27.4s, v16.4s, v20.4s
-; NEON-NEXT:    uzp2 v16.4s, v19.4s, v23.4s
-; NEON-NEXT:    stp q28, q24, [x1, #64]
-; NEON-NEXT:    uzp2 v28.4s, v4.4s, v0.4s
-; NEON-NEXT:    uzp2 v24.4s, v17.4s, v21.4s
-; NEON-NEXT:    stp q25, q26, [x1, #96]
-; NEON-NEXT:    uzp2 v25.4s, v5.4s, v1.4s
-; NEON-NEXT:    uzp2 v26.4s, v18.4s, v22.4s
+; NEON-NEXT:    uzp1 v24.4s, v18.4s, v22.4s
+; NEON-NEXT:    uzp1 v25.4s, v7.4s, v3.4s
+; NEON-NEXT:    stp q27, q26, [x1, #32]
+; NEON-NEXT:    uzp1 v26.4s, v19.4s, v23.4s
+; NEON-NEXT:    uzp2 v27.4s, v4.4s, v0.4s
 ; NEON-NEXT:    uzp2 v0.4s, v7.4s, v3.4s
-; NEON-NEXT:    stp q27, q28, [x1, #128]
-; NEON-NEXT:    uzp2 v27.4s, v6.4s, v2.4s
-; NEON-NEXT:    stp q24, q25, [x1, #160]
-; NEON-NEXT:    stp q26, q27, [x1, #192]
-; NEON-NEXT:    stp q16, q0, [x1, #224]
+; NEON-NEXT:    stp q24, q28, [x1, #64]
+; NEON-NEXT:    uzp2 v28.4s, v16.4s, v20.4s
+; NEON-NEXT:    uzp2 v24.4s, v5.4s, v1.4s
+; NEON-NEXT:    stp q26, q25, [x1, #96]
+; NEON-NEXT:    uzp2 v25.4s, v17.4s, v21.4s
+; NEON-NEXT:    uzp2 v26.4s, v6.4s, v2.4s
+; NEON-NEXT:    uzp2 v1.4s, v19.4s, v23.4s
+; NEON-NEXT:    stp q28, q27, [x1, #128]
+; NEON-NEXT:    uzp2 v27.4s, v18.4s, v22.4s
+; NEON-NEXT:    stp q25, q24, [x1, #160]
+; NEON-NEXT:    stp q27, q26, [x1, #192]
+; NEON-NEXT:    stp q1, q0, [x1, #224]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_i32:
@@ -14638,9 +14646,9 @@ define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    .cfi_offset b13, -64
 ; SVE-NEXT:    .cfi_offset b14, -72
 ; SVE-NEXT:    .cfi_offset b15, -80
-; SVE-NEXT:    ldp q5, q27, [x0, #224]
-; SVE-NEXT:    ldp q3, q25, [x0, #192]
-; SVE-NEXT:    ldp q21, q24, [x0, #160]
+; SVE-NEXT:    ldp q5, q27, [x0, #96]
+; SVE-NEXT:    ldp q3, q25, [x0, #64]
+; SVE-NEXT:    ldp q21, q24, [x0, #32]
 ; SVE-NEXT:    mov z0.s, z27.s[3]
 ; SVE-NEXT:    mov z1.s, z27.s[1]
 ; SVE-NEXT:    mov z2.s, z5.s[3]
@@ -14650,7 +14658,7 @@ define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z16.s, z3.s[3]
 ; SVE-NEXT:    mov z17.s, z3.s[1]
 ; SVE-NEXT:    zip1 z0.s, z1.s, z0.s
-; SVE-NEXT:    ldp q22, q23, [x0, #128]
+; SVE-NEXT:    ldp q22, q23, [x0]
 ; SVE-NEXT:    zip1 z1.s, z4.s, z2.s
 ; SVE-NEXT:    zip1 z2.s, z7.s, z6.s
 ; SVE-NEXT:    mov z6.s, z24.s[3]
@@ -14666,14 +14674,14 @@ define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z4.s, z23.s[1]
 ; SVE-NEXT:    zip1 z7.s, z7.s, z6.s
 ; SVE-NEXT:    zip1 z16.s, z17.s, z16.s
-; SVE-NEXT:    ldp q26, q30, [x0, #96]
+; SVE-NEXT:    ldp q26, q30, [x0, #224]
 ; SVE-NEXT:    mov z17.s, z1.s[3]
 ; SVE-NEXT:    mov z18.s, z1.s[1]
 ; SVE-NEXT:    str z1, [sp, #2, mul vl] // 16-byte Folded Spill
 ; SVE-NEXT:    mov z19.s, z2.s[3]
 ; SVE-NEXT:    mov z28.s, z2.s[1]
 ; SVE-NEXT:    zip1 z10.s, z4.s, z0.s
-; SVE-NEXT:    ldp q29, q31, [x0, #64]
+; SVE-NEXT:    ldp q29, q31, [x0, #192]
 ; SVE-NEXT:    zip1 z4.d, z16.d, z7.d
 ; SVE-NEXT:    zip1 z0.s, z18.s, z17.s
 ; SVE-NEXT:    zip1 z16.s, z9.s, z8.s
@@ -14687,9 +14695,9 @@ define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z12.s, z31.s[1]
 ; SVE-NEXT:    mov z13.s, z29.s[3]
 ; SVE-NEXT:    mov z14.s, z29.s[1]
-; SVE-NEXT:    ldp q28, q8, [x0, #32]
+; SVE-NEXT:    ldp q28, q8, [x0, #160]
 ; SVE-NEXT:    zip1 z0.d, z7.d, z0.d
-; SVE-NEXT:    ldp q6, q20, [x0]
+; SVE-NEXT:    ldp q6, q20, [x0, #128]
 ; SVE-NEXT:    zip1 z7.d, z16.d, z10.d
 ; SVE-NEXT:    zip1 z16.s, z18.s, z17.s
 ; SVE-NEXT:    zip1 z17.s, z9.s, z19.s
@@ -14902,7 +14910,7 @@ define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z9.s, z18.s, z9.s
 ; SVE-NEXT:    zip1 z25.d, z31.d, z25.d
 ; SVE-NEXT:    mov z5.s, z17.s[1]
-; SVE-NEXT:    stp q8, q0, [x1, #96]
+; SVE-NEXT:    stp q0, q8, [x1, #96]
 ; SVE-NEXT:    zip1 z12.s, z22.s, z12.s
 ; SVE-NEXT:    zip1 z29.d, z30.d, z29.d
 ; SVE-NEXT:    zip1 z11.s, z21.s, z11.s
@@ -14911,19 +14919,19 @@ define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z9.d, z9.d, z13.d
 ; SVE-NEXT:    mov z31.s, z6.s[3]
 ; SVE-NEXT:    mov z6.s, z6.s[1]
-; SVE-NEXT:    stp q29, q25, [x1]
+; SVE-NEXT:    stp q25, q29, [x1]
 ; SVE-NEXT:    mov z30.s, z22.s[3]
 ; SVE-NEXT:    mov z22.s, z22.s[1]
 ; SVE-NEXT:    zip1 z11.d, z11.d, z12.d
 ; SVE-NEXT:    mov z12.s, z17.s[3]
 ; SVE-NEXT:    mov z13.s, z21.s[3]
-; SVE-NEXT:    stp q9, q10, [x1, #32]
+; SVE-NEXT:    stp q10, q9, [x1, #32]
 ; SVE-NEXT:    mov z9.s, z24.s[3]
 ; SVE-NEXT:    mov z24.s, z24.s[1]
 ; SVE-NEXT:    mov z10.s, z19.s[3]
 ; SVE-NEXT:    mov z19.s, z19.s[1]
 ; SVE-NEXT:    mov z21.s, z21.s[1]
-; SVE-NEXT:    stp q4, q11, [x1, #64]
+; SVE-NEXT:    stp q11, q4, [x1, #64]
 ; SVE-NEXT:    mov z4.s, z18.s[3]
 ; SVE-NEXT:    mov z18.s, z18.s[1]
 ; SVE-NEXT:    mov z29.s, z20.s[3]
@@ -14938,7 +14946,7 @@ define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z5.s, z5.s, z12.s
 ; SVE-NEXT:    zip1 z18.s, z21.s, z13.s
 ; SVE-NEXT:    zip1 z3.s, z3.s, z15.s
-; SVE-NEXT:    stp q17, q16, [x1, #128]
+; SVE-NEXT:    stp q16, q17, [x1, #128]
 ; SVE-NEXT:    zip1 z17.s, z20.s, z29.s
 ; SVE-NEXT:    zip1 z7.s, z7.s, z25.s
 ; SVE-NEXT:    zip1 z16.s, z22.s, z30.s
@@ -14949,11 +14957,11 @@ define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z2.s, z23.s, z2.s
 ; SVE-NEXT:    zip1 z5.d, z7.d, z17.d
 ; SVE-NEXT:    zip1 z7.d, z18.d, z16.d
-; SVE-NEXT:    stp q0, q4, [x1, #160]
+; SVE-NEXT:    stp q4, q0, [x1, #160]
 ; SVE-NEXT:    zip1 z0.d, z6.d, z3.d
 ; SVE-NEXT:    zip1 z1.d, z2.d, z1.d
-; SVE-NEXT:    stp q5, q7, [x1, #192]
-; SVE-NEXT:    stp q0, q1, [x1, #224]
+; SVE-NEXT:    stp q7, q5, [x1, #192]
+; SVE-NEXT:    stp q1, q0, [x1, #224]
 ; SVE-NEXT:    addvl sp, sp, #5
 ; SVE-NEXT:    ldp d9, d8, [sp, #48] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr x29, [sp, #64] // 8-byte Reload
@@ -15279,29 +15287,29 @@ define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; NEON-NEXT:    ld4 { v16.4s, v17.4s, v18.4s, v19.4s }, [x0], #64
 ; NEON-NEXT:    ld4 { v20.4s, v21.4s, v22.4s, v23.4s }, [x0]
 ; NEON-NEXT:    uzp1 v24.4s, v4.4s, v0.4s
-; NEON-NEXT:    uzp1 v27.4s, v5.4s, v1.4s
+; NEON-NEXT:    uzp1 v26.4s, v5.4s, v1.4s
+; NEON-NEXT:    uzp1 v28.4s, v6.4s, v2.4s
 ; NEON-NEXT:    uzp1 v25.4s, v16.4s, v20.4s
-; NEON-NEXT:    uzp1 v26.4s, v17.4s, v21.4s
-; NEON-NEXT:    uzp1 v28.4s, v18.4s, v22.4s
+; NEON-NEXT:    uzp1 v27.4s, v17.4s, v21.4s
 ; NEON-NEXT:    stp q25, q24, [x1]
-; NEON-NEXT:    uzp1 v24.4s, v6.4s, v2.4s
-; NEON-NEXT:    uzp1 v25.4s, v19.4s, v23.4s
-; NEON-NEXT:    stp q26, q27, [x1, #32]
-; NEON-NEXT:    uzp1 v26.4s, v7.4s, v3.4s
-; NEON-NEXT:    uzp2 v27.4s, v16.4s, v20.4s
-; NEON-NEXT:    uzp2 v16.4s, v19.4s, v23.4s
-; NEON-NEXT:    stp q28, q24, [x1, #64]
-; NEON-NEXT:    uzp2 v28.4s, v4.4s, v0.4s
-; NEON-NEXT:    uzp2 v24.4s, v17.4s, v21.4s
-; NEON-NEXT:    stp q25, q26, [x1, #96]
-; NEON-NEXT:    uzp2 v25.4s, v5.4s, v1.4s
-; NEON-NEXT:    uzp2 v26.4s, v18.4s, v22.4s
+; NEON-NEXT:    uzp1 v24.4s, v18.4s, v22.4s
+; NEON-NEXT:    uzp1 v25.4s, v7.4s, v3.4s
+; NEON-NEXT:    stp q27, q26, [x1, #32]
+; NEON-NEXT:    uzp1 v26.4s, v19.4s, v23.4s
+; NEON-NEXT:    uzp2 v27.4s, v4.4s, v0.4s
 ; NEON-NEXT:    uzp2 v0.4s, v7.4s, v3.4s
-; NEON-NEXT:    stp q27, q28, [x1, #128]
-; NEON-NEXT:    uzp2 v27.4s, v6.4s, v2.4s
-; NEON-NEXT:    stp q24, q25, [x1, #160]
-; NEON-NEXT:    stp q26, q27, [x1, #192]
-; NEON-NEXT:    stp q16, q0, [x1, #224]
+; NEON-NEXT:    stp q24, q28, [x1, #64]
+; NEON-NEXT:    uzp2 v28.4s, v16.4s, v20.4s
+; NEON-NEXT:    uzp2 v24.4s, v5.4s, v1.4s
+; NEON-NEXT:    stp q26, q25, [x1, #96]
+; NEON-NEXT:    uzp2 v25.4s, v17.4s, v21.4s
+; NEON-NEXT:    uzp2 v26.4s, v6.4s, v2.4s
+; NEON-NEXT:    uzp2 v1.4s, v19.4s, v23.4s
+; NEON-NEXT:    stp q28, q27, [x1, #128]
+; NEON-NEXT:    uzp2 v27.4s, v18.4s, v22.4s
+; NEON-NEXT:    stp q25, q24, [x1, #160]
+; NEON-NEXT:    stp q27, q26, [x1, #192]
+; NEON-NEXT:    stp q1, q0, [x1, #224]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_f32:
@@ -15322,9 +15330,9 @@ define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    .cfi_offset b13, -64
 ; SVE-NEXT:    .cfi_offset b14, -72
 ; SVE-NEXT:    .cfi_offset b15, -80
-; SVE-NEXT:    ldp q5, q31, [x0, #224]
-; SVE-NEXT:    ldp q3, q26, [x0, #192]
-; SVE-NEXT:    ldp q21, q24, [x0, #160]
+; SVE-NEXT:    ldp q5, q31, [x0, #96]
+; SVE-NEXT:    ldp q3, q26, [x0, #64]
+; SVE-NEXT:    ldp q21, q24, [x0, #32]
 ; SVE-NEXT:    mov z0.s, z31.s[3]
 ; SVE-NEXT:    mov z1.s, z31.s[1]
 ; SVE-NEXT:    mov z2.s, z5.s[3]
@@ -15334,7 +15342,7 @@ define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z16.s, z3.s[3]
 ; SVE-NEXT:    mov z17.s, z3.s[1]
 ; SVE-NEXT:    zip1 z0.s, z1.s, z0.s
-; SVE-NEXT:    ldp q23, q22, [x0, #128]
+; SVE-NEXT:    ldp q23, q22, [x0]
 ; SVE-NEXT:    zip1 z1.s, z4.s, z2.s
 ; SVE-NEXT:    zip1 z2.s, z7.s, z6.s
 ; SVE-NEXT:    mov z6.s, z24.s[3]
@@ -15350,7 +15358,7 @@ define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z4.s, z22.s[1]
 ; SVE-NEXT:    zip1 z6.s, z7.s, z6.s
 ; SVE-NEXT:    zip1 z7.s, z17.s, z16.s
-; SVE-NEXT:    ldp q25, q28, [x0, #96]
+; SVE-NEXT:    ldp q25, q28, [x0, #224]
 ; SVE-NEXT:    mov z17.s, z1.s[3]
 ; SVE-NEXT:    mov z18.s, z1.s[1]
 ; SVE-NEXT:    str z1, [sp, #1, mul vl] // 16-byte Folded Spill
@@ -15364,16 +15372,16 @@ define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    mov z17.s, z28.s[3]
 ; SVE-NEXT:    str z2, [sp, #3, mul vl] // 16-byte Folded Spill
 ; SVE-NEXT:    zip1 z6.s, z27.s, z19.s
-; SVE-NEXT:    ldp q27, q30, [x0, #64]
+; SVE-NEXT:    ldp q27, q30, [x0, #192]
 ; SVE-NEXT:    mov z18.s, z28.s[1]
 ; SVE-NEXT:    mov z19.s, z25.s[3]
 ; SVE-NEXT:    mov z15.s, z4.s[3]
-; SVE-NEXT:    ldp q29, q8, [x0, #32]
+; SVE-NEXT:    ldp q29, q8, [x0, #160]
 ; SVE-NEXT:    mov z11.s, z30.s[3]
 ; SVE-NEXT:    mov z12.s, z30.s[1]
 ; SVE-NEXT:    mov z13.s, z27.s[3]
 ; SVE-NEXT:    mov z14.s, z27.s[1]
-; SVE-NEXT:    ldp q16, q20, [x0]
+; SVE-NEXT:    ldp q16, q20, [x0, #128]
 ; SVE-NEXT:    zip1 z0.d, z6.d, z0.d
 ; SVE-NEXT:    zip1 z6.d, z7.d, z9.d
 ; SVE-NEXT:    zip1 z7.s, z18.s, z17.s
@@ -15588,7 +15596,7 @@ define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z10.s, z21.s, z10.s
 ; SVE-NEXT:    mov z5.s, z17.s[1]
 ; SVE-NEXT:    mov z13.s, z1.s[3]
-; SVE-NEXT:    stp q8, q0, [x1, #96]
+; SVE-NEXT:    stp q0, q8, [x1, #96]
 ; SVE-NEXT:    ldr z1, [sp, #4, mul vl] // 16-byte Folded Reload
 ; SVE-NEXT:    zip1 z11.s, z22.s, z11.s
 ; SVE-NEXT:    zip1 z29.d, z29.d, z12.d
@@ -15600,13 +15608,13 @@ define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z10.d, z11.d, z10.d
 ; SVE-NEXT:    mov z11.s, z17.s[3]
 ; SVE-NEXT:    mov z12.s, z22.s[3]
-; SVE-NEXT:    stp q27, q19, [x1]
+; SVE-NEXT:    stp q19, q27, [x1]
 ; SVE-NEXT:    mov z22.s, z22.s[1]
 ; SVE-NEXT:    mov z27.s, z20.s[3]
-; SVE-NEXT:    stp q29, q9, [x1, #32]
+; SVE-NEXT:    stp q9, q29, [x1, #32]
 ; SVE-NEXT:    mov z29.s, z25.s[3]
 ; SVE-NEXT:    mov z25.s, z25.s[1]
-; SVE-NEXT:    stp q3, q10, [x1, #64]
+; SVE-NEXT:    stp q10, q3, [x1, #64]
 ; SVE-NEXT:    mov z9.s, z24.s[3]
 ; SVE-NEXT:    mov z24.s, z24.s[1]
 ; SVE-NEXT:    mov z3.s, z18.s[3]
@@ -15624,7 +15632,7 @@ define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z6.s, z6.s, z19.s
 ; SVE-NEXT:    zip1 z19.s, z15.s, z13.s
 ; SVE-NEXT:    zip1 z16.s, z16.s, z23.s
-; SVE-NEXT:    stp q17, q7, [x1, #128]
+; SVE-NEXT:    stp q7, q17, [x1, #128]
 ; SVE-NEXT:    zip1 z17.s, z20.s, z27.s
 ; SVE-NEXT:    zip1 z7.s, z21.s, z28.s
 ; SVE-NEXT:    zip1 z0.d, z0.d, z24.d
@@ -15633,11 +15641,11 @@ define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; SVE-NEXT:    zip1 z2.s, z4.s, z2.s
 ; SVE-NEXT:    zip1 z4.d, z6.d, z17.d
 ; SVE-NEXT:    zip1 z5.d, z18.d, z7.d
-; SVE-NEXT:    stp q0, q3, [x1, #160]
+; SVE-NEXT:    stp q3, q0, [x1, #160]
 ; SVE-NEXT:    zip1 z0.d, z16.d, z19.d
 ; SVE-NEXT:    zip1 z1.d, z2.d, z1.d
-; SVE-NEXT:    stp q4, q5, [x1, #192]
-; SVE-NEXT:    stp q0, q1, [x1, #224]
+; SVE-NEXT:    stp q5, q4, [x1, #192]
+; SVE-NEXT:    stp q1, q0, [x1, #224]
 ; SVE-NEXT:    addvl sp, sp, #5
 ; SVE-NEXT:    ldp d9, d8, [sp, #48] // 16-byte Folded Reload
 ; SVE-NEXT:    ldr x29, [sp, #64] // 8-byte Reload
@@ -15744,74 +15752,74 @@ define void @deinterleave_intrinsic_128_i64(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_i64(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_i64:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ldp q0, q1, [x0, #64]
-; NEON-NEXT:    ldp q2, q3, [x0]
-; NEON-NEXT:    ldp q4, q5, [x0, #192]
-; NEON-NEXT:    ldp q6, q7, [x0, #128]
+; NEON-NEXT:    ldp q0, q1, [x0, #192]
+; NEON-NEXT:    ldp q2, q3, [x0, #128]
+; NEON-NEXT:    ldp q4, q5, [x0, #64]
+; NEON-NEXT:    ldp q6, q7, [x0]
 ; NEON-NEXT:    zip1 v16.2d, v2.2d, v0.2d
 ; NEON-NEXT:    zip2 v0.2d, v2.2d, v0.2d
 ; NEON-NEXT:    zip1 v24.2d, v3.2d, v1.2d
-; NEON-NEXT:    ldp q17, q18, [x0, #96]
+; NEON-NEXT:    ldp q17, q18, [x0, #224]
 ; NEON-NEXT:    zip2 v1.2d, v3.2d, v1.2d
 ; NEON-NEXT:    zip1 v19.2d, v6.2d, v4.2d
 ; NEON-NEXT:    zip2 v4.2d, v6.2d, v4.2d
-; NEON-NEXT:    ldp q20, q21, [x0, #32]
-; NEON-NEXT:    ldp q2, q22, [x0, #224]
-; NEON-NEXT:    ldp q6, q23, [x0, #160]
-; NEON-NEXT:    stp q0, q4, [x1, #32]
+; NEON-NEXT:    ldp q20, q21, [x0, #160]
+; NEON-NEXT:    ldp q2, q22, [x0, #96]
+; NEON-NEXT:    ldp q6, q23, [x0, #32]
+; NEON-NEXT:    stp q4, q0, [x1, #32]
 ; NEON-NEXT:    zip2 v0.2d, v7.2d, v5.2d
 ; NEON-NEXT:    zip1 v3.2d, v20.2d, v17.2d
-; NEON-NEXT:    stp q16, q19, [x1]
+; NEON-NEXT:    stp q19, q16, [x1]
 ; NEON-NEXT:    zip1 v16.2d, v7.2d, v5.2d
 ; NEON-NEXT:    zip2 v5.2d, v20.2d, v17.2d
 ; NEON-NEXT:    zip1 v4.2d, v6.2d, v2.2d
-; NEON-NEXT:    stp q1, q0, [x1, #96]
+; NEON-NEXT:    stp q0, q1, [x1, #96]
 ; NEON-NEXT:    zip2 v1.2d, v6.2d, v2.2d
 ; NEON-NEXT:    zip1 v0.2d, v21.2d, v18.2d
 ; NEON-NEXT:    zip1 v2.2d, v23.2d, v22.2d
-; NEON-NEXT:    stp q24, q16, [x1, #64]
-; NEON-NEXT:    stp q3, q4, [x1, #128]
+; NEON-NEXT:    stp q16, q24, [x1, #64]
+; NEON-NEXT:    stp q4, q3, [x1, #128]
 ; NEON-NEXT:    zip2 v3.2d, v21.2d, v18.2d
 ; NEON-NEXT:    zip2 v4.2d, v23.2d, v22.2d
-; NEON-NEXT:    stp q5, q1, [x1, #160]
-; NEON-NEXT:    stp q0, q2, [x1, #192]
-; NEON-NEXT:    stp q3, q4, [x1, #224]
+; NEON-NEXT:    stp q1, q5, [x1, #160]
+; NEON-NEXT:    stp q2, q0, [x1, #192]
+; NEON-NEXT:    stp q4, q3, [x1, #224]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_i64:
 ; SVE:       // %bb.0:
-; SVE-NEXT:    ldp q4, q2, [x0, #192]
-; SVE-NEXT:    ldp q5, q3, [x0, #128]
-; SVE-NEXT:    ldp q6, q0, [x0, #64]
-; SVE-NEXT:    ldp q7, q1, [x0]
+; SVE-NEXT:    ldp q4, q2, [x0, #64]
+; SVE-NEXT:    ldp q5, q3, [x0]
+; SVE-NEXT:    ldp q6, q0, [x0, #192]
+; SVE-NEXT:    ldp q7, q1, [x0, #128]
 ; SVE-NEXT:    trn2 z16.d, z5.d, z4.d
 ; SVE-NEXT:    zip1 z4.d, z5.d, z4.d
-; SVE-NEXT:    ldp q18, q19, [x0, #96]
+; SVE-NEXT:    ldp q18, q19, [x0, #224]
 ; SVE-NEXT:    zip1 z17.d, z7.d, z6.d
-; SVE-NEXT:    ldp q5, q20, [x0, #32]
+; SVE-NEXT:    ldp q5, q20, [x0, #160]
 ; SVE-NEXT:    trn2 z6.d, z7.d, z6.d
-; SVE-NEXT:    ldp q7, q21, [x0, #224]
-; SVE-NEXT:    ldp q22, q23, [x0, #160]
-; SVE-NEXT:    stp q17, q4, [x1]
+; SVE-NEXT:    ldp q7, q21, [x0, #96]
+; SVE-NEXT:    ldp q22, q23, [x0, #32]
+; SVE-NEXT:    stp q4, q17, [x1]
 ; SVE-NEXT:    zip1 z17.d, z1.d, z0.d
 ; SVE-NEXT:    trn2 z0.d, z1.d, z0.d
 ; SVE-NEXT:    trn2 z1.d, z3.d, z2.d
 ; SVE-NEXT:    zip1 z4.d, z3.d, z2.d
 ; SVE-NEXT:    zip1 z2.d, z5.d, z18.d
 ; SVE-NEXT:    zip1 z3.d, z22.d, z7.d
-; SVE-NEXT:    stp q6, q16, [x1, #32]
-; SVE-NEXT:    stp q17, q4, [x1, #64]
-; SVE-NEXT:    stp q0, q1, [x1, #96]
+; SVE-NEXT:    stp q16, q6, [x1, #32]
+; SVE-NEXT:    stp q4, q17, [x1, #64]
+; SVE-NEXT:    stp q1, q0, [x1, #96]
 ; SVE-NEXT:    trn2 z0.d, z5.d, z18.d
 ; SVE-NEXT:    trn2 z1.d, z22.d, z7.d
-; SVE-NEXT:    stp q2, q3, [x1, #128]
+; SVE-NEXT:    stp q3, q2, [x1, #128]
 ; SVE-NEXT:    zip1 z2.d, z20.d, z19.d
 ; SVE-NEXT:    zip1 z3.d, z23.d, z21.d
-; SVE-NEXT:    stp q0, q1, [x1, #160]
+; SVE-NEXT:    stp q1, q0, [x1, #160]
 ; SVE-NEXT:    trn2 z0.d, z20.d, z19.d
 ; SVE-NEXT:    trn2 z1.d, z23.d, z21.d
-; SVE-NEXT:    stp q2, q3, [x1, #192]
-; SVE-NEXT:    stp q0, q1, [x1, #224]
+; SVE-NEXT:    stp q3, q2, [x1, #192]
+; SVE-NEXT:    stp q1, q0, [x1, #224]
 ; SVE-NEXT:    ret
   %wide = load <32 x i64>, ptr %src, align 32
   %parts = call { <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64> } @llvm.vector.deinterleave8.v32i64(<32 x i64> %wide)
@@ -15912,74 +15920,74 @@ define void @deinterleave_intrinsic_128_f64(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_f64(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_f64:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ldp q0, q1, [x0, #64]
-; NEON-NEXT:    ldp q2, q3, [x0]
-; NEON-NEXT:    ldp q4, q5, [x0, #192]
-; NEON-NEXT:    ldp q6, q7, [x0, #128]
+; NEON-NEXT:    ldp q0, q1, [x0, #192]
+; NEON-NEXT:    ldp q2, q3, [x0, #128]
+; NEON-NEXT:    ldp q4, q5, [x0, #64]
+; NEON-NEXT:    ldp q6, q7, [x0]
 ; NEON-NEXT:    zip1 v16.2d, v2.2d, v0.2d
 ; NEON-NEXT:    zip2 v0.2d, v2.2d, v0.2d
 ; NEON-NEXT:    zip1 v24.2d, v3.2d, v1.2d
-; NEON-NEXT:    ldp q17, q18, [x0, #96]
+; NEON-NEXT:    ldp q17, q18, [x0, #224]
 ; NEON-NEXT:    zip2 v1.2d, v3.2d, v1.2d
 ; NEON-NEXT:    zip1 v19.2d, v6.2d, v4.2d
 ; NEON-NEXT:    zip2 v4.2d, v6.2d, v4.2d
-; NEON-NEXT:    ldp q20, q21, [x0, #32]
-; NEON-NEXT:    ldp q2, q22, [x0, #224]
-; NEON-NEXT:    ldp q6, q23, [x0, #160]
-; NEON-NEXT:    stp q0, q4, [x1, #32]
+; NEON-NEXT:    ldp q20, q21, [x0, #160]
+; NEON-NEXT:    ldp q2, q22, [x0, #96]
+; NEON-NEXT:    ldp q6, q23, [x0, #32]
+; NEON-NEXT:    stp q4, q0, [x1, #32]
 ; NEON-NEXT:    zip2 v0.2d, v7.2d, v5.2d
 ; NEON-NEXT:    zip1 v3.2d, v20.2d, v17.2d
-; NEON-NEXT:    stp q16, q19, [x1]
+; NEON-NEXT:    stp q19, q16, [x1]
 ; NEON-NEXT:    zip1 v16.2d, v7.2d, v5.2d
 ; NEON-NEXT:    zip2 v5.2d, v20.2d, v17.2d
 ; NEON-NEXT:    zip1 v4.2d, v6.2d, v2.2d
-; NEON-NEXT:    stp q1, q0, [x1, #96]
+; NEON-NEXT:    stp q0, q1, [x1, #96]
 ; NEON-NEXT:    zip2 v1.2d, v6.2d, v2.2d
 ; NEON-NEXT:    zip1 v0.2d, v21.2d, v18.2d
 ; NEON-NEXT:    zip1 v2.2d, v23.2d, v22.2d
-; NEON-NEXT:    stp q24, q16, [x1, #64]
-; NEON-NEXT:    stp q3, q4, [x1, #128]
+; NEON-NEXT:    stp q16, q24, [x1, #64]
+; NEON-NEXT:    stp q4, q3, [x1, #128]
 ; NEON-NEXT:    zip2 v3.2d, v21.2d, v18.2d
 ; NEON-NEXT:    zip2 v4.2d, v23.2d, v22.2d
-; NEON-NEXT:    stp q5, q1, [x1, #160]
-; NEON-NEXT:    stp q0, q2, [x1, #192]
-; NEON-NEXT:    stp q3, q4, [x1, #224]
+; NEON-NEXT:    stp q1, q5, [x1, #160]
+; NEON-NEXT:    stp q2, q0, [x1, #192]
+; NEON-NEXT:    stp q4, q3, [x1, #224]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_f64:
 ; SVE:       // %bb.0:
-; SVE-NEXT:    ldp q4, q2, [x0, #192]
-; SVE-NEXT:    ldp q5, q3, [x0, #128]
-; SVE-NEXT:    ldp q6, q0, [x0, #64]
-; SVE-NEXT:    ldp q7, q1, [x0]
+; SVE-NEXT:    ldp q4, q2, [x0, #64]
+; SVE-NEXT:    ldp q5, q3, [x0]
+; SVE-NEXT:    ldp q6, q0, [x0, #192]
+; SVE-NEXT:    ldp q7, q1, [x0, #128]
 ; SVE-NEXT:    trn2 z16.d, z5.d, z4.d
 ; SVE-NEXT:    zip1 z4.d, z5.d, z4.d
-; SVE-NEXT:    ldp q18, q19, [x0, #96]
+; SVE-NEXT:    ldp q18, q19, [x0, #224]
 ; SVE-NEXT:    zip1 z17.d, z7.d, z6.d
-; SVE-NEXT:    ldp q5, q20, [x0, #32]
+; SVE-NEXT:    ldp q5, q20, [x0, #160]
 ; SVE-NEXT:    trn2 z6.d, z7.d, z6.d
-; SVE-NEXT:    ldp q7, q21, [x0, #224]
-; SVE-NEXT:    ldp q22, q23, [x0, #160]
-; SVE-NEXT:    stp q17, q4, [x1]
+; SVE-NEXT:    ldp q7, q21, [x0, #96]
+; SVE-NEXT:    ldp q22, q23, [x0, #32]
+; SVE-NEXT:    stp q4, q17, [x1]
 ; SVE-NEXT:    zip1 z17.d, z1.d, z0.d
 ; SVE-NEXT:    trn2 z0.d, z1.d, z0.d
 ; SVE-NEXT:    trn2 z1.d, z3.d, z2.d
 ; SVE-NEXT:    zip1 z4.d, z3.d, z2.d
 ; SVE-NEXT:    zip1 z2.d, z5.d, z18.d
 ; SVE-NEXT:    zip1 z3.d, z22.d, z7.d
-; SVE-NEXT:    stp q6, q16, [x1, #32]
-; SVE-NEXT:    stp q17, q4, [x1, #64]
-; SVE-NEXT:    stp q0, q1, [x1, #96]
+; SVE-NEXT:    stp q16, q6, [x1, #32]
+; SVE-NEXT:    stp q4, q17, [x1, #64]
+; SVE-NEXT:    stp q1, q0, [x1, #96]
 ; SVE-NEXT:    trn2 z0.d, z5.d, z18.d
 ; SVE-NEXT:    trn2 z1.d, z22.d, z7.d
-; SVE-NEXT:    stp q2, q3, [x1, #128]
+; SVE-NEXT:    stp q3, q2, [x1, #128]
 ; SVE-NEXT:    zip1 z2.d, z20.d, z19.d
 ; SVE-NEXT:    zip1 z3.d, z23.d, z21.d
-; SVE-NEXT:    stp q0, q1, [x1, #160]
+; SVE-NEXT:    stp q1, q0, [x1, #160]
 ; SVE-NEXT:    trn2 z0.d, z20.d, z19.d
 ; SVE-NEXT:    trn2 z1.d, z23.d, z21.d
-; SVE-NEXT:    stp q2, q3, [x1, #192]
-; SVE-NEXT:    stp q0, q1, [x1, #224]
+; SVE-NEXT:    stp q3, q2, [x1, #192]
+; SVE-NEXT:    stp q1, q0, [x1, #224]
 ; SVE-NEXT:    ret
   %wide = load <32 x double>, ptr %src, align 32
   %parts = call { <4 x double>, <4 x double>, <4 x double>, <4 x double>, <4 x double>, <4 x double>, <4 x double>, <4 x double> } @llvm.vector.deinterleave8.v32f64(<32 x double> %wide)

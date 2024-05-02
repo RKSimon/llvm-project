@@ -470,16 +470,23 @@ define void @interleave_intrinsic_128_f32(<4 x float> %v0, <4 x float> %v1, <4 x
 define void @interleave_intrinsic_256_f32(<8 x float> %v0, <8 x float> %v1, <8 x float> %v2, <8 x float> %v3, ptr %dst) {
 ; NEON-LABEL: interleave_intrinsic_256_f32:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    // kill: def $q7 killed $q7 killed $q4_q5_q6_q7 def $q4_q5_q6_q7
 ; NEON-NEXT:    mov v19.16b, v6.16b
+; NEON-NEXT:    zip2 v6.4s, v1.4s, v5.4s
+; NEON-NEXT:    mov x8, x0
 ; NEON-NEXT:    mov v18.16b, v4.16b
-; NEON-NEXT:    mov v6.16b, v5.16b
+; NEON-NEXT:    zip2 v4.4s, v3.4s, v7.4s
+; NEON-NEXT:    zip1 v1.4s, v1.4s, v5.4s
 ; NEON-NEXT:    mov v17.16b, v2.16b
-; NEON-NEXT:    mov v5.16b, v3.16b
+; NEON-NEXT:    zip1 v2.4s, v3.4s, v7.4s
 ; NEON-NEXT:    mov v16.16b, v0.16b
-; NEON-NEXT:    mov v4.16b, v1.16b
-; NEON-NEXT:    st4 { v16.4s, v17.4s, v18.4s, v19.4s }, [x0], #64
-; NEON-NEXT:    st4 { v4.4s, v5.4s, v6.4s, v7.4s }, [x0]
+; NEON-NEXT:    zip2 v0.4s, v6.4s, v4.4s
+; NEON-NEXT:    zip1 v3.4s, v6.4s, v4.4s
+; NEON-NEXT:    zip2 v4.4s, v1.4s, v2.4s
+; NEON-NEXT:    zip1 v1.4s, v1.4s, v2.4s
+; NEON-NEXT:    st4 { v16.4s, v17.4s, v18.4s, v19.4s }, [x8], #64
+; NEON-NEXT:    stp q3, q0, [x0, #96]
+; NEON-NEXT:    str q4, [x0, #80]
+; NEON-NEXT:    str q1, [x8]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: interleave_intrinsic_256_f32:
@@ -588,16 +595,19 @@ define void @interleave_intrinsic_128_f64(<2 x double> %v0, <2 x double> %v1, <2
 define void @interleave_intrinsic_256_f64(<4 x double> %v0, <4 x double> %v1, <4 x double> %v2, <4 x double> %v3, ptr %dst) {
 ; NEON-LABEL: interleave_intrinsic_256_f64:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    // kill: def $q7 killed $q7 killed $q4_q5_q6_q7 def $q4_q5_q6_q7
 ; NEON-NEXT:    mov v19.16b, v6.16b
+; NEON-NEXT:    mov x8, x0
 ; NEON-NEXT:    mov v18.16b, v4.16b
-; NEON-NEXT:    mov v6.16b, v5.16b
+; NEON-NEXT:    zip1 v4.2d, v5.2d, v7.2d
 ; NEON-NEXT:    mov v17.16b, v2.16b
-; NEON-NEXT:    mov v5.16b, v3.16b
+; NEON-NEXT:    zip2 v2.2d, v1.2d, v3.2d
+; NEON-NEXT:    zip1 v1.2d, v1.2d, v3.2d
 ; NEON-NEXT:    mov v16.16b, v0.16b
-; NEON-NEXT:    mov v4.16b, v1.16b
-; NEON-NEXT:    st4 { v16.2d, v17.2d, v18.2d, v19.2d }, [x0], #64
-; NEON-NEXT:    st4 { v4.2d, v5.2d, v6.2d, v7.2d }, [x0]
+; NEON-NEXT:    zip2 v0.2d, v5.2d, v7.2d
+; NEON-NEXT:    str q4, [x0, #80]
+; NEON-NEXT:    st4 { v16.2d, v17.2d, v18.2d, v19.2d }, [x8], #64
+; NEON-NEXT:    stp q2, q0, [x0, #96]
+; NEON-NEXT:    str q1, [x8]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: interleave_intrinsic_256_f64:
@@ -687,12 +697,23 @@ define void @deinterleave_intrinsic_128_i8(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_i8(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_i8:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ld4 { v0.16b, v1.16b, v2.16b, v3.16b }, [x0], #64
-; NEON-NEXT:    ld4 { v4.16b, v5.16b, v6.16b, v7.16b }, [x0]
-; NEON-NEXT:    stp q0, q4, [x1]
-; NEON-NEXT:    stp q1, q5, [x1, #32]
-; NEON-NEXT:    stp q2, q6, [x1, #64]
-; NEON-NEXT:    stp q3, q7, [x1, #96]
+; NEON-NEXT:    ldp q2, q0, [x0, #96]
+; NEON-NEXT:    ldr q1, [x0, #80]
+; NEON-NEXT:    ld4 { v3.16b, v4.16b, v5.16b, v6.16b }, [x0], #64
+; NEON-NEXT:    ldr q7, [x0]
+; NEON-NEXT:    uzp1 v16.16b, v2.16b, v0.16b
+; NEON-NEXT:    uzp1 v17.16b, v7.16b, v1.16b
+; NEON-NEXT:    uzp2 v0.16b, v2.16b, v0.16b
+; NEON-NEXT:    uzp2 v1.16b, v7.16b, v1.16b
+; NEON-NEXT:    str q3, [x1]
+; NEON-NEXT:    uzp1 v2.16b, v17.16b, v16.16b
+; NEON-NEXT:    uzp2 v16.16b, v17.16b, v16.16b
+; NEON-NEXT:    uzp1 v7.16b, v1.16b, v0.16b
+; NEON-NEXT:    uzp2 v0.16b, v1.16b, v0.16b
+; NEON-NEXT:    stp q2, q4, [x1, #16]
+; NEON-NEXT:    stp q7, q5, [x1, #48]
+; NEON-NEXT:    stp q16, q6, [x1, #80]
+; NEON-NEXT:    str q0, [x1, #112]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_i8:
@@ -787,12 +808,23 @@ define void @deinterleave_intrinsic_128_i16(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_i16(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_i16:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ld4 { v0.8h, v1.8h, v2.8h, v3.8h }, [x0], #64
-; NEON-NEXT:    ld4 { v4.8h, v5.8h, v6.8h, v7.8h }, [x0]
-; NEON-NEXT:    stp q0, q4, [x1]
-; NEON-NEXT:    stp q1, q5, [x1, #32]
-; NEON-NEXT:    stp q2, q6, [x1, #64]
-; NEON-NEXT:    stp q3, q7, [x1, #96]
+; NEON-NEXT:    ldp q2, q0, [x0, #96]
+; NEON-NEXT:    ldr q1, [x0, #80]
+; NEON-NEXT:    ld4 { v3.8h, v4.8h, v5.8h, v6.8h }, [x0], #64
+; NEON-NEXT:    ldr q7, [x0]
+; NEON-NEXT:    uzp1 v16.8h, v2.8h, v0.8h
+; NEON-NEXT:    uzp1 v17.8h, v7.8h, v1.8h
+; NEON-NEXT:    uzp2 v0.8h, v2.8h, v0.8h
+; NEON-NEXT:    uzp2 v1.8h, v7.8h, v1.8h
+; NEON-NEXT:    str q3, [x1]
+; NEON-NEXT:    uzp1 v2.8h, v17.8h, v16.8h
+; NEON-NEXT:    uzp2 v16.8h, v17.8h, v16.8h
+; NEON-NEXT:    uzp1 v7.8h, v1.8h, v0.8h
+; NEON-NEXT:    uzp2 v0.8h, v1.8h, v0.8h
+; NEON-NEXT:    stp q2, q4, [x1, #16]
+; NEON-NEXT:    stp q7, q5, [x1, #48]
+; NEON-NEXT:    stp q16, q6, [x1, #80]
+; NEON-NEXT:    str q0, [x1, #112]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_i16:
@@ -983,12 +1015,23 @@ define void @deinterleave_intrinsic_128_bf16(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_f16:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ld4 { v0.8h, v1.8h, v2.8h, v3.8h }, [x0], #64
-; NEON-NEXT:    ld4 { v4.8h, v5.8h, v6.8h, v7.8h }, [x0]
-; NEON-NEXT:    stp q0, q4, [x1]
-; NEON-NEXT:    stp q1, q5, [x1, #32]
-; NEON-NEXT:    stp q2, q6, [x1, #64]
-; NEON-NEXT:    stp q3, q7, [x1, #96]
+; NEON-NEXT:    ldp q2, q0, [x0, #96]
+; NEON-NEXT:    ldr q1, [x0, #80]
+; NEON-NEXT:    ld4 { v3.8h, v4.8h, v5.8h, v6.8h }, [x0], #64
+; NEON-NEXT:    ldr q7, [x0]
+; NEON-NEXT:    uzp1 v16.8h, v2.8h, v0.8h
+; NEON-NEXT:    uzp1 v17.8h, v7.8h, v1.8h
+; NEON-NEXT:    uzp2 v0.8h, v2.8h, v0.8h
+; NEON-NEXT:    uzp2 v1.8h, v7.8h, v1.8h
+; NEON-NEXT:    str q3, [x1]
+; NEON-NEXT:    uzp1 v2.8h, v17.8h, v16.8h
+; NEON-NEXT:    uzp2 v16.8h, v17.8h, v16.8h
+; NEON-NEXT:    uzp1 v7.8h, v1.8h, v0.8h
+; NEON-NEXT:    uzp2 v0.8h, v1.8h, v0.8h
+; NEON-NEXT:    stp q2, q4, [x1, #16]
+; NEON-NEXT:    stp q7, q5, [x1, #48]
+; NEON-NEXT:    stp q16, q6, [x1, #80]
+; NEON-NEXT:    str q0, [x1, #112]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_f16:
@@ -1021,12 +1064,23 @@ define void @deinterleave_intrinsic_256_f16(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_bf16:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ld4 { v0.8h, v1.8h, v2.8h, v3.8h }, [x0], #64
-; NEON-NEXT:    ld4 { v4.8h, v5.8h, v6.8h, v7.8h }, [x0]
-; NEON-NEXT:    stp q0, q4, [x1]
-; NEON-NEXT:    stp q1, q5, [x1, #32]
-; NEON-NEXT:    stp q2, q6, [x1, #64]
-; NEON-NEXT:    stp q3, q7, [x1, #96]
+; NEON-NEXT:    ldp q2, q0, [x0, #96]
+; NEON-NEXT:    ldr q1, [x0, #80]
+; NEON-NEXT:    ld4 { v3.8h, v4.8h, v5.8h, v6.8h }, [x0], #64
+; NEON-NEXT:    ldr q7, [x0]
+; NEON-NEXT:    uzp1 v16.8h, v2.8h, v0.8h
+; NEON-NEXT:    uzp1 v17.8h, v7.8h, v1.8h
+; NEON-NEXT:    uzp2 v0.8h, v2.8h, v0.8h
+; NEON-NEXT:    uzp2 v1.8h, v7.8h, v1.8h
+; NEON-NEXT:    str q3, [x1]
+; NEON-NEXT:    uzp1 v2.8h, v17.8h, v16.8h
+; NEON-NEXT:    uzp2 v16.8h, v17.8h, v16.8h
+; NEON-NEXT:    uzp1 v7.8h, v1.8h, v0.8h
+; NEON-NEXT:    uzp2 v0.8h, v1.8h, v0.8h
+; NEON-NEXT:    stp q2, q4, [x1, #16]
+; NEON-NEXT:    stp q7, q5, [x1, #48]
+; NEON-NEXT:    stp q16, q6, [x1, #80]
+; NEON-NEXT:    str q0, [x1, #112]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_bf16:
@@ -1037,35 +1091,35 @@ define void @deinterleave_intrinsic_256_bf16(ptr %src, ptr %dst) {
 ; SVE-NEXT:    .cfi_offset w29, -16
 ; SVE-NEXT:    ptrue p0.h, vl8
 ; SVE-NEXT:    mov x8, #32 // =0x20
-; SVE-NEXT:    ld4h { z0.h - z3.h }, p0/z, [x0, x8, lsl #1]
+; SVE-NEXT:    ld4h { z0.h - z3.h }, p0/z, [x0]
+; SVE-NEXT:    str z3, [sp]
+; SVE-NEXT:    ld4h { z4.h - z7.h }, p0/z, [x0, x8, lsl #1]
 ; SVE-NEXT:    addvl x8, sp, #4
-; SVE-NEXT:    str z3, [sp, #4, mul vl]
-; SVE-NEXT:    ld4h { z4.h - z7.h }, p0/z, [x0]
-; SVE-NEXT:    str z7, [sp]
-; SVE-NEXT:    str z2, [sp, #5, mul vl]
-; SVE-NEXT:    str z6, [sp, #1, mul vl]
-; SVE-NEXT:    str z1, [sp, #6, mul vl]
-; SVE-NEXT:    str z5, [sp, #2, mul vl]
-; SVE-NEXT:    str z0, [sp, #7, mul vl]
-; SVE-NEXT:    str z4, [sp, #3, mul vl]
-; SVE-NEXT:    ldr q0, [x8]
-; SVE-NEXT:    addvl x8, sp, #3
-; SVE-NEXT:    ldr q1, [sp]
-; SVE-NEXT:    ldr q2, [x8]
-; SVE-NEXT:    addvl x8, sp, #5
-; SVE-NEXT:    ldr q3, [x8]
-; SVE-NEXT:    addvl x8, sp, #1
-; SVE-NEXT:    ldr q4, [x8]
+; SVE-NEXT:    str z7, [sp, #4, mul vl]
+; SVE-NEXT:    str z2, [sp, #1, mul vl]
+; SVE-NEXT:    str z6, [sp, #5, mul vl]
+; SVE-NEXT:    str z1, [sp, #2, mul vl]
+; SVE-NEXT:    str z5, [sp, #6, mul vl]
+; SVE-NEXT:    str z0, [sp, #3, mul vl]
+; SVE-NEXT:    str z4, [sp, #7, mul vl]
+; SVE-NEXT:    ldr q1, [x8]
 ; SVE-NEXT:    addvl x8, sp, #7
+; SVE-NEXT:    ldr q0, [sp]
+; SVE-NEXT:    ldr q2, [x8]
+; SVE-NEXT:    addvl x8, sp, #1
+; SVE-NEXT:    ldr q3, [x8]
+; SVE-NEXT:    addvl x8, sp, #5
+; SVE-NEXT:    ldr q4, [x8]
+; SVE-NEXT:    addvl x8, sp, #3
 ; SVE-NEXT:    ldr q5, [x8]
-; SVE-NEXT:    addvl x8, sp, #6
-; SVE-NEXT:    ldr q6, [x8]
 ; SVE-NEXT:    addvl x8, sp, #2
+; SVE-NEXT:    ldr q6, [x8]
+; SVE-NEXT:    addvl x8, sp, #6
 ; SVE-NEXT:    ldr q7, [x8]
-; SVE-NEXT:    stp q2, q5, [x1]
-; SVE-NEXT:    stp q4, q3, [x1, #64]
-; SVE-NEXT:    stp q7, q6, [x1, #32]
-; SVE-NEXT:    stp q1, q0, [x1, #96]
+; SVE-NEXT:    stp q5, q2, [x1]
+; SVE-NEXT:    stp q3, q4, [x1, #64]
+; SVE-NEXT:    stp q6, q7, [x1, #32]
+; SVE-NEXT:    stp q0, q1, [x1, #96]
 ; SVE-NEXT:    addvl sp, sp, #8
 ; SVE-NEXT:    ldr x29, [sp], #16 // 8-byte Folded Reload
 ; SVE-NEXT:    ret
@@ -1150,12 +1204,23 @@ define void @deinterleave_intrinsic_128_i32(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_i32(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_i32:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ld4 { v0.4s, v1.4s, v2.4s, v3.4s }, [x0], #64
-; NEON-NEXT:    ld4 { v4.4s, v5.4s, v6.4s, v7.4s }, [x0]
-; NEON-NEXT:    stp q0, q4, [x1]
-; NEON-NEXT:    stp q1, q5, [x1, #32]
-; NEON-NEXT:    stp q2, q6, [x1, #64]
-; NEON-NEXT:    stp q3, q7, [x1, #96]
+; NEON-NEXT:    ldp q2, q0, [x0, #96]
+; NEON-NEXT:    ldr q1, [x0, #80]
+; NEON-NEXT:    ld4 { v3.4s, v4.4s, v5.4s, v6.4s }, [x0], #64
+; NEON-NEXT:    ldr q7, [x0]
+; NEON-NEXT:    uzp1 v16.4s, v2.4s, v0.4s
+; NEON-NEXT:    uzp1 v17.4s, v7.4s, v1.4s
+; NEON-NEXT:    uzp2 v0.4s, v2.4s, v0.4s
+; NEON-NEXT:    uzp2 v1.4s, v7.4s, v1.4s
+; NEON-NEXT:    str q3, [x1]
+; NEON-NEXT:    uzp1 v2.4s, v17.4s, v16.4s
+; NEON-NEXT:    uzp2 v16.4s, v17.4s, v16.4s
+; NEON-NEXT:    uzp1 v7.4s, v1.4s, v0.4s
+; NEON-NEXT:    uzp2 v0.4s, v1.4s, v0.4s
+; NEON-NEXT:    stp q2, q4, [x1, #16]
+; NEON-NEXT:    stp q7, q5, [x1, #48]
+; NEON-NEXT:    stp q16, q6, [x1, #80]
+; NEON-NEXT:    str q0, [x1, #112]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_i32:
@@ -1250,12 +1315,23 @@ define void @deinterleave_intrinsic_128_f32(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_f32(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_f32:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ld4 { v0.4s, v1.4s, v2.4s, v3.4s }, [x0], #64
-; NEON-NEXT:    ld4 { v4.4s, v5.4s, v6.4s, v7.4s }, [x0]
-; NEON-NEXT:    stp q0, q4, [x1]
-; NEON-NEXT:    stp q1, q5, [x1, #32]
-; NEON-NEXT:    stp q2, q6, [x1, #64]
-; NEON-NEXT:    stp q3, q7, [x1, #96]
+; NEON-NEXT:    ldp q2, q0, [x0, #96]
+; NEON-NEXT:    ldr q1, [x0, #80]
+; NEON-NEXT:    ld4 { v3.4s, v4.4s, v5.4s, v6.4s }, [x0], #64
+; NEON-NEXT:    ldr q7, [x0]
+; NEON-NEXT:    uzp1 v16.4s, v2.4s, v0.4s
+; NEON-NEXT:    uzp1 v17.4s, v7.4s, v1.4s
+; NEON-NEXT:    uzp2 v0.4s, v2.4s, v0.4s
+; NEON-NEXT:    uzp2 v1.4s, v7.4s, v1.4s
+; NEON-NEXT:    str q3, [x1]
+; NEON-NEXT:    uzp1 v2.4s, v17.4s, v16.4s
+; NEON-NEXT:    uzp2 v16.4s, v17.4s, v16.4s
+; NEON-NEXT:    uzp1 v7.4s, v1.4s, v0.4s
+; NEON-NEXT:    uzp2 v0.4s, v1.4s, v0.4s
+; NEON-NEXT:    stp q2, q4, [x1, #16]
+; NEON-NEXT:    stp q7, q5, [x1, #48]
+; NEON-NEXT:    stp q16, q6, [x1, #80]
+; NEON-NEXT:    str q0, [x1, #112]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_f32:
@@ -1319,12 +1395,19 @@ define void @deinterleave_intrinsic_128_i64(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_i64(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_i64:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ld4 { v0.2d, v1.2d, v2.2d, v3.2d }, [x0], #64
-; NEON-NEXT:    ld4 { v4.2d, v5.2d, v6.2d, v7.2d }, [x0]
-; NEON-NEXT:    stp q0, q4, [x1]
-; NEON-NEXT:    stp q1, q5, [x1, #32]
-; NEON-NEXT:    stp q2, q6, [x1, #64]
-; NEON-NEXT:    stp q3, q7, [x1, #96]
+; NEON-NEXT:    ldp q7, q0, [x0, #96]
+; NEON-NEXT:    mov x8, x0
+; NEON-NEXT:    ldr q1, [x0, #80]
+; NEON-NEXT:    ld4 { v3.2d, v4.2d, v5.2d, v6.2d }, [x8], #64
+; NEON-NEXT:    ldr q16, [x8]
+; NEON-NEXT:    zip1 v2.2d, v1.2d, v0.2d
+; NEON-NEXT:    zip2 v0.2d, v1.2d, v0.2d
+; NEON-NEXT:    zip1 v17.2d, v16.2d, v7.2d
+; NEON-NEXT:    stp q5, q2, [x1, #64]
+; NEON-NEXT:    zip2 v2.2d, v16.2d, v7.2d
+; NEON-NEXT:    stp q3, q17, [x1]
+; NEON-NEXT:    stp q4, q2, [x1, #32]
+; NEON-NEXT:    stp q6, q0, [x1, #96]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_i64:
@@ -1388,12 +1471,19 @@ define void @deinterleave_intrinsic_128_f64(ptr %src, ptr %dst) {
 define void @deinterleave_intrinsic_256_f64(ptr %src, ptr %dst) {
 ; NEON-LABEL: deinterleave_intrinsic_256_f64:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ld4 { v0.2d, v1.2d, v2.2d, v3.2d }, [x0], #64
-; NEON-NEXT:    ld4 { v4.2d, v5.2d, v6.2d, v7.2d }, [x0]
-; NEON-NEXT:    stp q0, q4, [x1]
-; NEON-NEXT:    stp q1, q5, [x1, #32]
-; NEON-NEXT:    stp q2, q6, [x1, #64]
-; NEON-NEXT:    stp q3, q7, [x1, #96]
+; NEON-NEXT:    ldp q7, q0, [x0, #96]
+; NEON-NEXT:    mov x8, x0
+; NEON-NEXT:    ldr q1, [x0, #80]
+; NEON-NEXT:    ld4 { v3.2d, v4.2d, v5.2d, v6.2d }, [x8], #64
+; NEON-NEXT:    ldr q16, [x8]
+; NEON-NEXT:    zip1 v2.2d, v1.2d, v0.2d
+; NEON-NEXT:    zip2 v0.2d, v1.2d, v0.2d
+; NEON-NEXT:    zip1 v17.2d, v16.2d, v7.2d
+; NEON-NEXT:    stp q5, q2, [x1, #64]
+; NEON-NEXT:    zip2 v2.2d, v16.2d, v7.2d
+; NEON-NEXT:    stp q3, q17, [x1]
+; NEON-NEXT:    stp q4, q2, [x1, #32]
+; NEON-NEXT:    stp q6, q0, [x1, #96]
 ; NEON-NEXT:    ret
 ;
 ; SVE-LABEL: deinterleave_intrinsic_256_f64:

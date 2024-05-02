@@ -17,11 +17,13 @@ define amdgpu_kernel void @mul24_u_add_to_mad(ptr addrspace(1) %p, ptr addrspace
 ; SDAG-NEXT:    s_waitcnt lgkmcnt(0)
 ; SDAG-NEXT:    global_load_dword v3, v2, s[0:1] offset:4
 ; SDAG-NEXT:    global_load_dwordx2 v[0:1], v2, s[2:3]
-; SDAG-NEXT:    s_movk_i32 s2, 0xd1
 ; SDAG-NEXT:    s_waitcnt vmcnt(1)
 ; SDAG-NEXT:    v_lshrrev_b32_e32 v3, 8, v3
+; SDAG-NEXT:    v_mul_hi_u32_u24_e32 v4, 0xd1, v3
+; SDAG-NEXT:    v_mul_u32_u24_e32 v3, 0xd1, v3
 ; SDAG-NEXT:    s_waitcnt vmcnt(0)
-; SDAG-NEXT:    v_mad_u64_u32 v[0:1], s[2:3], v3, s2, v[0:1]
+; SDAG-NEXT:    v_add_co_u32_e32 v0, vcc, v3, v0
+; SDAG-NEXT:    v_addc_co_u32_e32 v1, vcc, v4, v1, vcc
 ; SDAG-NEXT:    global_store_dwordx2 v2, v[0:1], s[0:1]
 ; SDAG-NEXT:    s_endpgm
 ;
@@ -63,11 +65,13 @@ define amdgpu_kernel void @mul24_i_add_to_mad(ptr addrspace(1) %p, ptr addrspace
 ; SDAG-NEXT:    s_waitcnt lgkmcnt(0)
 ; SDAG-NEXT:    global_load_dword v3, v2, s[0:1] offset:4
 ; SDAG-NEXT:    global_load_dwordx2 v[0:1], v2, s[2:3]
-; SDAG-NEXT:    s_movk_i32 s2, 0x64
 ; SDAG-NEXT:    s_waitcnt vmcnt(1)
 ; SDAG-NEXT:    v_ashrrev_i32_e32 v3, 8, v3
+; SDAG-NEXT:    v_mul_hi_i32_i24_e32 v4, 0x64, v3
+; SDAG-NEXT:    v_mul_i32_i24_e32 v3, 0x64, v3
 ; SDAG-NEXT:    s_waitcnt vmcnt(0)
-; SDAG-NEXT:    v_mad_i64_i32 v[0:1], s[2:3], v3, s2, v[0:1]
+; SDAG-NEXT:    v_add_co_u32_e32 v0, vcc, v3, v0
+; SDAG-NEXT:    v_addc_co_u32_e32 v1, vcc, v4, v1, vcc
 ; SDAG-NEXT:    global_store_dwordx2 v2, v[0:1], s[0:1]
 ; SDAG-NEXT:    s_endpgm
 ;

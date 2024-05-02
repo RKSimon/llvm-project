@@ -4861,7 +4861,7 @@ define float @v_fminimum3_f32_nnan__med3(float %a, float %b, float %c) {
 ; GFX950-LABEL: v_fminimum3_f32_nnan__med3:
 ; GFX950:       ; %bb.0:
 ; GFX950-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
-; GFX950-NEXT:    v_minimum3_f32 v0, v0, v1, v2
+; GFX950-NEXT:    v_min3_f32 v0, v0, v1, v2
 ; GFX950-NEXT:    v_maximum3_f32 v0, v0, 2.0, 2.0
 ; GFX950-NEXT:    v_minimum3_f32 v0, v0, 4.0, 4.0
 ; GFX950-NEXT:    s_setpc_b64 s[30:31]
@@ -4903,7 +4903,7 @@ define float @v_fminimum3_f32_nnan_commute__med3(float %a, float %b, float %c) {
 ; GFX950-LABEL: v_fminimum3_f32_nnan_commute__med3:
 ; GFX950:       ; %bb.0:
 ; GFX950-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
-; GFX950-NEXT:    v_minimum3_f32 v0, v2, v0, v1
+; GFX950-NEXT:    v_min3_f32 v0, v2, v0, v1
 ; GFX950-NEXT:    v_maximum3_f32 v0, v0, 2.0, 2.0
 ; GFX950-NEXT:    v_minimum3_f32 v0, v0, 4.0, 4.0
 ; GFX950-NEXT:    s_setpc_b64 s[30:31]

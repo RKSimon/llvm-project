@@ -9,10 +9,11 @@ define void @PR246207(i32 %c, i16 %d, ptr %pa, ptr %pb) {
 ; SSE2-NEXT:    bsrl %edi, %eax
 ; SSE2-NEXT:    xorl $31, %eax
 ; SSE2-NEXT:    movzbl %al, %eax
-; SSE2-NEXT:    movzbl %sil, %esi
-; SSE2-NEXT:    shll $16, %esi
+; SSE2-NEXT:    shll $8, %esi
 ; SSE2-NEXT:    orl %eax, %esi
 ; SSE2-NEXT:    movd %esi, %xmm0
+; SSE2-NEXT:    pxor %xmm1, %xmm1
+; SSE2-NEXT:    punpcklbw {{.*#+}} xmm0 = xmm0[0],xmm1[0],xmm0[1],xmm1[1],xmm0[2],xmm1[2],xmm0[3],xmm1[3],xmm0[4],xmm1[4],xmm0[5],xmm1[5],xmm0[6],xmm1[6],xmm0[7],xmm1[7]
 ; SSE2-NEXT:    pmullw {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm0 # [171,0,205,0,u,0,u,0,u,0,u,0,u,0,u,0]
 ; SSE2-NEXT:    psrlw $8, %xmm0
 ; SSE2-NEXT:    pmullw {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm0 # [128,32,u,u,u,u,u,u]
@@ -29,9 +30,9 @@ define void @PR246207(i32 %c, i16 %d, ptr %pa, ptr %pb) {
 ; SSE42:       # %bb.0:
 ; SSE42-NEXT:    bsrl %edi, %eax
 ; SSE42-NEXT:    xorl $31, %eax
-; SSE42-NEXT:    movzbl %al, %eax
 ; SSE42-NEXT:    movd %eax, %xmm0
-; SSE42-NEXT:    pinsrb $2, %esi, %xmm0
+; SSE42-NEXT:    pinsrb $1, %esi, %xmm0
+; SSE42-NEXT:    pmovzxbw {{.*#+}} xmm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
 ; SSE42-NEXT:    pmullw {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm0 # [171,0,205,0,u,0,u,0,u,0,u,0,u,0,u,0]
 ; SSE42-NEXT:    testl %edi, %edi
 ; SSE42-NEXT:    psrlw $8, %xmm0

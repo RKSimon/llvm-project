@@ -268,14 +268,14 @@ define <16 x i8> @test_call_v16i8(<16 x i8> %a, <16 x i8> %b) {
 ; RV32-NEXT:    sw a4, 20(sp)
 ; RV32-NEXT:    sw a3, 16(sp)
 ; RV32-NEXT:    call external_v16i8
-; RV32-NEXT:    lw a0, 32(sp)
-; RV32-NEXT:    lw a1, 36(sp)
-; RV32-NEXT:    lw a2, 40(sp)
-; RV32-NEXT:    lw a3, 44(sp)
-; RV32-NEXT:    sw a0, 0(s0)
-; RV32-NEXT:    sw a1, 4(s0)
-; RV32-NEXT:    sw a2, 8(s0)
-; RV32-NEXT:    sw a3, 12(s0)
+; RV32-NEXT:    lw a0, 40(sp)
+; RV32-NEXT:    lw a1, 44(sp)
+; RV32-NEXT:    lw a2, 32(sp)
+; RV32-NEXT:    lw a3, 36(sp)
+; RV32-NEXT:    sw a0, 8(s0)
+; RV32-NEXT:    sw a1, 12(s0)
+; RV32-NEXT:    sw a3, 4(s0)
+; RV32-NEXT:    sw a2, 0(s0)
 ; RV32-NEXT:    lw ra, 60(sp) # 4-byte Folded Reload
 ; RV32-NEXT:    lw s0, 56(sp) # 4-byte Folded Reload
 ; RV32-NEXT:    .cfi_restore ra

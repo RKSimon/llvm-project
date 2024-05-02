@@ -375,74 +375,74 @@ define void @deinterleave6_v4i64(ptr %p, ptr %out) {
 define void @deinterleave8_v4i64(ptr %p, ptr %out) {
 ; NEON-LABEL: deinterleave8_v4i64:
 ; NEON:       // %bb.0:
-; NEON-NEXT:    ldp q1, q0, [x0, #96]
-; NEON-NEXT:    ldp q3, q2, [x0, #32]
-; NEON-NEXT:    ldp q5, q4, [x0, #224]
-; NEON-NEXT:    ldp q7, q6, [x0, #160]
+; NEON-NEXT:    ldp q1, q0, [x0, #224]
+; NEON-NEXT:    ldp q3, q2, [x0, #160]
+; NEON-NEXT:    ldp q5, q4, [x0, #96]
+; NEON-NEXT:    ldp q7, q6, [x0, #32]
 ; NEON-NEXT:    zip2 v16.2d, v2.2d, v0.2d
 ; NEON-NEXT:    zip1 v0.2d, v2.2d, v0.2d
 ; NEON-NEXT:    zip2 v24.2d, v3.2d, v1.2d
-; NEON-NEXT:    ldp q18, q17, [x0, #64]
+; NEON-NEXT:    ldp q18, q17, [x0, #192]
 ; NEON-NEXT:    zip1 v1.2d, v3.2d, v1.2d
 ; NEON-NEXT:    zip2 v19.2d, v6.2d, v4.2d
 ; NEON-NEXT:    zip1 v4.2d, v6.2d, v4.2d
-; NEON-NEXT:    ldp q21, q20, [x0]
-; NEON-NEXT:    ldp q22, q2, [x0, #192]
-; NEON-NEXT:    ldp q23, q6, [x0, #128]
-; NEON-NEXT:    stp q0, q4, [x1, #192]
+; NEON-NEXT:    ldp q21, q20, [x0, #128]
+; NEON-NEXT:    ldp q22, q2, [x0, #64]
+; NEON-NEXT:    ldp q23, q6, [x0]
+; NEON-NEXT:    stp q4, q0, [x1, #192]
 ; NEON-NEXT:    zip1 v0.2d, v7.2d, v5.2d
 ; NEON-NEXT:    zip2 v3.2d, v20.2d, v17.2d
-; NEON-NEXT:    stp q16, q19, [x1, #224]
+; NEON-NEXT:    stp q19, q16, [x1, #224]
 ; NEON-NEXT:    zip2 v16.2d, v7.2d, v5.2d
 ; NEON-NEXT:    zip1 v5.2d, v20.2d, v17.2d
 ; NEON-NEXT:    zip2 v4.2d, v6.2d, v2.2d
-; NEON-NEXT:    stp q1, q0, [x1, #128]
+; NEON-NEXT:    stp q0, q1, [x1, #128]
 ; NEON-NEXT:    zip1 v1.2d, v6.2d, v2.2d
 ; NEON-NEXT:    zip2 v0.2d, v21.2d, v18.2d
 ; NEON-NEXT:    zip2 v2.2d, v23.2d, v22.2d
-; NEON-NEXT:    stp q24, q16, [x1, #160]
-; NEON-NEXT:    stp q3, q4, [x1, #96]
+; NEON-NEXT:    stp q16, q24, [x1, #160]
+; NEON-NEXT:    stp q4, q3, [x1, #96]
 ; NEON-NEXT:    zip1 v3.2d, v21.2d, v18.2d
 ; NEON-NEXT:    zip1 v4.2d, v23.2d, v22.2d
-; NEON-NEXT:    stp q5, q1, [x1, #64]
-; NEON-NEXT:    stp q0, q2, [x1, #32]
-; NEON-NEXT:    stp q3, q4, [x1]
+; NEON-NEXT:    stp q1, q5, [x1, #64]
+; NEON-NEXT:    stp q2, q0, [x1, #32]
+; NEON-NEXT:    stp q4, q3, [x1]
 ; NEON-NEXT:    ret
 ;
 ; FIXED-SVE-LABEL: deinterleave8_v4i64:
 ; FIXED-SVE:       // %bb.0:
-; FIXED-SVE-NEXT:    ldp q2, q4, [x0, #224]
-; FIXED-SVE-NEXT:    ldp q3, q5, [x0, #160]
-; FIXED-SVE-NEXT:    ldp q0, q6, [x0, #96]
-; FIXED-SVE-NEXT:    ldp q1, q7, [x0, #32]
+; FIXED-SVE-NEXT:    ldp q2, q4, [x0, #96]
+; FIXED-SVE-NEXT:    ldp q3, q5, [x0, #32]
+; FIXED-SVE-NEXT:    ldp q0, q6, [x0, #224]
+; FIXED-SVE-NEXT:    ldp q1, q7, [x0, #160]
 ; FIXED-SVE-NEXT:    zip1 z16.d, z5.d, z4.d
 ; FIXED-SVE-NEXT:    trn2 z4.d, z5.d, z4.d
-; FIXED-SVE-NEXT:    ldp q19, q18, [x0, #64]
+; FIXED-SVE-NEXT:    ldp q19, q18, [x0, #192]
 ; FIXED-SVE-NEXT:    trn2 z17.d, z7.d, z6.d
-; FIXED-SVE-NEXT:    ldp q20, q5, [x0]
+; FIXED-SVE-NEXT:    ldp q20, q5, [x0, #128]
 ; FIXED-SVE-NEXT:    zip1 z6.d, z7.d, z6.d
-; FIXED-SVE-NEXT:    ldp q21, q7, [x0, #192]
-; FIXED-SVE-NEXT:    ldp q23, q22, [x0, #128]
-; FIXED-SVE-NEXT:    stp q17, q4, [x1, #224]
+; FIXED-SVE-NEXT:    ldp q21, q7, [x0, #64]
+; FIXED-SVE-NEXT:    ldp q23, q22, [x0]
+; FIXED-SVE-NEXT:    stp q4, q17, [x1, #224]
 ; FIXED-SVE-NEXT:    trn2 z17.d, z1.d, z0.d
 ; FIXED-SVE-NEXT:    zip1 z0.d, z1.d, z0.d
 ; FIXED-SVE-NEXT:    zip1 z1.d, z3.d, z2.d
 ; FIXED-SVE-NEXT:    trn2 z4.d, z3.d, z2.d
 ; FIXED-SVE-NEXT:    trn2 z2.d, z5.d, z18.d
 ; FIXED-SVE-NEXT:    trn2 z3.d, z22.d, z7.d
-; FIXED-SVE-NEXT:    stp q6, q16, [x1, #192]
-; FIXED-SVE-NEXT:    stp q0, q1, [x1, #128]
+; FIXED-SVE-NEXT:    stp q16, q6, [x1, #192]
+; FIXED-SVE-NEXT:    stp q1, q0, [x1, #128]
 ; FIXED-SVE-NEXT:    zip1 z0.d, z5.d, z18.d
 ; FIXED-SVE-NEXT:    zip1 z1.d, z22.d, z7.d
-; FIXED-SVE-NEXT:    stp q2, q3, [x1, #96]
+; FIXED-SVE-NEXT:    stp q3, q2, [x1, #96]
 ; FIXED-SVE-NEXT:    trn2 z2.d, z20.d, z19.d
 ; FIXED-SVE-NEXT:    trn2 z3.d, z23.d, z21.d
-; FIXED-SVE-NEXT:    stp q17, q4, [x1, #160]
-; FIXED-SVE-NEXT:    stp q0, q1, [x1, #64]
+; FIXED-SVE-NEXT:    stp q4, q17, [x1, #160]
+; FIXED-SVE-NEXT:    stp q1, q0, [x1, #64]
 ; FIXED-SVE-NEXT:    zip1 z0.d, z20.d, z19.d
 ; FIXED-SVE-NEXT:    zip1 z1.d, z23.d, z21.d
-; FIXED-SVE-NEXT:    stp q2, q3, [x1, #32]
-; FIXED-SVE-NEXT:    stp q0, q1, [x1]
+; FIXED-SVE-NEXT:    stp q3, q2, [x1, #32]
+; FIXED-SVE-NEXT:    stp q1, q0, [x1]
 ; FIXED-SVE-NEXT:    ret
   %input = load <32 x i64>, ptr %p, align 16
   %result = call { <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64>, <4 x i64> } @llvm.vector.deinterleave8.v32i64(<32 x i64> %input)
