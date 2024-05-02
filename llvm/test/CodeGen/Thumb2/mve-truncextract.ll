@@ -7,7 +7,6 @@ define arm_aapcs_vfpcc i8 @mvetrunc_0(<16 x i16> %x, i32 %idx) {
 ; CHECK-NEXT:    .pad #16
 ; CHECK-NEXT:    sub sp, #16
 ; CHECK-NEXT:    mov r0, sp
-; CHECK-NEXT:    vstrb.16 q1, [r0, #8]
 ; CHECK-NEXT:    vstrb.16 q0, [r0]
 ; CHECK-NEXT:    vldrw.u32 q0, [r0]
 ; CHECK-NEXT:    vmov.u8 r0, q0[0]
@@ -24,7 +23,6 @@ define arm_aapcs_vfpcc i8 @mvetrunc_1(<16 x i16> %x, i32 %idx) {
 ; CHECK-NEXT:    .pad #16
 ; CHECK-NEXT:    sub sp, #16
 ; CHECK-NEXT:    mov r0, sp
-; CHECK-NEXT:    vstrb.16 q1, [r0, #8]
 ; CHECK-NEXT:    vstrb.16 q0, [r0]
 ; CHECK-NEXT:    vldrw.u32 q0, [r0]
 ; CHECK-NEXT:    vmov.u8 r0, q0[1]
@@ -42,17 +40,20 @@ define arm_aapcs_vfpcc i8 @mvetrunc_var(<16 x i16> %x, i32 %idx) {
 ; CHECK-NEXT:    push {r4, r6, r7, lr}
 ; CHECK-NEXT:    .setfp r7, sp, #8
 ; CHECK-NEXT:    add r7, sp, #8
-; CHECK-NEXT:    .pad #16
-; CHECK-NEXT:    sub sp, #16
+; CHECK-NEXT:    .pad #32
+; CHECK-NEXT:    sub sp, #32
 ; CHECK-NEXT:    mov r4, sp
 ; CHECK-NEXT:    bfc r4, #0, #4
 ; CHECK-NEXT:    mov sp, r4
-; CHECK-NEXT:    and r0, r0, #15
 ; CHECK-NEXT:    mov r1, sp
-; CHECK-NEXT:    sub.w r4, r7, #8
-; CHECK-NEXT:    add r0, r1
+; CHECK-NEXT:    add r2, sp, #16
 ; CHECK-NEXT:    vstrb.16 q1, [r1, #8]
 ; CHECK-NEXT:    vstrb.16 q0, [r1]
+; CHECK-NEXT:    vldrw.u32 q0, [r1]
+; CHECK-NEXT:    and r0, r0, #15
+; CHECK-NEXT:    sub.w r4, r7, #8
+; CHECK-NEXT:    add r0, r2
+; CHECK-NEXT:    vstrw.32 q0, [r2]
 ; CHECK-NEXT:    ldrb r0, [r0]
 ; CHECK-NEXT:    mov sp, r4
 ; CHECK-NEXT:    pop {r4, r6, r7, pc}

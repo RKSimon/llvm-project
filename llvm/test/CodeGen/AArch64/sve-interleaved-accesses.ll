@@ -1640,11 +1640,13 @@ define void @store_bfloat_factor2_intrinsic(ptr %ptr, <16 x bfloat> %v0, <16 x b
 ; CHECK-LABEL: store_bfloat_factor2_intrinsic:
 ; CHECK:       // %bb.0:
 ; CHECK-NEXT:    mov v5.16b, v2.16b
-; CHECK-NEXT:    // kill: def $q3 killed $q3 def $q2_q3
+; CHECK-NEXT:    mov x8, x0
 ; CHECK-NEXT:    mov v4.16b, v0.16b
-; CHECK-NEXT:    mov v2.16b, v1.16b
-; CHECK-NEXT:    st2 { v4.8h, v5.8h }, [x0], #32
-; CHECK-NEXT:    st2 { v2.8h, v3.8h }, [x0]
+; CHECK-NEXT:    zip2 v0.8h, v1.8h, v3.8h
+; CHECK-NEXT:    zip1 v1.8h, v1.8h, v3.8h
+; CHECK-NEXT:    st2 { v4.8h, v5.8h }, [x8], #32
+; CHECK-NEXT:    str q0, [x0, #48]
+; CHECK-NEXT:    str q1, [x8]
 ; CHECK-NEXT:    ret
   %interleaved.vec = call <32 x bfloat> @llvm.vector.interleave2.v32bf16(<16 x bfloat> %v0, <16 x bfloat> %v1)
   store <32 x bfloat> %interleaved.vec, ptr %ptr, align 4

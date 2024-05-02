@@ -1166,45 +1166,45 @@ define <9 x i64> @test_divv_9i64(<9 x i64> %a, <9 x i64> %b) #0 {
 ; FASTMULLQ-256:       # %bb.0:
 ; FASTMULLQ-256-NEXT:    pushq %r14
 ; FASTMULLQ-256-NEXT:    pushq %rbx
-; FASTMULLQ-256-NEXT:    movq %r9, %r10
-; FASTMULLQ-256-NEXT:    movq %r8, %r9
-; FASTMULLQ-256-NEXT:    movq %rcx, %r8
-; FASTMULLQ-256-NEXT:    movq %rdx, %r11
+; FASTMULLQ-256-NEXT:    movq %r8, %r10
+; FASTMULLQ-256-NEXT:    movq %rcx, %r11
+; FASTMULLQ-256-NEXT:    movq %rdx, %rax
+; FASTMULLQ-256-NEXT:    movq %rsi, %rbx
 ; FASTMULLQ-256-NEXT:    movq {{[0-9]+}}(%rsp), %rcx
-; FASTMULLQ-256-NEXT:    movq {{[0-9]+}}(%rsp), %rbx
+; FASTMULLQ-256-NEXT:    movq {{[0-9]+}}(%rsp), %rsi
+; FASTMULLQ-256-NEXT:    movq {{[0-9]+}}(%rsp), %r8
 ; FASTMULLQ-256-NEXT:    movq {{[0-9]+}}(%rsp), %r14
-; FASTMULLQ-256-NEXT:    movq {{[0-9]+}}(%rsp), %rax
 ; FASTMULLQ-256-NEXT:    xorl %edx, %edx
 ; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
 ; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm0
-; FASTMULLQ-256-NEXT:    movq %r10, %rax
+; FASTMULLQ-256-NEXT:    movq %rbx, %rax
 ; FASTMULLQ-256-NEXT:    xorl %edx, %edx
 ; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
 ; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm1
 ; FASTMULLQ-256-NEXT:    vpunpcklqdq {{.*#+}} xmm0 = xmm1[0],xmm0[0]
-; FASTMULLQ-256-NEXT:    movq %r14, %rax
+; FASTMULLQ-256-NEXT:    movq %r10, %rax
 ; FASTMULLQ-256-NEXT:    xorl %edx, %edx
 ; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
 ; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm1
-; FASTMULLQ-256-NEXT:    movq %rbx, %rax
-; FASTMULLQ-256-NEXT:    xorl %edx, %edx
-; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
-; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm2
-; FASTMULLQ-256-NEXT:    vpunpcklqdq {{.*#+}} xmm1 = xmm2[0],xmm1[0]
 ; FASTMULLQ-256-NEXT:    movq %r11, %rax
 ; FASTMULLQ-256-NEXT:    xorl %edx, %edx
 ; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
 ; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm2
-; FASTMULLQ-256-NEXT:    movq %rsi, %rax
+; FASTMULLQ-256-NEXT:    vpunpcklqdq {{.*#+}} xmm1 = xmm2[0],xmm1[0]
+; FASTMULLQ-256-NEXT:    movq %r14, %rax
 ; FASTMULLQ-256-NEXT:    xorl %edx, %edx
 ; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
-; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm3
-; FASTMULLQ-256-NEXT:    vpunpcklqdq {{.*#+}} xmm2 = xmm3[0],xmm2[0]
+; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm2
 ; FASTMULLQ-256-NEXT:    movq %r9, %rax
 ; FASTMULLQ-256-NEXT:    xorl %edx, %edx
 ; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
 ; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm3
+; FASTMULLQ-256-NEXT:    vpunpcklqdq {{.*#+}} xmm2 = xmm3[0],xmm2[0]
 ; FASTMULLQ-256-NEXT:    movq %r8, %rax
+; FASTMULLQ-256-NEXT:    xorl %edx, %edx
+; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
+; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm3
+; FASTMULLQ-256-NEXT:    movq %rsi, %rax
 ; FASTMULLQ-256-NEXT:    xorl %edx, %edx
 ; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
 ; FASTMULLQ-256-NEXT:    vmovq %rax, %xmm4
@@ -1213,10 +1213,10 @@ define <9 x i64> @test_divv_9i64(<9 x i64> %a, <9 x i64> %b) #0 {
 ; FASTMULLQ-256-NEXT:    xorl %edx, %edx
 ; FASTMULLQ-256-NEXT:    divq {{[0-9]+}}(%rsp)
 ; FASTMULLQ-256-NEXT:    movq %rax, 64(%rdi)
-; FASTMULLQ-256-NEXT:    vmovdqa %xmm3, 16(%rdi)
-; FASTMULLQ-256-NEXT:    vmovdqa %xmm2, (%rdi)
-; FASTMULLQ-256-NEXT:    vmovdqa %xmm1, 48(%rdi)
-; FASTMULLQ-256-NEXT:    vmovdqa %xmm0, 32(%rdi)
+; FASTMULLQ-256-NEXT:    vmovdqa %xmm3, 48(%rdi)
+; FASTMULLQ-256-NEXT:    vmovdqa %xmm2, 32(%rdi)
+; FASTMULLQ-256-NEXT:    vmovdqa %xmm1, 16(%rdi)
+; FASTMULLQ-256-NEXT:    vmovdqa %xmm0, (%rdi)
 ; FASTMULLQ-256-NEXT:    movq %rdi, %rax
 ; FASTMULLQ-256-NEXT:    popq %rbx
 ; FASTMULLQ-256-NEXT:    popq %r14

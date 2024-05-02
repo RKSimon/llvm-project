@@ -9,7 +9,7 @@ define void @foo(ptr nocapture %buf, ptr nocapture %dest, i32 %offset, i32 %oddB
 ; CHECK-LABEL: foo:
 ; CHECK:       // %bb.0: // %entry
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r29 = add(r29,#-24)
+; CHECK-NEXT:     r29 = add(r29,#-32)
 ; CHECK-NEXT:     r2 = sub(r2,r3)
 ; CHECK-NEXT:     p0 = cmp.eq(r3,#0)
 ; CHECK-NEXT:     r5 = memw(r0+#0)
@@ -17,19 +17,22 @@ define void @foo(ptr nocapture %buf, ptr nocapture %dest, i32 %offset, i32 %oddB
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     r5 = asr(r5,r4)
 ; CHECK-NEXT:     r3 = sub(#31,r4)
-; CHECK-NEXT:     memd(r29+#16) = r17:16
-; CHECK-NEXT:     memd(r29+#8) = r19:18
+; CHECK-NEXT:     memd(r29+#24) = r17:16
+; CHECK-NEXT:     memd(r29+#16) = r19:18
+; CHECK-NEXT:    } // 8-byte Folded Spill
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r9:8 = combine(#-1,#-1)
+; CHECK-NEXT:     memd(r29+#8) = r21:20
+; CHECK-NEXT:     memd(r29+#0) = r23:22
 ; CHECK-NEXT:    } // 8-byte Folded Spill
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     r5 = and(r2,#7)
 ; CHECK-NEXT:     r2 = r3
-; CHECK-NEXT:     memd(r29+#0) = r21:20
 ; CHECK-NEXT:     memw(r0+#0) = r5
-; CHECK-NEXT:    } // 8-byte Folded Spill
+; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     r7:6 = vaslw(r3:2,#1)
 ; CHECK-NEXT:     if (p0) r5 = add(r5,#1)
-; CHECK-NEXT:     r9:8 = combine(#-1,#-1)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     r0 = addasl(r1,r5,#2)
@@ -37,165 +40,184 @@ define void @foo(ptr nocapture %buf, ptr nocapture %dest, i32 %offset, i32 %oddB
 ; CHECK-NEXT:     r12 = memw(r1+r5<<#2)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
+; CHECK-NEXT:     r18 = asr(r12,r3)
 ; CHECK-NEXT:     r13 = memw(r0+#256)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r9:8 = vasrw(r13:12,#31)
-; CHECK-NEXT:     r21:20 = vasrw(r13:12,r3)
+; CHECK-NEXT:     r17:16 = vasrw(r13:12,#31)
+; CHECK-NEXT:     r19 = asr(r13,r3)
 ; CHECK-NEXT:     r14 = memw(r0+#512)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     p0 = vcmpw.eq(r9:8,r21:20)
-; CHECK-NEXT:     r17:16 = xor(r9:8,r7:6)
+; CHECK-NEXT:     r21:20 = xor(r17:16,r7:6)
+; CHECK-NEXT:     p0 = vcmpw.eq(r17:16,r19:18)
 ; CHECK-NEXT:     r10 = memw(r0+#1024)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r13:12 = vmux(p0,r13:12,r17:16)
+; CHECK-NEXT:     r22 = asr(r14,r3)
+; CHECK-NEXT:     r13:12 = vmux(p0,r13:12,r21:20)
 ; CHECK-NEXT:     r15 = memw(r0+#768)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r19:18 = vasrw(r15:14,#31)
-; CHECK-NEXT:     r21:20 = vasrw(r15:14,r3)
+; CHECK-NEXT:     r17:16 = vasrw(r15:14,#31)
+; CHECK-NEXT:     r23 = asr(r15,r3)
 ; CHECK-NEXT:     r11 = memw(r0+#1280)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r13:12 = vaslw(r13:12,r4)
-; CHECK-NEXT:     p1 = vcmpw.eq(r19:18,r21:20)
+; CHECK-NEXT:     p1 = vcmpw.eq(r17:16,r23:22)
+; CHECK-NEXT:     r19:18 = vasrw(r11:10,#31)
 ; CHECK-NEXT:     r8 = memw(r0+#1536)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r19:18 = xor(r19:18,r7:6)
-; CHECK-NEXT:     r21:20 = vasrw(r11:10,#31)
+; CHECK-NEXT:     r22 = asr(r10,r3)
+; CHECK-NEXT:     r23 = asr(r11,r3)
 ; CHECK-NEXT:     r9 = memw(r0+#1792)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     p0 = vcmpw.eq(r19:18,r23:22)
+; CHECK-NEXT:     r21:20 = xor(r19:18,r7:6)
+; CHECK-NEXT:     r18 = memw(r0+#2048)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r13:12 = vaslw(r13:12,r4)
+; CHECK-NEXT:     r17:16 = xor(r17:16,r7:6)
+; CHECK-NEXT:     r19 = memw(r0+#2304)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r15:14 = vmux(p1,r15:14,r17:16)
+; CHECK-NEXT:     r16 = asr(r8,r3)
+; CHECK-NEXT:     memw(r1+r5<<#2) = r12
 ; CHECK-NEXT:     memw(r0+#32) = r12
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r15:14 = vmux(p1,r15:14,r19:18)
-; CHECK-NEXT:     r17:16 = vasrw(r11:10,r3)
-; CHECK-NEXT:     r12 = memw(r0+#2048)
-; CHECK-NEXT:     memw(r1+r5<<#2) = r12
+; CHECK-NEXT:     r23:22 = vasrw(r9:8,#31)
+; CHECK-NEXT:     r17 = asr(r9,r3)
+; CHECK-NEXT:     r12 = memw(r0+#2560)
+; CHECK-NEXT:     memw(r0+#288) = r13
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r15:14 = vaslw(r15:14,r4)
-; CHECK-NEXT:     p0 = vcmpw.eq(r21:20,r17:16)
-; CHECK-NEXT:     memw(r0+#288) = r13
+; CHECK-NEXT:     r11:10 = vmux(p0,r11:10,r21:20)
+; CHECK-NEXT:     p0 = vcmpw.eq(r23:22,r17:16)
+; CHECK-NEXT:     r13 = memw(r0+#2816)
 ; CHECK-NEXT:     memw(r0+#256) = r13
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r19:18 = xor(r21:20,r7:6)
-; CHECK-NEXT:     r17:16 = vasrw(r9:8,#31)
-; CHECK-NEXT:     r13 = memw(r0+#2304)
+; CHECK-NEXT:     r20 = asr(r18,r3)
+; CHECK-NEXT:     r17:16 = vasrw(r19:18,#31)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r21 = asr(r19,r3)
+; CHECK-NEXT:     r15:14 = vaslw(r15:14,r4)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     p1 = vcmpw.eq(r17:16,r21:20)
+; CHECK-NEXT:     r23:22 = xor(r23:22,r7:6)
+; CHECK-NEXT:     r20 = memw(r0+#3072)
 ; CHECK-NEXT:     memw(r0+#544) = r14
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r11:10 = vmux(p0,r11:10,r19:18)
-; CHECK-NEXT:     r19:18 = vasrw(r13:12,#31)
-; CHECK-NEXT:     memw(r0+#800) = r15
+; CHECK-NEXT:     r11:10 = vaslw(r11:10,r4)
+; CHECK-NEXT:     r9:8 = vmux(p0,r9:8,r23:22)
 ; CHECK-NEXT:     memw(r0+#512) = r14
+; CHECK-NEXT:     memw(r0+#800) = r15
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r15:14 = vasrw(r13:12,r3)
-; CHECK-NEXT:     r21:20 = vasrw(r9:8,r3)
+; CHECK-NEXT:     r14 = asr(r12,r3)
+; CHECK-NEXT:     r23:22 = vasrw(r13:12,#31)
+; CHECK-NEXT:     r21 = memw(r0+#3328)
 ; CHECK-NEXT:     memw(r0+#768) = r15
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     p1 = vcmpw.eq(r19:18,r15:14)
-; CHECK-NEXT:     p0 = vcmpw.eq(r17:16,r21:20)
-; CHECK-NEXT:     r14 = memw(r0+#2560)
-; CHECK-NEXT:    }
-; CHECK-NEXT:    {
-; CHECK-NEXT:     r17:16 = xor(r17:16,r7:6)
-; CHECK-NEXT:     r21:20 = xor(r19:18,r7:6)
-; CHECK-NEXT:     r15 = memw(r0+#2816)
-; CHECK-NEXT:    }
-; CHECK-NEXT:    {
-; CHECK-NEXT:     r9:8 = vmux(p0,r9:8,r17:16)
-; CHECK-NEXT:     r13:12 = vmux(p1,r13:12,r21:20)
-; CHECK-NEXT:     r20 = memw(r0+#3072)
-; CHECK-NEXT:    }
-; CHECK-NEXT:    {
-; CHECK-NEXT:     r11:10 = vaslw(r11:10,r4)
+; CHECK-NEXT:     r15 = asr(r13,r3)
 ; CHECK-NEXT:     r9:8 = vaslw(r9:8,r4)
-; CHECK-NEXT:     r21 = memw(r0+#3328)
-; CHECK-NEXT:    }
-; CHECK-NEXT:    {
-; CHECK-NEXT:     r17:16 = vasrw(r15:14,#31)
-; CHECK-NEXT:     r19:18 = vasrw(r15:14,r3)
 ; CHECK-NEXT:     memw(r0+#1056) = r10
 ; CHECK-NEXT:     memw(r0+#1312) = r11
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     p0 = vcmpw.eq(r17:16,r19:18)
-; CHECK-NEXT:     r11:10 = xor(r17:16,r7:6)
+; CHECK-NEXT:     p0 = vcmpw.eq(r23:22,r15:14)
+; CHECK-NEXT:     r11:10 = xor(r23:22,r7:6)
 ; CHECK-NEXT:     memw(r0+#1024) = r10
 ; CHECK-NEXT:     memw(r0+#1280) = r11
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r19:18 = vasrw(r21:20,#31)
-; CHECK-NEXT:     r15:14 = vmux(p0,r15:14,r11:10)
+; CHECK-NEXT:     r14 = asr(r20,r3)
+; CHECK-NEXT:     r23:22 = vasrw(r21:20,#31)
 ; CHECK-NEXT:     memw(r0+#1568) = r8
 ; CHECK-NEXT:     memw(r0+#1824) = r9
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r9:8 = vasrw(r21:20,r3)
-; CHECK-NEXT:     r17:16 = xor(r19:18,r7:6)
+; CHECK-NEXT:     r15 = asr(r21,r3)
+; CHECK-NEXT:     r9:8 = vmux(p0,r13:12,r11:10)
 ; CHECK-NEXT:     memw(r0+#1536) = r8
 ; CHECK-NEXT:     memw(r0+#1792) = r9
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     p0 = vcmpw.eq(r19:18,r9:8)
+; CHECK-NEXT:     p0 = vcmpw.eq(r23:22,r15:14)
+; CHECK-NEXT:     r23:22 = xor(r23:22,r7:6)
+; CHECK-NEXT:     r14 = memw(r0+#3584)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r13:12 = vmux(p0,r21:20,r23:22)
+; CHECK-NEXT:     r17:16 = xor(r17:16,r7:6)
+; CHECK-NEXT:     r15 = memw(r0+#3840)
+; CHECK-NEXT:     r21:20 = memd(r29+#8)
+; CHECK-NEXT:    } // 8-byte Folded Reload
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r2 = asr(r14,r3)
+; CHECK-NEXT:     r23:22 = vasrw(r15:14,#31)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r3 = asr(r15,r3)
+; CHECK-NEXT:     r17:16 = vmux(p1,r19:18,r17:16)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r7:6 = xor(r23:22,r7:6)
+; CHECK-NEXT:     p0 = vcmpw.eq(r23:22,r3:2)
+; CHECK-NEXT:     r23:22 = memd(r29+#0)
+; CHECK-NEXT:    } // 8-byte Folded Reload
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r19:18 = vaslw(r17:16,r4)
+; CHECK-NEXT:     r3:2 = vmux(p0,r15:14,r7:6)
+; CHECK-NEXT:     r17:16 = memd(r29+#24)
+; CHECK-NEXT:    } // 8-byte Folded Reload
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r9:8 = vaslw(r9:8,r4)
 ; CHECK-NEXT:     r13:12 = vaslw(r13:12,r4)
-; CHECK-NEXT:     r8 = memw(r0+#3584)
+; CHECK-NEXT:     memw(r0+#2080) = r18
+; CHECK-NEXT:     memw(r0+#2336) = r19
 ; CHECK-NEXT:    }
-; CHECK-NEXT:    {
-; CHECK-NEXT:     r19:18 = vmux(p0,r21:20,r17:16)
-; CHECK-NEXT:     r15:14 = vaslw(r15:14,r4)
-; CHECK-NEXT:     r9 = memw(r0+#3840)
-; CHECK-NEXT:     memw(r0+#2080) = r12
-; CHECK-NEXT:    }
-; CHECK-NEXT:    {
-; CHECK-NEXT:     r21:20 = vasrw(r9:8,#31)
-; CHECK-NEXT:     r3:2 = vasrw(r9:8,r3)
-; CHECK-NEXT:     memw(r0+#2336) = r13
-; CHECK-NEXT:     memw(r0+#2048) = r12
-; CHECK-NEXT:    }
-; CHECK-NEXT:    {
-; CHECK-NEXT:     r7:6 = xor(r21:20,r7:6)
-; CHECK-NEXT:     p0 = vcmpw.eq(r21:20,r3:2)
-; CHECK-NEXT:     r17:16 = memd(r29+#16)
-; CHECK-NEXT:     memw(r0+#2304) = r13
-; CHECK-NEXT:    } // 8-byte Folded Reload
-; CHECK-NEXT:    {
-; CHECK-NEXT:     r3:2 = vmux(p0,r9:8,r7:6)
-; CHECK-NEXT:     r13:12 = vaslw(r19:18,r4)
-; CHECK-NEXT:     r19:18 = memd(r29+#8)
-; CHECK-NEXT:     memw(r0+#2592) = r14
-; CHECK-NEXT:    } // 8-byte Folded Reload
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     r3:2 = vaslw(r3:2,r4)
-; CHECK-NEXT:     r29 = add(r29,#24)
-; CHECK-NEXT:     r21:20 = memd(r29+#0)
-; CHECK-NEXT:     memw(r0+#2848) = r15
+; CHECK-NEXT:     memw(r0+#2048) = r18
+; CHECK-NEXT:     memw(r0+#2304) = r19
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r29 = add(r29,#32)
+; CHECK-NEXT:     r19:18 = memd(r29+#16)
+; CHECK-NEXT:     memw(r0+#2592) = r8
 ; CHECK-NEXT:    } // 8-byte Folded Reload
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     memw(r0+#2560) = r14
-; CHECK-NEXT:     memw(r0+#2816) = r15
+; CHECK-NEXT:     memw(r0+#2848) = r9
+; CHECK-NEXT:     memw(r0+#2560) = r8
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
+; CHECK-NEXT:     memw(r0+#2816) = r9
 ; CHECK-NEXT:     memw(r0+#3104) = r12
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
 ; CHECK-NEXT:     memw(r0+#3360) = r13
-; CHECK-NEXT:    }
-; CHECK-NEXT:    {
 ; CHECK-NEXT:     memw(r0+#3072) = r12
-; CHECK-NEXT:     memw(r0+#3328) = r13
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
+; CHECK-NEXT:     memw(r0+#3328) = r13
 ; CHECK-NEXT:     memw(r0+#3616) = r2
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
 ; CHECK-NEXT:     memw(r0+#3872) = r3
+; CHECK-NEXT:     memw(r0+#3584) = r2
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     jumpr r31
-; CHECK-NEXT:     memw(r0+#3584) = r2
 ; CHECK-NEXT:     memw(r0+#3840) = r3
 ; CHECK-NEXT:    }
 entry:

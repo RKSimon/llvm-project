@@ -97,10 +97,16 @@ entry:
 
 ;; Unmasked index: out-of-range extract yields poison, so VREPLVE is still fine.
 define <4 x i32> @splat_extract_v4i32_nomask(<4 x i32> %a, i32 %b) nounwind {
-; CHECK-LABEL: splat_extract_v4i32_nomask:
-; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    vreplve.w $vr0, $vr0, $a0
-; CHECK-NEXT:    ret
+; LA32-LABEL: splat_extract_v4i32_nomask:
+; LA32:       # %bb.0: # %entry
+; LA32-NEXT:    vreplve.w $vr0, $vr0, $a0
+; LA32-NEXT:    ret
+;
+; LA64-LABEL: splat_extract_v4i32_nomask:
+; LA64:       # %bb.0: # %entry
+; LA64-NEXT:    bstrpick.d $a0, $a0, 31, 0
+; LA64-NEXT:    vreplve.w $vr0, $vr0, $a0
+; LA64-NEXT:    ret
 entry:
   %e = extractelement <4 x i32> %a, i32 %b
   %ins = insertelement <4 x i32> poison, i32 %e, i64 0

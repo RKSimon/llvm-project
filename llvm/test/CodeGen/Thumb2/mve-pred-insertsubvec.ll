@@ -12,15 +12,15 @@ define <16 x i8> @test_v4i1_v16i1(<4 x i32> %a, <16 x i8> %b) {
 ; CHECK-NEXT:    vmov.i8 q3, #0xff
 ; CHECK-NEXT:    vpsel q4, q3, q2
 ; CHECK-NEXT:    vcmp.i32 eq, q0, zr
-; CHECK-NEXT:    add r0, sp, #16
-; CHECK-NEXT:    mov r1, sp
+; CHECK-NEXT:    add r0, sp, #32
+; CHECK-NEXT:    add r1, sp, #16
 ; CHECK-NEXT:    vpsel q0, q3, q2
 ; CHECK-NEXT:    vstrh.32 q4, [r0, #8]
 ; CHECK-NEXT:    vstrh.32 q4, [r0]
 ; CHECK-NEXT:    vstrh.32 q4, [r1, #8]
 ; CHECK-NEXT:    vstrh.32 q0, [r1]
 ; CHECK-NEXT:    vldrw.u32 q0, [r0]
-; CHECK-NEXT:    add r0, sp, #32
+; CHECK-NEXT:    mov r0, sp
 ; CHECK-NEXT:    vcmp.i16 ne, q0, zr
 ; CHECK-NEXT:    vpsel q0, q3, q2
 ; CHECK-NEXT:    vstrb.16 q0, [r0, #8]

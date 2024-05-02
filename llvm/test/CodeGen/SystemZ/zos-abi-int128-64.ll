@@ -19,12 +19,11 @@ define i128 @pi_1i128(i32 signext %a1, i128 %a2) #0 {
 ; CHECK-NEXT:    aghi 4,-160
 ; CHECK-NEXT:  *FENCE
 ; CHECK-NEXT:  L#end_of_prologue0 DS 0H
-; CHECK-NEXT:    vlvgp 0,1,1
-; CHECK-NEXT:    vrepf 0,0,3
-; CHECK-NEXT:    vrepib 1,96
 ; CHECK-NEXT:    st 1,2204(4)
+; CHECK-NEXT:    vlrepf 1,2204(4)
+; CHECK-NEXT:    vrepib 0,96
 ; CHECK-NEXT:    vst 24,2184(4),3
-; CHECK-NEXT:    vsrab 0,0,1
+; CHECK-NEXT:    vsrab 0,1,0
 ; CHECK-NEXT:    lg 7,2072(4)
 ; CHECK-NEXT:    vaq 24,0,24
 ; CHECK-NEXT:    aghi 4,160
@@ -188,7 +187,9 @@ define signext i32 @main() #0 {
 ; CHECK-NEXT:    basr 7,6
 ; CHECK-NEXT:    bcr 0,0
 ; CHECK-NEXT:    vl 0,2504(4),3
-; CHECK-NEXT:    vaq 24,0,24
+; CHECK-NEXT:    vaq 0,0,24
+; CHECK-NEXT:    vst 0,2504(4),3
+; CHECK-NEXT:    vl 24,2504(4),3
 ; CHECK-NEXT:    vl 25,2488(4),3
 ; CHECK-NEXT:    vl 26,2472(4),3
 ; CHECK-NEXT:    vl 27,2456(4),3
@@ -199,18 +200,18 @@ define signext i32 @main() #0 {
 ; CHECK-NEXT:    vl 0,2376(4),3
 ; CHECK-NEXT:    lg 6,24(8)
 ; CHECK-NEXT:    lg 5,16(8)
-; CHECK-NEXT:    vst 24,2504(4),3
 ; CHECK-NEXT:    vst 0,2304(4),3
 ; CHECK-NEXT:    basr 7,6
 ; CHECK-NEXT:    bcr 0,0
 ; CHECK-NEXT:    vl 0,2504(4),3
-; CHECK-NEXT:    vaq 24,0,24
+; CHECK-NEXT:    vaq 0,0,24
+; CHECK-NEXT:    vst 0,2504(4),3
+; CHECK-NEXT:    vl 24,2504(4),3
 ; CHECK-NEXT:    vl 25,2488(4),3
 ; CHECK-NEXT:    vl 26,2472(4),3
 ; CHECK-NEXT:    vl 0,2456(4),3
 ; CHECK-NEXT:    lg 6,40(8)
 ; CHECK-NEXT:    lg 5,32(8)
-; CHECK-NEXT:    vst 24,2504(4),3
 ; CHECK-NEXT:    vst 0,2224(4),3
 ; CHECK-NEXT:    basr 7,6
 ; CHECK-NEXT:    bcr 0,0

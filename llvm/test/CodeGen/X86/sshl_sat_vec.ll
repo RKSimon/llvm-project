@@ -15,37 +15,36 @@ define <2 x i64> @vec_v2i64(<2 x i64> %x, <2 x i64> %y) nounwind {
 ; X64-SSE2:       # %bb.0:
 ; X64-SSE2-NEXT:    movdqa {{.*#+}} xmm2 = [9223372036854775808,9223372036854775808]
 ; X64-SSE2-NEXT:    movdqa %xmm2, %xmm3
-; X64-SSE2-NEXT:    movdqa %xmm2, %xmm4
-; X64-SSE2-NEXT:    psrlq %xmm1, %xmm4
-; X64-SSE2-NEXT:    pshufd {{.*#+}} xmm5 = xmm0[1,1,3,3]
-; X64-SSE2-NEXT:    pxor %xmm6, %xmm6
-; X64-SSE2-NEXT:    pcmpgtd %xmm5, %xmm6
-; X64-SSE2-NEXT:    movdqa %xmm6, %xmm5
-; X64-SSE2-NEXT:    por %xmm2, %xmm5
+; X64-SSE2-NEXT:    psrlq %xmm1, %xmm3
+; X64-SSE2-NEXT:    movdqa %xmm0, %xmm4
+; X64-SSE2-NEXT:    psllq %xmm1, %xmm4
+; X64-SSE2-NEXT:    pshufd {{.*#+}} xmm5 = xmm1[2,3,2,3]
+; X64-SSE2-NEXT:    movdqa %xmm4, %xmm6
+; X64-SSE2-NEXT:    psrlq %xmm1, %xmm6
 ; X64-SSE2-NEXT:    movdqa %xmm0, %xmm7
-; X64-SSE2-NEXT:    psllq %xmm1, %xmm7
-; X64-SSE2-NEXT:    pshufd {{.*#+}} xmm8 = xmm1[2,3,2,3]
-; X64-SSE2-NEXT:    movdqa %xmm0, %xmm9
-; X64-SSE2-NEXT:    psllq %xmm8, %xmm9
-; X64-SSE2-NEXT:    pand %xmm2, %xmm6
-; X64-SSE2-NEXT:    movdqa %xmm9, %xmm2
-; X64-SSE2-NEXT:    movsd {{.*#+}} xmm9 = xmm7[0],xmm9[1]
-; X64-SSE2-NEXT:    psrlq %xmm1, %xmm7
-; X64-SSE2-NEXT:    psrlq %xmm8, %xmm3
-; X64-SSE2-NEXT:    movsd {{.*#+}} xmm3 = xmm4[0],xmm3[1]
-; X64-SSE2-NEXT:    psrlq %xmm8, %xmm2
-; X64-SSE2-NEXT:    movsd {{.*#+}} xmm2 = xmm7[0],xmm2[1]
-; X64-SSE2-NEXT:    xorpd %xmm3, %xmm2
-; X64-SSE2-NEXT:    psubq %xmm3, %xmm2
-; X64-SSE2-NEXT:    pcmpeqd %xmm0, %xmm2
-; X64-SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm2[1,0,3,2]
-; X64-SSE2-NEXT:    pand %xmm2, %xmm0
-; X64-SSE2-NEXT:    andpd %xmm0, %xmm9
-; X64-SSE2-NEXT:    pandn %xmm5, %xmm6
-; X64-SSE2-NEXT:    por %xmm0, %xmm6
-; X64-SSE2-NEXT:    pcmpeqd %xmm0, %xmm0
-; X64-SSE2-NEXT:    pxor %xmm6, %xmm0
-; X64-SSE2-NEXT:    por %xmm9, %xmm0
+; X64-SSE2-NEXT:    psllq %xmm5, %xmm7
+; X64-SSE2-NEXT:    movdqa %xmm7, %xmm8
+; X64-SSE2-NEXT:    movsd {{.*#+}} xmm7 = xmm4[0],xmm7[1]
+; X64-SSE2-NEXT:    movdqa %xmm2, %xmm1
+; X64-SSE2-NEXT:    psrlq %xmm5, %xmm1
+; X64-SSE2-NEXT:    movsd {{.*#+}} xmm1 = xmm3[0],xmm1[1]
+; X64-SSE2-NEXT:    psrlq %xmm5, %xmm8
+; X64-SSE2-NEXT:    movsd {{.*#+}} xmm8 = xmm6[0],xmm8[1]
+; X64-SSE2-NEXT:    xorpd %xmm1, %xmm8
+; X64-SSE2-NEXT:    psubq %xmm1, %xmm8
+; X64-SSE2-NEXT:    pcmpeqd %xmm0, %xmm8
+; X64-SSE2-NEXT:    pshufd {{.*#+}} xmm1 = xmm8[1,0,3,2]
+; X64-SSE2-NEXT:    pand %xmm8, %xmm1
+; X64-SSE2-NEXT:    andpd %xmm1, %xmm7
+; X64-SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[1,1,3,3]
+; X64-SSE2-NEXT:    pxor %xmm3, %xmm3
+; X64-SSE2-NEXT:    pcmpgtd %xmm0, %xmm3
+; X64-SSE2-NEXT:    pand %xmm3, %xmm2
+; X64-SSE2-NEXT:    pandn {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm3
+; X64-SSE2-NEXT:    por %xmm2, %xmm3
+; X64-SSE2-NEXT:    pandn %xmm3, %xmm1
+; X64-SSE2-NEXT:    por %xmm7, %xmm1
+; X64-SSE2-NEXT:    movdqa %xmm1, %xmm0
 ; X64-SSE2-NEXT:    retq
 ;
 ; X64-SSE4-LABEL: vec_v2i64:

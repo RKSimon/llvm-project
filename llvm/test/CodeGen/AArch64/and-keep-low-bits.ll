@@ -231,8 +231,9 @@ define <2 x i32> @and_v2i32_keep_low_32(<2 x i32> %a) {
 define <4 x i16> @and_v4i16_keep_low_32(<4 x i16> %a) {
 ; CHECK-SD-LABEL: and_v4i16_keep_low_32:
 ; CHECK-SD:       // %bb.0:
+; CHECK-SD-NEXT:    movi v1.2d, #0000000000000000
 ; CHECK-SD-NEXT:    // kill: def $d0 killed $d0 def $q0
-; CHECK-SD-NEXT:    mov v0.s[1], wzr
+; CHECK-SD-NEXT:    mov v0.s[1], v1.s[1]
 ; CHECK-SD-NEXT:    // kill: def $d0 killed $d0 killed $q0
 ; CHECK-SD-NEXT:    ret
 ;

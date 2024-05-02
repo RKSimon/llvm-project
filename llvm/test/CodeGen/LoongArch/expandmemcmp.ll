@@ -1441,8 +1441,9 @@ define i1 @bcmp_eq_zero(ptr %s1, ptr %s2) nounwind {
 ; LA32-UAL-V-NEXT:    vld $vr0, $a0, 0
 ; LA32-UAL-V-NEXT:    vld $vr1, $a1, 0
 ; LA32-UAL-V-NEXT:    vxor.v $vr0, $vr0, $vr1
-; LA32-UAL-V-NEXT:    vseteqz.v $fcc0, $vr0
+; LA32-UAL-V-NEXT:    vsetnez.v $fcc0, $vr0
 ; LA32-UAL-V-NEXT:    movcf2gr $a0, $fcc0
+; LA32-UAL-V-NEXT:    sltui $a0, $a0, 1
 ; LA32-UAL-V-NEXT:    ret
 ;
 ; LA64-UAL-V-LABEL: bcmp_eq_zero:
@@ -1450,8 +1451,9 @@ define i1 @bcmp_eq_zero(ptr %s1, ptr %s2) nounwind {
 ; LA64-UAL-V-NEXT:    vld $vr0, $a0, 0
 ; LA64-UAL-V-NEXT:    vld $vr1, $a1, 0
 ; LA64-UAL-V-NEXT:    vxor.v $vr0, $vr0, $vr1
-; LA64-UAL-V-NEXT:    vseteqz.v $fcc0, $vr0
+; LA64-UAL-V-NEXT:    vsetnez.v $fcc0, $vr0
 ; LA64-UAL-V-NEXT:    movcf2gr $a0, $fcc0
+; LA64-UAL-V-NEXT:    sltui $a0, $a0, 1
 ; LA64-UAL-V-NEXT:    ret
 ;
 ; LA32-NUAL-LABEL: bcmp_eq_zero:
@@ -4511,8 +4513,9 @@ define i1 @memcmp_eq_zero(ptr %s1, ptr %s2) nounwind {
 ; LA32-UAL-V-NEXT:    vld $vr0, $a0, 0
 ; LA32-UAL-V-NEXT:    vld $vr1, $a1, 0
 ; LA32-UAL-V-NEXT:    vxor.v $vr0, $vr0, $vr1
-; LA32-UAL-V-NEXT:    vseteqz.v $fcc0, $vr0
+; LA32-UAL-V-NEXT:    vsetnez.v $fcc0, $vr0
 ; LA32-UAL-V-NEXT:    movcf2gr $a0, $fcc0
+; LA32-UAL-V-NEXT:    sltui $a0, $a0, 1
 ; LA32-UAL-V-NEXT:    ret
 ;
 ; LA64-UAL-V-LABEL: memcmp_eq_zero:
@@ -4520,8 +4523,9 @@ define i1 @memcmp_eq_zero(ptr %s1, ptr %s2) nounwind {
 ; LA64-UAL-V-NEXT:    vld $vr0, $a0, 0
 ; LA64-UAL-V-NEXT:    vld $vr1, $a1, 0
 ; LA64-UAL-V-NEXT:    vxor.v $vr0, $vr0, $vr1
-; LA64-UAL-V-NEXT:    vseteqz.v $fcc0, $vr0
+; LA64-UAL-V-NEXT:    vsetnez.v $fcc0, $vr0
 ; LA64-UAL-V-NEXT:    movcf2gr $a0, $fcc0
+; LA64-UAL-V-NEXT:    sltui $a0, $a0, 1
 ; LA64-UAL-V-NEXT:    ret
 ;
 ; LA32-NUAL-LABEL: memcmp_eq_zero:

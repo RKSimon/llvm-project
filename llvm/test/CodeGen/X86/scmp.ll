@@ -2514,73 +2514,70 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SSE2-NEXT:    pushq %r13
 ; SSE2-NEXT:    pushq %r12
 ; SSE2-NEXT:    pushq %rbx
-; SSE2-NEXT:    movl %ecx, %eax
-; SSE2-NEXT:    movq %rdi, %rcx
-; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebx
-; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebp
-; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %r12d
-; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %r15d
+; SSE2-NEXT:    movq %rdi, %rax
 ; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %r10d
-; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %edi
+; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebp
+; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %r15d
+; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %r14d
 ; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %r11d
-; SSE2-NEXT:    addb %r11b, %r11b
-; SSE2-NEXT:    sarb %r11b
+; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %edi
+; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebx
+; SSE2-NEXT:    addb %bl, %bl
+; SSE2-NEXT:    sarb %bl
 ; SSE2-NEXT:    addb %sil, %sil
 ; SSE2-NEXT:    sarb %sil
-; SSE2-NEXT:    cmpb %r11b, %sil
+; SSE2-NEXT:    cmpb %bl, %sil
 ; SSE2-NEXT:    setl %sil
-; SSE2-NEXT:    setg %r11b
-; SSE2-NEXT:    subb %sil, %r11b
-; SSE2-NEXT:    movsbq %r11b, %rsi
-; SSE2-NEXT:    movq %rsi, {{[-0-9]+}}(%r{{[sb]}}p) # 8-byte Spill
-; SSE2-NEXT:    movq %rsi, (%rcx)
+; SSE2-NEXT:    setg %bl
+; SSE2-NEXT:    subb %sil, %bl
+; SSE2-NEXT:    movsbq %bl, %rsi
+; SSE2-NEXT:    movq %rsi, (%rax)
 ; SSE2-NEXT:    sarq $63, %rsi
-; SSE2-NEXT:    movq %rsi, {{[-0-9]+}}(%r{{[sb]}}p) # 8-byte Spill
 ; SSE2-NEXT:    addb %dil, %dil
 ; SSE2-NEXT:    sarb %dil
-; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %r14d
-; SSE2-NEXT:    addb %r14b, %r14b
-; SSE2-NEXT:    sarb %r14b
-; SSE2-NEXT:    cmpb %dil, %r14b
+; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebx
+; SSE2-NEXT:    addb %bl, %bl
+; SSE2-NEXT:    sarb %bl
+; SSE2-NEXT:    cmpb %dil, %bl
 ; SSE2-NEXT:    setl %dil
-; SSE2-NEXT:    setg %r14b
-; SSE2-NEXT:    subb %dil, %r14b
-; SSE2-NEXT:    movsbq %r14b, %r14
-; SSE2-NEXT:    movq %r14, %rdi
+; SSE2-NEXT:    setg %bl
+; SSE2-NEXT:    subb %dil, %bl
+; SSE2-NEXT:    movsbq %bl, %rbx
+; SSE2-NEXT:    movq %rbx, %rdi
 ; SSE2-NEXT:    sarq $63, %rdi
-; SSE2-NEXT:    addb %r10b, %r10b
-; SSE2-NEXT:    sarb %r10b
+; SSE2-NEXT:    addb %r11b, %r11b
+; SSE2-NEXT:    sarb %r11b
 ; SSE2-NEXT:    addb %dl, %dl
 ; SSE2-NEXT:    sarb %dl
-; SSE2-NEXT:    cmpb %r10b, %dl
+; SSE2-NEXT:    cmpb %r11b, %dl
 ; SSE2-NEXT:    setl %dl
-; SSE2-NEXT:    setg %r10b
-; SSE2-NEXT:    subb %dl, %r10b
-; SSE2-NEXT:    movsbq %r10b, %rdx
+; SSE2-NEXT:    setg %r11b
+; SSE2-NEXT:    subb %dl, %r11b
+; SSE2-NEXT:    movsbq %r11b, %rdx
 ; SSE2-NEXT:    movq %rdx, %r11
 ; SSE2-NEXT:    sarq $63, %r11
+; SSE2-NEXT:    addb %r14b, %r14b
+; SSE2-NEXT:    sarb %r14b
+; SSE2-NEXT:    addb %cl, %cl
+; SSE2-NEXT:    sarb %cl
+; SSE2-NEXT:    cmpb %r14b, %cl
+; SSE2-NEXT:    setl %cl
+; SSE2-NEXT:    setg %r14b
+; SSE2-NEXT:    subb %cl, %r14b
+; SSE2-NEXT:    movsbq %r14b, %rcx
+; SSE2-NEXT:    movq %rcx, %r14
+; SSE2-NEXT:    sarq $63, %r14
 ; SSE2-NEXT:    addb %r15b, %r15b
 ; SSE2-NEXT:    sarb %r15b
-; SSE2-NEXT:    addb %al, %al
-; SSE2-NEXT:    sarb %al
-; SSE2-NEXT:    cmpb %r15b, %al
-; SSE2-NEXT:    setl %al
-; SSE2-NEXT:    setg %r15b
-; SSE2-NEXT:    subb %al, %r15b
-; SSE2-NEXT:    movsbq %r15b, %rsi
-; SSE2-NEXT:    movq %rsi, %r15
-; SSE2-NEXT:    sarq $63, %r15
-; SSE2-NEXT:    addb %r12b, %r12b
-; SSE2-NEXT:    sarb %r12b
 ; SSE2-NEXT:    addb %r8b, %r8b
 ; SSE2-NEXT:    sarb %r8b
-; SSE2-NEXT:    cmpb %r12b, %r8b
+; SSE2-NEXT:    cmpb %r15b, %r8b
 ; SSE2-NEXT:    setl %r8b
-; SSE2-NEXT:    setg %r12b
-; SSE2-NEXT:    subb %r8b, %r12b
-; SSE2-NEXT:    movsbq %r12b, %r8
-; SSE2-NEXT:    movq %r8, %r12
-; SSE2-NEXT:    sarq $63, %r12
+; SSE2-NEXT:    setg %r15b
+; SSE2-NEXT:    subb %r8b, %r15b
+; SSE2-NEXT:    movsbq %r15b, %r8
+; SSE2-NEXT:    movq %r8, %r15
+; SSE2-NEXT:    sarq $63, %r15
 ; SSE2-NEXT:    addb %bpl, %bpl
 ; SSE2-NEXT:    sarb %bpl
 ; SSE2-NEXT:    addb %r9b, %r9b
@@ -2589,70 +2586,54 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SSE2-NEXT:    setl %r9b
 ; SSE2-NEXT:    setg %bpl
 ; SSE2-NEXT:    subb %r9b, %bpl
-; SSE2-NEXT:    movsbq %bpl, %r13
-; SSE2-NEXT:    movq %r13, %rbp
-; SSE2-NEXT:    sarq $63, %rbp
-; SSE2-NEXT:    addb %bl, %bl
-; SSE2-NEXT:    sarb %bl
+; SSE2-NEXT:    movsbq %bpl, %r12
+; SSE2-NEXT:    movq %r12, %r13
+; SSE2-NEXT:    sarq $63, %r13
+; SSE2-NEXT:    addb %r10b, %r10b
+; SSE2-NEXT:    sarb %r10b
 ; SSE2-NEXT:    movzbl {{[0-9]+}}(%rsp), %r9d
 ; SSE2-NEXT:    addb %r9b, %r9b
 ; SSE2-NEXT:    sarb %r9b
-; SSE2-NEXT:    cmpb %bl, %r9b
+; SSE2-NEXT:    cmpb %r10b, %r9b
 ; SSE2-NEXT:    setl %r9b
-; SSE2-NEXT:    setg %bl
-; SSE2-NEXT:    subb %r9b, %bl
-; SSE2-NEXT:    movsbq %bl, %rbx
-; SSE2-NEXT:    movq %rbx, %r9
-; SSE2-NEXT:    sarq $63, %r9
-; SSE2-NEXT:    movl %r9d, 96(%rcx)
-; SSE2-NEXT:    movabsq $2251799813685247, %rax # imm = 0x7FFFFFFFFFFFF
-; SSE2-NEXT:    andq %r9, %rax
-; SSE2-NEXT:    shldq $62, %rbx, %r9
+; SSE2-NEXT:    setg %r10b
+; SSE2-NEXT:    subb %r9b, %r10b
+; SSE2-NEXT:    movsbq %r10b, %r9
+; SSE2-NEXT:    movq %r9, %r10
+; SSE2-NEXT:    sarq $63, %r10
+; SSE2-NEXT:    movw %r10w, 100(%rax)
+; SSE2-NEXT:    movl %r10d, 96(%rax)
+; SSE2-NEXT:    movq %r10, %rbp
+; SSE2-NEXT:    shldq $62, %r9, %rbp
+; SSE2-NEXT:    movq %rbp, 88(%rax)
+; SSE2-NEXT:    shrq $61, %r10
+; SSE2-NEXT:    movb %r10b, 102(%rax)
 ; SSE2-NEXT:    movabsq $9007199254740991, %r10 # imm = 0x1FFFFFFFFFFFFF
 ; SSE2-NEXT:    andq %r10, %rdi
-; SSE2-NEXT:    shldq $9, %r14, %rdi
-; SSE2-NEXT:    movq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 8-byte Folded Reload
-; SSE2-NEXT:    # xmm0 = mem[0],zero
-; SSE2-NEXT:    shldq $9, %rbp, %r14
-; SSE2-NEXT:    movq %r9, 88(%rcx)
-; SSE2-NEXT:    movq %r14, 72(%rcx)
-; SSE2-NEXT:    shldq $20, %r13, %rbp
-; SSE2-NEXT:    movq %rbp, 64(%rcx)
+; SSE2-NEXT:    shldq $9, %rbx, %rdi
+; SSE2-NEXT:    shldq $9, %r13, %rbx
 ; SSE2-NEXT:    shldq $20, %r12, %r13
-; SSE2-NEXT:    movq %r13, 56(%rcx)
-; SSE2-NEXT:    shldq $31, %r8, %r12
-; SSE2-NEXT:    shldq $31, %r15, %r8
-; SSE2-NEXT:    movq %r12, 48(%rcx)
-; SSE2-NEXT:    movq %r8, 40(%rcx)
-; SSE2-NEXT:    shldq $42, %rsi, %r15
-; SSE2-NEXT:    movq %r15, 32(%rcx)
-; SSE2-NEXT:    movq %rdx, %r8
-; SSE2-NEXT:    shrdq $11, %r11, %r8
-; SSE2-NEXT:    movq %r8, 16(%rcx)
-; SSE2-NEXT:    movq %rax, %r8
-; SSE2-NEXT:    shrq $48, %r8
-; SSE2-NEXT:    movb %r8b, 102(%rcx)
-; SSE2-NEXT:    shrq $32, %rax
-; SSE2-NEXT:    movw %ax, 100(%rcx)
-; SSE2-NEXT:    shlq $62, %rbx
-; SSE2-NEXT:    orq %rdi, %rbx
-; SSE2-NEXT:    movq %rbx, 80(%rcx)
-; SSE2-NEXT:    movabsq $9007199254738944, %rax # imm = 0x1FFFFFFFFFF800
-; SSE2-NEXT:    andq %r11, %rax
-; SSE2-NEXT:    shlq $42, %rsi
-; SSE2-NEXT:    shrq $11, %rax
-; SSE2-NEXT:    orq %rsi, %rax
-; SSE2-NEXT:    movq %rax, 24(%rcx)
-; SSE2-NEXT:    movq {{[-0-9]+}}(%r{{[sb]}}p), %xmm1 # 8-byte Folded Reload
-; SSE2-NEXT:    # xmm1 = mem[0],zero
-; SSE2-NEXT:    punpcklqdq {{.*#+}} xmm0 = xmm0[0],xmm1[0]
-; SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[2,3,2,3]
-; SSE2-NEXT:    movq %xmm0, %rax
-; SSE2-NEXT:    andq %r10, %rax
+; SSE2-NEXT:    movq %rbx, 72(%rax)
+; SSE2-NEXT:    movq %r13, 64(%rax)
+; SSE2-NEXT:    shldq $20, %r15, %r12
+; SSE2-NEXT:    movq %r12, 56(%rax)
+; SSE2-NEXT:    shldq $31, %r8, %r15
+; SSE2-NEXT:    movq %r15, 48(%rax)
+; SSE2-NEXT:    shldq $31, %r14, %r8
+; SSE2-NEXT:    shldq $42, %rcx, %r14
+; SSE2-NEXT:    movq %r8, 40(%rax)
+; SSE2-NEXT:    movq %r14, 32(%rax)
+; SSE2-NEXT:    shldq $42, %r11, %rcx
+; SSE2-NEXT:    movq %rcx, 24(%rax)
+; SSE2-NEXT:    shldq $53, %rdx, %r11
+; SSE2-NEXT:    movq %r11, 16(%rax)
+; SSE2-NEXT:    shlq $62, %r9
+; SSE2-NEXT:    orq %rdi, %r9
+; SSE2-NEXT:    movq %r9, 80(%rax)
+; SSE2-NEXT:    andq %r10, %rsi
 ; SSE2-NEXT:    shlq $53, %rdx
-; SSE2-NEXT:    orq %rax, %rdx
-; SSE2-NEXT:    movq %rdx, 8(%rcx)
-; SSE2-NEXT:    movq %rcx, %rax
+; SSE2-NEXT:    orq %rsi, %rdx
+; SSE2-NEXT:    movq %rdx, 8(%rax)
 ; SSE2-NEXT:    popq %rbx
 ; SSE2-NEXT:    popq %r12
 ; SSE2-NEXT:    popq %r13
@@ -2669,13 +2650,12 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SSE4-NEXT:    pushq %r13
 ; SSE4-NEXT:    pushq %r12
 ; SSE4-NEXT:    pushq %rbx
-; SSE4-NEXT:    movl %ecx, %eax
-; SSE4-NEXT:    movq %rdi, %rcx
-; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %r11d
+; SSE4-NEXT:    movq %rdi, %rax
+; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %r10d
 ; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebp
 ; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %r15d
 ; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %r14d
-; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %r10d
+; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %r11d
 ; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %edi
 ; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebx
 ; SSE4-NEXT:    addb %bl, %bl
@@ -2687,9 +2667,8 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SSE4-NEXT:    setg %bl
 ; SSE4-NEXT:    subb %sil, %bl
 ; SSE4-NEXT:    movsbq %bl, %rsi
-; SSE4-NEXT:    movq %rsi, (%rcx)
+; SSE4-NEXT:    movq %rsi, (%rax)
 ; SSE4-NEXT:    sarq $63, %rsi
-; SSE4-NEXT:    movq %rsi, {{[-0-9]+}}(%r{{[sb]}}p) # 8-byte Spill
 ; SSE4-NEXT:    addb %dil, %dil
 ; SSE4-NEXT:    sarb %dil
 ; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebx
@@ -2699,30 +2678,30 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SSE4-NEXT:    setl %dil
 ; SSE4-NEXT:    setg %bl
 ; SSE4-NEXT:    subb %dil, %bl
-; SSE4-NEXT:    movsbq %bl, %rdi
-; SSE4-NEXT:    movq %rdi, {{[-0-9]+}}(%r{{[sb]}}p) # 8-byte Spill
+; SSE4-NEXT:    movsbq %bl, %rbx
+; SSE4-NEXT:    movq %rbx, %rdi
 ; SSE4-NEXT:    sarq $63, %rdi
-; SSE4-NEXT:    addb %r10b, %r10b
-; SSE4-NEXT:    sarb %r10b
+; SSE4-NEXT:    addb %r11b, %r11b
+; SSE4-NEXT:    sarb %r11b
 ; SSE4-NEXT:    addb %dl, %dl
 ; SSE4-NEXT:    sarb %dl
-; SSE4-NEXT:    cmpb %r10b, %dl
+; SSE4-NEXT:    cmpb %r11b, %dl
 ; SSE4-NEXT:    setl %dl
-; SSE4-NEXT:    setg %r10b
-; SSE4-NEXT:    subb %dl, %r10b
-; SSE4-NEXT:    movsbq %r10b, %r10
-; SSE4-NEXT:    movq %r10, %rbx
-; SSE4-NEXT:    sarq $63, %rbx
+; SSE4-NEXT:    setg %r11b
+; SSE4-NEXT:    subb %dl, %r11b
+; SSE4-NEXT:    movsbq %r11b, %rdx
+; SSE4-NEXT:    movq %rdx, %r11
+; SSE4-NEXT:    sarq $63, %r11
 ; SSE4-NEXT:    addb %r14b, %r14b
 ; SSE4-NEXT:    sarb %r14b
-; SSE4-NEXT:    addb %al, %al
-; SSE4-NEXT:    sarb %al
-; SSE4-NEXT:    cmpb %r14b, %al
-; SSE4-NEXT:    setl %al
+; SSE4-NEXT:    addb %cl, %cl
+; SSE4-NEXT:    sarb %cl
+; SSE4-NEXT:    cmpb %r14b, %cl
+; SSE4-NEXT:    setl %cl
 ; SSE4-NEXT:    setg %r14b
-; SSE4-NEXT:    subb %al, %r14b
-; SSE4-NEXT:    movsbq %r14b, %rsi
-; SSE4-NEXT:    movq %rsi, %r14
+; SSE4-NEXT:    subb %cl, %r14b
+; SSE4-NEXT:    movsbq %r14b, %rcx
+; SSE4-NEXT:    movq %rcx, %r14
 ; SSE4-NEXT:    sarq $63, %r14
 ; SSE4-NEXT:    addb %r15b, %r15b
 ; SSE4-NEXT:    sarb %r15b
@@ -2746,64 +2725,51 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SSE4-NEXT:    movsbq %bpl, %r12
 ; SSE4-NEXT:    movq %r12, %r13
 ; SSE4-NEXT:    sarq $63, %r13
-; SSE4-NEXT:    addb %r11b, %r11b
-; SSE4-NEXT:    sarb %r11b
+; SSE4-NEXT:    addb %r10b, %r10b
+; SSE4-NEXT:    sarb %r10b
 ; SSE4-NEXT:    movzbl {{[0-9]+}}(%rsp), %r9d
 ; SSE4-NEXT:    addb %r9b, %r9b
 ; SSE4-NEXT:    sarb %r9b
-; SSE4-NEXT:    cmpb %r11b, %r9b
+; SSE4-NEXT:    cmpb %r10b, %r9b
 ; SSE4-NEXT:    setl %r9b
-; SSE4-NEXT:    setg %r11b
-; SSE4-NEXT:    subb %r9b, %r11b
-; SSE4-NEXT:    movsbq %r11b, %r9
-; SSE4-NEXT:    movq %r9, %r11
-; SSE4-NEXT:    sarq $63, %r11
-; SSE4-NEXT:    movl %r11d, 96(%rcx)
-; SSE4-NEXT:    movq %r11, %rbp
+; SSE4-NEXT:    setg %r10b
+; SSE4-NEXT:    subb %r9b, %r10b
+; SSE4-NEXT:    movsbq %r10b, %r9
+; SSE4-NEXT:    movq %r9, %r10
+; SSE4-NEXT:    sarq $63, %r10
+; SSE4-NEXT:    movw %r10w, 100(%rax)
+; SSE4-NEXT:    movl %r10d, 96(%rax)
+; SSE4-NEXT:    movq %r10, %rbp
 ; SSE4-NEXT:    shldq $62, %r9, %rbp
-; SSE4-NEXT:    movabsq $9007199254740991, %rax # imm = 0x1FFFFFFFFFFFFF
-; SSE4-NEXT:    andq %rax, %rdi
-; SSE4-NEXT:    movq {{[-0-9]+}}(%r{{[sb]}}p), %rdx # 8-byte Reload
-; SSE4-NEXT:    shldq $9, %rdx, %rdi
-; SSE4-NEXT:    movabsq $2251799813685247, %rax # imm = 0x7FFFFFFFFFFFF
-; SSE4-NEXT:    andq %r11, %rax
-; SSE4-NEXT:    shldq $9, %r13, %rdx
-; SSE4-NEXT:    movq %rbp, 88(%rcx)
-; SSE4-NEXT:    movq %rdx, 72(%rcx)
+; SSE4-NEXT:    movq %rbp, 88(%rax)
+; SSE4-NEXT:    shrq $61, %r10
+; SSE4-NEXT:    movb %r10b, 102(%rax)
+; SSE4-NEXT:    movabsq $9007199254740991, %r10 # imm = 0x1FFFFFFFFFFFFF
+; SSE4-NEXT:    andq %r10, %rdi
+; SSE4-NEXT:    shldq $9, %rbx, %rdi
+; SSE4-NEXT:    shldq $9, %r13, %rbx
 ; SSE4-NEXT:    shldq $20, %r12, %r13
-; SSE4-NEXT:    movq %r13, 64(%rcx)
+; SSE4-NEXT:    movq %rbx, 72(%rax)
+; SSE4-NEXT:    movq %r13, 64(%rax)
 ; SSE4-NEXT:    shldq $20, %r15, %r12
-; SSE4-NEXT:    movq %r12, 56(%rcx)
+; SSE4-NEXT:    movq %r12, 56(%rax)
 ; SSE4-NEXT:    shldq $31, %r8, %r15
+; SSE4-NEXT:    movq %r15, 48(%rax)
 ; SSE4-NEXT:    shldq $31, %r14, %r8
-; SSE4-NEXT:    movq %r15, 48(%rcx)
-; SSE4-NEXT:    movq %r8, 40(%rcx)
-; SSE4-NEXT:    shldq $42, %rsi, %r14
-; SSE4-NEXT:    movq %r14, 32(%rcx)
-; SSE4-NEXT:    movq %r10, %r8
-; SSE4-NEXT:    shrdq $11, %rbx, %r8
-; SSE4-NEXT:    movq %r8, 16(%rcx)
-; SSE4-NEXT:    movq %rax, %r8
-; SSE4-NEXT:    shrq $48, %r8
-; SSE4-NEXT:    movb %r8b, 102(%rcx)
-; SSE4-NEXT:    shrq $32, %rax
-; SSE4-NEXT:    movw %ax, 100(%rcx)
+; SSE4-NEXT:    shldq $42, %rcx, %r14
+; SSE4-NEXT:    movq %r8, 40(%rax)
+; SSE4-NEXT:    movq %r14, 32(%rax)
+; SSE4-NEXT:    shldq $42, %r11, %rcx
+; SSE4-NEXT:    movq %rcx, 24(%rax)
+; SSE4-NEXT:    shldq $53, %rdx, %r11
+; SSE4-NEXT:    movq %r11, 16(%rax)
 ; SSE4-NEXT:    shlq $62, %r9
 ; SSE4-NEXT:    orq %rdi, %r9
-; SSE4-NEXT:    movq %r9, 80(%rcx)
-; SSE4-NEXT:    movq {{[-0-9]+}}(%r{{[sb]}}p), %rax # 8-byte Reload
-; SSE4-NEXT:    movabsq $9007199254740991, %rdx # imm = 0x1FFFFFFFFFFFFF
-; SSE4-NEXT:    andq %rdx, %rax
-; SSE4-NEXT:    shlq $53, %r10
-; SSE4-NEXT:    orq %rax, %r10
-; SSE4-NEXT:    movq %r10, 8(%rcx)
-; SSE4-NEXT:    shlq $42, %rsi
-; SSE4-NEXT:    movabsq $9007199254738944, %rax # imm = 0x1FFFFFFFFFF800
-; SSE4-NEXT:    andq %rbx, %rax
-; SSE4-NEXT:    shrq $11, %rax
-; SSE4-NEXT:    orq %rsi, %rax
-; SSE4-NEXT:    movq %rax, 24(%rcx)
-; SSE4-NEXT:    movq %rcx, %rax
+; SSE4-NEXT:    movq %r9, 80(%rax)
+; SSE4-NEXT:    andq %r10, %rsi
+; SSE4-NEXT:    shlq $53, %rdx
+; SSE4-NEXT:    orq %rsi, %rdx
+; SSE4-NEXT:    movq %rdx, 8(%rax)
 ; SSE4-NEXT:    popq %rbx
 ; SSE4-NEXT:    popq %r12
 ; SSE4-NEXT:    popq %r13
@@ -2907,11 +2873,13 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; AVX-NEXT:    movsbq %bpl, %rdi
 ; AVX-NEXT:    movq %rdi, %r13
 ; AVX-NEXT:    sarq $63, %r13
+; AVX-NEXT:    movw %r13w, 100(%rax)
 ; AVX-NEXT:    movl %r13d, 96(%rax)
-; AVX-NEXT:    movb $51, %bpl
-; AVX-NEXT:    bzhiq %rbp, %r13, %rbp
-; AVX-NEXT:    shldq $62, %rdi, %r13
-; AVX-NEXT:    movq %r13, 88(%rax)
+; AVX-NEXT:    movq %r13, %rbp
+; AVX-NEXT:    shldq $62, %rdi, %rbp
+; AVX-NEXT:    movq %rbp, 88(%rax)
+; AVX-NEXT:    shrq $61, %r13
+; AVX-NEXT:    movb %r13b, 102(%rax)
 ; AVX-NEXT:    movb $53, %r13b
 ; AVX-NEXT:    bzhiq %r13, %r14, %r14
 ; AVX-NEXT:    shldq $9, %r11, %r14
@@ -2931,11 +2899,6 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; AVX-NEXT:    movq %rcx, 24(%rax)
 ; AVX-NEXT:    shldq $53, %rdx, %r10
 ; AVX-NEXT:    movq %r10, 16(%rax)
-; AVX-NEXT:    movq %rbp, %rcx
-; AVX-NEXT:    shrq $48, %rcx
-; AVX-NEXT:    movb %cl, 102(%rax)
-; AVX-NEXT:    shrq $32, %rbp
-; AVX-NEXT:    movw %bp, 100(%rax)
 ; AVX-NEXT:    shlq $62, %rdi
 ; AVX-NEXT:    orq %r14, %rdi
 ; AVX-NEXT:    movq %rdi, 80(%rax)
@@ -2981,155 +2944,165 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; X86-NEXT:    movzbl {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    addb %al, %al
 ; X86-NEXT:    sarb %al
-; X86-NEXT:    movb %al, (%esp) # 1-byte Spill
-; X86-NEXT:    movzbl {{[0-9]+}}(%esp), %ebx
-; X86-NEXT:    addb %bl, %bl
-; X86-NEXT:    sarb %bl
-; X86-NEXT:    movzbl {{[0-9]+}}(%esp), %edx
-; X86-NEXT:    addb %dl, %dl
-; X86-NEXT:    sarb %dl
-; X86-NEXT:    movzbl {{[0-9]+}}(%esp), %ecx
-; X86-NEXT:    addb %cl, %cl
-; X86-NEXT:    sarb %cl
-; X86-NEXT:    movb {{[0-9]+}}(%esp), %ah
-; X86-NEXT:    addb %ah, %ah
-; X86-NEXT:    sarb %ah
+; X86-NEXT:    movb %al, {{[-0-9]+}}(%e{{[sb]}}p) # 1-byte Spill
 ; X86-NEXT:    movb {{[0-9]+}}(%esp), %ch
 ; X86-NEXT:    addb %ch, %ch
 ; X86-NEXT:    sarb %ch
 ; X86-NEXT:    movb {{[0-9]+}}(%esp), %dh
 ; X86-NEXT:    addb %dh, %dh
 ; X86-NEXT:    sarb %dh
-; X86-NEXT:    movb {{[0-9]+}}(%esp), %al
-; X86-NEXT:    addb %al, %al
-; X86-NEXT:    sarb %al
+; X86-NEXT:    movb {{[0-9]+}}(%esp), %cl
+; X86-NEXT:    addb %cl, %cl
+; X86-NEXT:    sarb %cl
+; X86-NEXT:    movb {{[0-9]+}}(%esp), %ah
+; X86-NEXT:    addb %ah, %ah
+; X86-NEXT:    sarb %ah
+; X86-NEXT:    movzbl {{[0-9]+}}(%esp), %ebx
+; X86-NEXT:    addb %bl, %bl
+; X86-NEXT:    sarb %bl
 ; X86-NEXT:    movb {{[0-9]+}}(%esp), %bh
 ; X86-NEXT:    addb %bh, %bh
 ; X86-NEXT:    sarb %bh
-; X86-NEXT:    cmpb %al, %bh
+; X86-NEXT:    movb {{[0-9]+}}(%esp), %al
+; X86-NEXT:    addb %al, %al
+; X86-NEXT:    sarb %al
+; X86-NEXT:    movb {{[0-9]+}}(%esp), %dl
+; X86-NEXT:    addb %dl, %dl
+; X86-NEXT:    sarb %dl
+; X86-NEXT:    cmpb %al, %dl
 ; X86-NEXT:    setl %al
-; X86-NEXT:    setg %bh
-; X86-NEXT:    subb %al, %bh
-; X86-NEXT:    movsbl %bh, %esi
+; X86-NEXT:    setg %dl
+; X86-NEXT:    subb %al, %dl
+; X86-NEXT:    movsbl %dl, %esi
 ; X86-NEXT:    movl %esi, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    sarl $31, %esi
 ; X86-NEXT:    movl %esi, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    movl %esi, %edi
 ; X86-NEXT:    andl $2097151, %edi # imm = 0x1FFFFF
 ; X86-NEXT:    movl %edi, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
-; X86-NEXT:    cmpb %ch, %dh
+; X86-NEXT:    cmpb %bl, %bh
 ; X86-NEXT:    setl %al
-; X86-NEXT:    setg %ch
-; X86-NEXT:    subb %al, %ch
-; X86-NEXT:    movsbl %ch, %ebp
-; X86-NEXT:    movl %ebp, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
-; X86-NEXT:    sarl $31, %ebp
-; X86-NEXT:    movl %ebp, %esi
+; X86-NEXT:    setg %dl
+; X86-NEXT:    subb %al, %dl
+; X86-NEXT:    movsbl %dl, %ebx
+; X86-NEXT:    movl %ebx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
+; X86-NEXT:    sarl $31, %ebx
+; X86-NEXT:    movl %ebx, %esi
 ; X86-NEXT:    andl $2097151, %esi # imm = 0x1FFFFF
 ; X86-NEXT:    movl %esi, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    cmpb %cl, %ah
 ; X86-NEXT:    setl %al
 ; X86-NEXT:    setg %cl
 ; X86-NEXT:    subb %al, %cl
+; X86-NEXT:    movsbl %cl, %eax
+; X86-NEXT:    movl {{[0-9]+}}(%esp), %esi
+; X86-NEXT:    movl %eax, (%esi)
+; X86-NEXT:    sarl $31, %eax
+; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
+; X86-NEXT:    andl $2097151, %eax # imm = 0x1FFFFF
+; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
+; X86-NEXT:    cmpb %ch, %dh
+; X86-NEXT:    setl %al
+; X86-NEXT:    setg %cl
+; X86-NEXT:    subb %al, %cl
+; X86-NEXT:    movsbl %cl, %ebp
+; X86-NEXT:    movl %ebp, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
+; X86-NEXT:    sarl $31, %ebp
+; X86-NEXT:    movzbl {{[-0-9]+}}(%e{{[sb]}}p), %eax # 1-byte Folded Reload
+; X86-NEXT:    cmpb {{[-0-9]+}}(%e{{[sb]}}p), %al # 1-byte Folded Reload
+; X86-NEXT:    setl %al
+; X86-NEXT:    setg %cl
+; X86-NEXT:    subb %al, %cl
 ; X86-NEXT:    movsbl %cl, %ecx
-; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
-; X86-NEXT:    movl %ecx, (%eax)
-; X86-NEXT:    sarl $31, %ecx
-; X86-NEXT:    movl %ecx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
-; X86-NEXT:    andl $2097151, %ecx # imm = 0x1FFFFF
-; X86-NEXT:    movl %ecx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
-; X86-NEXT:    cmpb %bl, %dl
-; X86-NEXT:    setl %cl
-; X86-NEXT:    setg %dl
-; X86-NEXT:    subb %cl, %dl
-; X86-NEXT:    movsbl %dl, %ecx
 ; X86-NEXT:    movl %ecx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    sarl $31, %ecx
-; X86-NEXT:    movl %ecx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
-; X86-NEXT:    movzbl (%esp), %ecx # 1-byte Folded Reload
-; X86-NEXT:    cmpb {{[-0-9]+}}(%e{{[sb]}}p), %cl # 1-byte Folded Reload
-; X86-NEXT:    setl %cl
+; X86-NEXT:    movzbl {{[-0-9]+}}(%e{{[sb]}}p), %eax # 1-byte Folded Reload
+; X86-NEXT:    cmpb {{[-0-9]+}}(%e{{[sb]}}p), %al # 1-byte Folded Reload
+; X86-NEXT:    setl %al
 ; X86-NEXT:    setg %dl
-; X86-NEXT:    subb %cl, %dl
-; X86-NEXT:    movsbl %dl, %ebx
-; X86-NEXT:    movl %ebx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
-; X86-NEXT:    sarl $31, %ebx
-; X86-NEXT:    movzbl {{[-0-9]+}}(%e{{[sb]}}p), %ecx # 1-byte Folded Reload
-; X86-NEXT:    cmpb {{[-0-9]+}}(%e{{[sb]}}p), %cl # 1-byte Folded Reload
-; X86-NEXT:    setl %cl
-; X86-NEXT:    setg %dl
-; X86-NEXT:    subb %cl, %dl
-; X86-NEXT:    movsbl %dl, %edi
-; X86-NEXT:    movl %edi, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
-; X86-NEXT:    sarl $31, %edi
-; X86-NEXT:    movzbl {{[-0-9]+}}(%e{{[sb]}}p), %ecx # 1-byte Folded Reload
-; X86-NEXT:    cmpb {{[-0-9]+}}(%e{{[sb]}}p), %cl # 1-byte Folded Reload
-; X86-NEXT:    setl %cl
-; X86-NEXT:    setg %dl
-; X86-NEXT:    subb %cl, %dl
-; X86-NEXT:    movsbl %dl, %esi
-; X86-NEXT:    movl %esi, %ecx
-; X86-NEXT:    sarl $31, %ecx
-; X86-NEXT:    movl %ecx, 96(%eax)
-; X86-NEXT:    movl %ecx, 92(%eax)
-; X86-NEXT:    movl %ebp, 80(%eax)
-; X86-NEXT:    movl %edi, 68(%eax)
-; X86-NEXT:    movl %edi, 64(%eax)
-; X86-NEXT:    movl %ebx, 52(%eax)
-; X86-NEXT:    movl %ebx, 48(%eax)
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 4-byte Reload
-; X86-NEXT:    movl %edx, 36(%eax)
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 4-byte Reload
-; X86-NEXT:    movl %edx, 24(%eax)
-; X86-NEXT:    movl %edx, 20(%eax)
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 4-byte Reload
-; X86-NEXT:    movl %edx, 8(%eax)
-; X86-NEXT:    movl %edx, 4(%eax)
-; X86-NEXT:    movw %cx, 100(%eax)
-; X86-NEXT:    movl %esi, %edx
-; X86-NEXT:    shrdl $2, %ecx, %edx
-; X86-NEXT:    movl %edx, 88(%eax)
-; X86-NEXT:    shldl $9, %ebp, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Folded Spill
-; X86-NEXT:    movl %ebp, %edx
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %ebp # 4-byte Reload
-; X86-NEXT:    shldl $9, %ebp, %edx
-; X86-NEXT:    movl %edx, 76(%eax)
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 4-byte Reload
-; X86-NEXT:    shldl $9, %edi, %edx
-; X86-NEXT:    movl %edx, 72(%eax)
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 4-byte Reload
-; X86-NEXT:    shldl $20, %edx, %edi
-; X86-NEXT:    movl %edi, 60(%eax)
-; X86-NEXT:    shldl $20, %ebx, %edx
-; X86-NEXT:    movl %edx, 56(%eax)
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 4-byte Reload
-; X86-NEXT:    shldl $31, %edx, %ebx
-; X86-NEXT:    movl %ebx, 44(%eax)
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %ebx # 4-byte Reload
-; X86-NEXT:    movl %ebx, %edx
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %ebp # 4-byte Reload
-; X86-NEXT:    shrdl $22, %ebp, %edx
-; X86-NEXT:    movl %edx, 32(%eax)
+; X86-NEXT:    subb %al, %dl
+; X86-NEXT:    movsbl %dl, %eax
+; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
+; X86-NEXT:    sarl $31, %eax
+; X86-NEXT:    movzbl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 1-byte Folded Reload
+; X86-NEXT:    cmpb {{[-0-9]+}}(%e{{[sb]}}p), %dl # 1-byte Folded Reload
+; X86-NEXT:    setl %dl
+; X86-NEXT:    setg %dh
+; X86-NEXT:    subb %dl, %dh
+; X86-NEXT:    movsbl %dh, %edx
+; X86-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
+; X86-NEXT:    sarl $31, %edx
+; X86-NEXT:    movl %edx, 96(%esi)
+; X86-NEXT:    movl %edx, 92(%esi)
+; X86-NEXT:    movl %ebx, 80(%esi)
+; X86-NEXT:    movl %eax, 68(%esi)
+; X86-NEXT:    movl %eax, 64(%esi)
+; X86-NEXT:    movl %ecx, 52(%esi)
 ; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edi # 4-byte Reload
-; X86-NEXT:    shldl $10, %edi, %ebx
-; X86-NEXT:    movl %ebx, 28(%eax)
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 4-byte Reload
-; X86-NEXT:    shldl $21, %edx, %edi
-; X86-NEXT:    movl %edi, 16(%eax)
-; X86-NEXT:    shll $21, %edx
-; X86-NEXT:    addl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 4-byte Folded Reload
-; X86-NEXT:    movl %edx, 12(%eax)
-; X86-NEXT:    shrl $29, %ecx
-; X86-NEXT:    movb %cl, 102(%eax)
-; X86-NEXT:    shll $30, %esi
-; X86-NEXT:    addl {{[-0-9]+}}(%e{{[sb]}}p), %esi # 4-byte Folded Reload
-; X86-NEXT:    movl %esi, 84(%eax)
+; X86-NEXT:    movl %edi, 36(%esi)
+; X86-NEXT:    movl %ebp, 24(%esi)
+; X86-NEXT:    movl %ebp, 20(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edi # 4-byte Reload
+; X86-NEXT:    movl %edi, 8(%esi)
+; X86-NEXT:    movl %edi, 4(%esi)
+; X86-NEXT:    movw %dx, 100(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edi # 4-byte Reload
+; X86-NEXT:    shrdl $2, %edx, %edi
+; X86-NEXT:    movl %edi, 88(%esi)
+; X86-NEXT:    shldl $9, %ebx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Folded Spill
+; X86-NEXT:    movl %ebx, %edi
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %ebx # 4-byte Reload
+; X86-NEXT:    shldl $9, %ebx, %edi
+; X86-NEXT:    movl %edi, 76(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edi # 4-byte Reload
+; X86-NEXT:    shldl $9, %eax, %edi
+; X86-NEXT:    movl %edi, 72(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edi # 4-byte Reload
+; X86-NEXT:    shldl $20, %edi, %eax
+; X86-NEXT:    movl %eax, 60(%esi)
+; X86-NEXT:    movl %ecx, %eax
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edi # 4-byte Reload
+; X86-NEXT:    shldl $31, %edi, %eax
+; X86-NEXT:    movl %eax, 44(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edi # 4-byte Reload
+; X86-NEXT:    movl %edi, %eax
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %ebx # 4-byte Reload
+; X86-NEXT:    shrdl $22, %ebx, %eax
+; X86-NEXT:    movl %eax, 32(%esi)
+; X86-NEXT:    shldl $10, %ebp, %edi
+; X86-NEXT:    movl %edi, 28(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %ebx # 4-byte Reload
+; X86-NEXT:    shldl $21, %ebx, %ebp
+; X86-NEXT:    movl %ebp, 16(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edi # 4-byte Reload
+; X86-NEXT:    movl %edi, %eax
+; X86-NEXT:    andl $-2147483648, %eax # imm = 0x80000000
+; X86-NEXT:    shrl %ecx
+; X86-NEXT:    orl %ecx, %eax
+; X86-NEXT:    movl %eax, 48(%esi)
+; X86-NEXT:    movl %ebx, %eax
+; X86-NEXT:    shll $21, %eax
+; X86-NEXT:    addl {{[-0-9]+}}(%e{{[sb]}}p), %eax # 4-byte Folded Reload
+; X86-NEXT:    movl %eax, 12(%esi)
+; X86-NEXT:    shrl $29, %edx
+; X86-NEXT:    movb %dl, 102(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %eax # 4-byte Reload
+; X86-NEXT:    shll $30, %eax
+; X86-NEXT:    addl {{[-0-9]+}}(%e{{[sb]}}p), %eax # 4-byte Folded Reload
+; X86-NEXT:    movl %eax, 84(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %eax # 4-byte Reload
+; X86-NEXT:    shll $20, %eax
+; X86-NEXT:    andl $1048575, %ecx # imm = 0xFFFFF
+; X86-NEXT:    orl %eax, %ecx
+; X86-NEXT:    movl %ecx, 56(%esi)
+; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %eax # 4-byte Reload
 ; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %ecx # 4-byte Reload
-; X86-NEXT:    shldl $10, %ebp, %ecx
-; X86-NEXT:    movl {{[-0-9]+}}(%e{{[sb]}}p), %edx # 4-byte Reload
-; X86-NEXT:    shll $31, %edx
-; X86-NEXT:    orl %ecx, %edx
-; X86-NEXT:    movl %edx, 40(%eax)
+; X86-NEXT:    shldl $10, %ecx, %eax
+; X86-NEXT:    movl %edi, %ecx
+; X86-NEXT:    shll $31, %ecx
+; X86-NEXT:    orl %eax, %ecx
+; X86-NEXT:    movl %ecx, 40(%esi)
+; X86-NEXT:    movl %esi, %eax
 ; X86-NEXT:    addl $48, %esp
 ; X86-NEXT:    popl %esi
 ; X86-NEXT:    popl %edi
@@ -3146,11 +3119,11 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SETZUCC-NEXT:    pushq %r12
 ; SETZUCC-NEXT:    pushq %rbx
 ; SETZUCC-NEXT:    movq %rdi, %rax
-; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r11d
+; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r10d
 ; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebp
 ; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r15d
 ; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r14d
-; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r10d
+; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r11d
 ; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %edi
 ; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebx
 ; SETZUCC-NEXT:    addb %bl, %bl
@@ -3163,7 +3136,6 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SETZUCC-NEXT:    subb %sil, %bl
 ; SETZUCC-NEXT:    movsbq %bl, %rsi
 ; SETZUCC-NEXT:    movq %rsi, (%rax)
-; SETZUCC-NEXT:    movq %rsi, %xmm0
 ; SETZUCC-NEXT:    sarq $63, %rsi
 ; SETZUCC-NEXT:    addb %dil, %dil
 ; SETZUCC-NEXT:    sarb %dil
@@ -3177,17 +3149,17 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SETZUCC-NEXT:    movsbq %bl, %rbx
 ; SETZUCC-NEXT:    movq %rbx, %rdi
 ; SETZUCC-NEXT:    sarq $63, %rdi
-; SETZUCC-NEXT:    addb %r10b, %r10b
-; SETZUCC-NEXT:    sarb %r10b
+; SETZUCC-NEXT:    addb %r11b, %r11b
+; SETZUCC-NEXT:    sarb %r11b
 ; SETZUCC-NEXT:    addb %dl, %dl
 ; SETZUCC-NEXT:    sarb %dl
-; SETZUCC-NEXT:    cmpb %r10b, %dl
+; SETZUCC-NEXT:    cmpb %r11b, %dl
 ; SETZUCC-NEXT:    setzul %dl
-; SETZUCC-NEXT:    setzug %r10b
-; SETZUCC-NEXT:    subb %dl, %r10b
-; SETZUCC-NEXT:    movsbq %r10b, %rdx
-; SETZUCC-NEXT:    movq %rdx, %r10
-; SETZUCC-NEXT:    sarq $63, %r10
+; SETZUCC-NEXT:    setzug %r11b
+; SETZUCC-NEXT:    subb %dl, %r11b
+; SETZUCC-NEXT:    movsbq %r11b, %rdx
+; SETZUCC-NEXT:    movq %rdx, %r11
+; SETZUCC-NEXT:    sarq $63, %r11
 ; SETZUCC-NEXT:    addb %r14b, %r14b
 ; SETZUCC-NEXT:    sarb %r14b
 ; SETZUCC-NEXT:    addb %cl, %cl
@@ -3221,25 +3193,27 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SETZUCC-NEXT:    movsbq %bpl, %r12
 ; SETZUCC-NEXT:    movq %r12, %r13
 ; SETZUCC-NEXT:    sarq $63, %r13
-; SETZUCC-NEXT:    addb %r11b, %r11b
-; SETZUCC-NEXT:    sarb %r11b
+; SETZUCC-NEXT:    addb %r10b, %r10b
+; SETZUCC-NEXT:    sarb %r10b
 ; SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r9d
 ; SETZUCC-NEXT:    addb %r9b, %r9b
 ; SETZUCC-NEXT:    sarb %r9b
-; SETZUCC-NEXT:    cmpb %r11b, %r9b
+; SETZUCC-NEXT:    cmpb %r10b, %r9b
 ; SETZUCC-NEXT:    setzul %r9b
-; SETZUCC-NEXT:    setzug %r11b
-; SETZUCC-NEXT:    subb %r9b, %r11b
-; SETZUCC-NEXT:    movsbq %r11b, %r11
-; SETZUCC-NEXT:    movq %r11, %r9
-; SETZUCC-NEXT:    sarq $63, %r9
-; SETZUCC-NEXT:    movl %r9d, 96(%rax)
-; SETZUCC-NEXT:    movabsq $2251799813685247, %rbp # imm = 0x7FFFFFFFFFFFF
-; SETZUCC-NEXT:    andq %r9, %rbp
-; SETZUCC-NEXT:    shldq $62, %r11, %r9
-; SETZUCC-NEXT:    movq %r9, 88(%rax)
-; SETZUCC-NEXT:    movabsq $9007199254740991, %r9 # imm = 0x1FFFFFFFFFFFFF
-; SETZUCC-NEXT:    andq %r9, %rdi
+; SETZUCC-NEXT:    setzug %r10b
+; SETZUCC-NEXT:    subb %r9b, %r10b
+; SETZUCC-NEXT:    movsbq %r10b, %r9
+; SETZUCC-NEXT:    movq %r9, %r10
+; SETZUCC-NEXT:    sarq $63, %r10
+; SETZUCC-NEXT:    movw %r10w, 100(%rax)
+; SETZUCC-NEXT:    movl %r10d, 96(%rax)
+; SETZUCC-NEXT:    movq %r10, %rbp
+; SETZUCC-NEXT:    shldq $62, %r9, %rbp
+; SETZUCC-NEXT:    movq %rbp, 88(%rax)
+; SETZUCC-NEXT:    shrq $61, %r10
+; SETZUCC-NEXT:    movb %r10b, 102(%rax)
+; SETZUCC-NEXT:    movabsq $9007199254740991, %r10 # imm = 0x1FFFFFFFFFFFFF
+; SETZUCC-NEXT:    andq %r10, %rdi
 ; SETZUCC-NEXT:    shldq $9, %rbx, %rdi
 ; SETZUCC-NEXT:    shldq $9, %r13, %rbx
 ; SETZUCC-NEXT:    movq %rbx, 72(%rax)
@@ -3253,30 +3227,16 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; SETZUCC-NEXT:    movq %r8, 40(%rax)
 ; SETZUCC-NEXT:    shldq $42, %rcx, %r14
 ; SETZUCC-NEXT:    movq %r14, 32(%rax)
-; SETZUCC-NEXT:    movq %rdx, %r8
-; SETZUCC-NEXT:    shrdq $11, %r10, %r8
-; SETZUCC-NEXT:    movq %r8, 16(%rax)
-; SETZUCC-NEXT:    movq %rbp, %r8
-; SETZUCC-NEXT:    shrq $48, %r8
-; SETZUCC-NEXT:    movb %r8b, 102(%rax)
-; SETZUCC-NEXT:    shrq $32, %rbp
-; SETZUCC-NEXT:    movw %bp, 100(%rax)
-; SETZUCC-NEXT:    shlq $62, %r11
-; SETZUCC-NEXT:    orq %rdi, %r11
-; SETZUCC-NEXT:    movq %r11, 80(%rax)
-; SETZUCC-NEXT:    movabsq $9007199254738944, %rdi # imm = 0x1FFFFFFFFFF800
-; SETZUCC-NEXT:    andq %r10, %rdi
-; SETZUCC-NEXT:    shlq $42, %rcx
-; SETZUCC-NEXT:    shrq $11, %rdi
-; SETZUCC-NEXT:    orq %rcx, %rdi
-; SETZUCC-NEXT:    movq %rdi, 24(%rax)
-; SETZUCC-NEXT:    movq %rsi, %xmm1
-; SETZUCC-NEXT:    punpcklqdq {{.*#+}} xmm0 = xmm0[0],xmm1[0]
-; SETZUCC-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[2,3,2,3]
-; SETZUCC-NEXT:    movq %xmm0, %rcx
-; SETZUCC-NEXT:    andq %r9, %rcx
+; SETZUCC-NEXT:    shldq $42, %r11, %rcx
+; SETZUCC-NEXT:    movq %rcx, 24(%rax)
+; SETZUCC-NEXT:    shldq $53, %rdx, %r11
+; SETZUCC-NEXT:    movq %r11, 16(%rax)
+; SETZUCC-NEXT:    shlq $62, %r9
+; SETZUCC-NEXT:    orq %rdi, %r9
+; SETZUCC-NEXT:    movq %r9, 80(%rax)
+; SETZUCC-NEXT:    andq %r10, %rsi
 ; SETZUCC-NEXT:    shlq $53, %rdx
-; SETZUCC-NEXT:    orq %rcx, %rdx
+; SETZUCC-NEXT:    orq %rsi, %rdx
 ; SETZUCC-NEXT:    movq %rdx, 8(%rax)
 ; SETZUCC-NEXT:    popq %rbx
 ; SETZUCC-NEXT:    popq %r12
@@ -3295,11 +3255,11 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; NO-SETZUCC-NEXT:    pushq %r12
 ; NO-SETZUCC-NEXT:    pushq %rbx
 ; NO-SETZUCC-NEXT:    movq %rdi, %rax
-; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r11d
+; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r10d
 ; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebp
 ; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r15d
 ; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r14d
-; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r10d
+; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r11d
 ; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %edi
 ; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %ebx
 ; NO-SETZUCC-NEXT:    addb %bl, %bl
@@ -3312,7 +3272,6 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; NO-SETZUCC-NEXT:    subb %sil, %bl
 ; NO-SETZUCC-NEXT:    movsbq %bl, %rsi
 ; NO-SETZUCC-NEXT:    movq %rsi, (%rax)
-; NO-SETZUCC-NEXT:    movq %rsi, %xmm0
 ; NO-SETZUCC-NEXT:    sarq $63, %rsi
 ; NO-SETZUCC-NEXT:    addb %dil, %dil
 ; NO-SETZUCC-NEXT:    sarb %dil
@@ -3326,17 +3285,17 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; NO-SETZUCC-NEXT:    movsbq %bl, %rbx
 ; NO-SETZUCC-NEXT:    movq %rbx, %rdi
 ; NO-SETZUCC-NEXT:    sarq $63, %rdi
-; NO-SETZUCC-NEXT:    addb %r10b, %r10b
-; NO-SETZUCC-NEXT:    sarb %r10b
+; NO-SETZUCC-NEXT:    addb %r11b, %r11b
+; NO-SETZUCC-NEXT:    sarb %r11b
 ; NO-SETZUCC-NEXT:    addb %dl, %dl
 ; NO-SETZUCC-NEXT:    sarb %dl
-; NO-SETZUCC-NEXT:    cmpb %r10b, %dl
+; NO-SETZUCC-NEXT:    cmpb %r11b, %dl
 ; NO-SETZUCC-NEXT:    setl %dl
-; NO-SETZUCC-NEXT:    setg %r10b
-; NO-SETZUCC-NEXT:    subb %dl, %r10b
-; NO-SETZUCC-NEXT:    movsbq %r10b, %rdx
-; NO-SETZUCC-NEXT:    movq %rdx, %r10
-; NO-SETZUCC-NEXT:    sarq $63, %r10
+; NO-SETZUCC-NEXT:    setg %r11b
+; NO-SETZUCC-NEXT:    subb %dl, %r11b
+; NO-SETZUCC-NEXT:    movsbq %r11b, %rdx
+; NO-SETZUCC-NEXT:    movq %rdx, %r11
+; NO-SETZUCC-NEXT:    sarq $63, %r11
 ; NO-SETZUCC-NEXT:    addb %r14b, %r14b
 ; NO-SETZUCC-NEXT:    sarb %r14b
 ; NO-SETZUCC-NEXT:    addb %cl, %cl
@@ -3370,25 +3329,27 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; NO-SETZUCC-NEXT:    movsbq %bpl, %r12
 ; NO-SETZUCC-NEXT:    movq %r12, %r13
 ; NO-SETZUCC-NEXT:    sarq $63, %r13
-; NO-SETZUCC-NEXT:    addb %r11b, %r11b
-; NO-SETZUCC-NEXT:    sarb %r11b
+; NO-SETZUCC-NEXT:    addb %r10b, %r10b
+; NO-SETZUCC-NEXT:    sarb %r10b
 ; NO-SETZUCC-NEXT:    movzbl {{[0-9]+}}(%rsp), %r9d
 ; NO-SETZUCC-NEXT:    addb %r9b, %r9b
 ; NO-SETZUCC-NEXT:    sarb %r9b
-; NO-SETZUCC-NEXT:    cmpb %r11b, %r9b
+; NO-SETZUCC-NEXT:    cmpb %r10b, %r9b
 ; NO-SETZUCC-NEXT:    setl %r9b
-; NO-SETZUCC-NEXT:    setg %r11b
-; NO-SETZUCC-NEXT:    subb %r9b, %r11b
-; NO-SETZUCC-NEXT:    movsbq %r11b, %r11
-; NO-SETZUCC-NEXT:    movq %r11, %r9
-; NO-SETZUCC-NEXT:    sarq $63, %r9
-; NO-SETZUCC-NEXT:    movl %r9d, 96(%rax)
-; NO-SETZUCC-NEXT:    movabsq $2251799813685247, %rbp # imm = 0x7FFFFFFFFFFFF
-; NO-SETZUCC-NEXT:    andq %r9, %rbp
-; NO-SETZUCC-NEXT:    shldq $62, %r11, %r9
-; NO-SETZUCC-NEXT:    movq %r9, 88(%rax)
-; NO-SETZUCC-NEXT:    movabsq $9007199254740991, %r9 # imm = 0x1FFFFFFFFFFFFF
-; NO-SETZUCC-NEXT:    andq %r9, %rdi
+; NO-SETZUCC-NEXT:    setg %r10b
+; NO-SETZUCC-NEXT:    subb %r9b, %r10b
+; NO-SETZUCC-NEXT:    movsbq %r10b, %r9
+; NO-SETZUCC-NEXT:    movq %r9, %r10
+; NO-SETZUCC-NEXT:    sarq $63, %r10
+; NO-SETZUCC-NEXT:    movw %r10w, 100(%rax)
+; NO-SETZUCC-NEXT:    movl %r10d, 96(%rax)
+; NO-SETZUCC-NEXT:    movq %r10, %rbp
+; NO-SETZUCC-NEXT:    shldq $62, %r9, %rbp
+; NO-SETZUCC-NEXT:    movq %rbp, 88(%rax)
+; NO-SETZUCC-NEXT:    shrq $61, %r10
+; NO-SETZUCC-NEXT:    movb %r10b, 102(%rax)
+; NO-SETZUCC-NEXT:    movabsq $9007199254740991, %r10 # imm = 0x1FFFFFFFFFFFFF
+; NO-SETZUCC-NEXT:    andq %r10, %rdi
 ; NO-SETZUCC-NEXT:    shldq $9, %rbx, %rdi
 ; NO-SETZUCC-NEXT:    shldq $9, %r13, %rbx
 ; NO-SETZUCC-NEXT:    movq %rbx, 72(%rax)
@@ -3402,30 +3363,16 @@ define <7 x i117> @scmp_uncommon_vectors(<7 x i7> %x, <7 x i7> %y) nounwind {
 ; NO-SETZUCC-NEXT:    movq %r8, 40(%rax)
 ; NO-SETZUCC-NEXT:    shldq $42, %rcx, %r14
 ; NO-SETZUCC-NEXT:    movq %r14, 32(%rax)
-; NO-SETZUCC-NEXT:    movq %rdx, %r8
-; NO-SETZUCC-NEXT:    shrdq $11, %r10, %r8
-; NO-SETZUCC-NEXT:    movq %r8, 16(%rax)
-; NO-SETZUCC-NEXT:    movq %rbp, %r8
-; NO-SETZUCC-NEXT:    shrq $48, %r8
-; NO-SETZUCC-NEXT:    movb %r8b, 102(%rax)
-; NO-SETZUCC-NEXT:    shrq $32, %rbp
-; NO-SETZUCC-NEXT:    movw %bp, 100(%rax)
-; NO-SETZUCC-NEXT:    shlq $62, %r11
-; NO-SETZUCC-NEXT:    orq %rdi, %r11
-; NO-SETZUCC-NEXT:    movq %r11, 80(%rax)
-; NO-SETZUCC-NEXT:    movabsq $9007199254738944, %rdi # imm = 0x1FFFFFFFFFF800
-; NO-SETZUCC-NEXT:    andq %r10, %rdi
-; NO-SETZUCC-NEXT:    shlq $42, %rcx
-; NO-SETZUCC-NEXT:    shrq $11, %rdi
-; NO-SETZUCC-NEXT:    orq %rcx, %rdi
-; NO-SETZUCC-NEXT:    movq %rdi, 24(%rax)
-; NO-SETZUCC-NEXT:    movq %rsi, %xmm1
-; NO-SETZUCC-NEXT:    punpcklqdq {{.*#+}} xmm0 = xmm0[0],xmm1[0]
-; NO-SETZUCC-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[2,3,2,3]
-; NO-SETZUCC-NEXT:    movq %xmm0, %rcx
-; NO-SETZUCC-NEXT:    andq %r9, %rcx
+; NO-SETZUCC-NEXT:    shldq $42, %r11, %rcx
+; NO-SETZUCC-NEXT:    movq %rcx, 24(%rax)
+; NO-SETZUCC-NEXT:    shldq $53, %rdx, %r11
+; NO-SETZUCC-NEXT:    movq %r11, 16(%rax)
+; NO-SETZUCC-NEXT:    shlq $62, %r9
+; NO-SETZUCC-NEXT:    orq %rdi, %r9
+; NO-SETZUCC-NEXT:    movq %r9, 80(%rax)
+; NO-SETZUCC-NEXT:    andq %r10, %rsi
 ; NO-SETZUCC-NEXT:    shlq $53, %rdx
-; NO-SETZUCC-NEXT:    orq %rcx, %rdx
+; NO-SETZUCC-NEXT:    orq %rsi, %rdx
 ; NO-SETZUCC-NEXT:    movq %rdx, 8(%rax)
 ; NO-SETZUCC-NEXT:    popq %rbx
 ; NO-SETZUCC-NEXT:    popq %r12

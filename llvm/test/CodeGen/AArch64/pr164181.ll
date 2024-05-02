@@ -33,7 +33,8 @@ define void @f(i1 %var_0, i16 %var_1, i64 %var_2, i8 %var_3, i16 %var_4, i1 %var
 ; CHECK-NEXT:  // %bb.1: // %for.body41.lr.ph
 ; CHECK-NEXT:    ldr x4, [sp, #312]
 ; CHECK-NEXT:    ldr x14, [sp, #280]
-; CHECK-NEXT:    tbz w0, #0, .LBB0_39
+; CHECK-NEXT:    mvn w8, w0
+; CHECK-NEXT:    tbnz w8, #0, .LBB0_39
 ; CHECK-NEXT:  // %bb.2: // %for.body41.us.preheader
 ; CHECK-NEXT:    ldrb w8, [sp, #368]
 ; CHECK-NEXT:    ldrb w12, [sp, #256]
@@ -273,7 +274,7 @@ define void @f(i1 %var_0, i16 %var_1, i64 %var_2, i8 %var_3, i16 %var_4, i1 %var
 ; CHECK-NEXT:    // Parent Loop BB0_10 Depth=4
 ; CHECK-NEXT:    // => This Inner Loop Header: Depth=5
 ; CHECK-NEXT:    adrp x25, :got:var_32
-; CHECK-NEXT:    ldur w23, [x20, #-12]
+; CHECK-NEXT:    ldurh w23, [x20, #-12]
 ; CHECK-NEXT:    ldr x25, [x25, :got_lo12:var_32]
 ; CHECK-NEXT:    strh w23, [x25]
 ; CHECK-NEXT:    sxtb w23, w26

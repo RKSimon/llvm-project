@@ -56,8 +56,8 @@ define dso_local void @qpAdd(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r6, r4
 ; CHECK-PPC64-NEXT:    bl __addkf3
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -118,8 +118,8 @@ define dso_local void @qpSub(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r6, r4
 ; CHECK-PPC64-NEXT:    bl __subkf3
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -180,8 +180,8 @@ define dso_local void @qpMul(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r6, r4
 ; CHECK-PPC64-NEXT:    bl __mulkf3
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -242,8 +242,8 @@ define dso_local void @qpDiv(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r6, r4
 ; CHECK-PPC64-NEXT:    bl __divkf3
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -275,10 +275,10 @@ define dso_local void @testLdNSt(ptr nocapture readonly %PtrC, ptr nocapture %Pt
 ;
 ; CHECK-PPC64-LABEL: testLdNSt:
 ; CHECK-PPC64:       # %bb.0: # %entry
-; CHECK-PPC64-NEXT:    ld r5, 12(r3)
-; CHECK-PPC64-NEXT:    ld r3, 4(r3)
-; CHECK-PPC64-NEXT:    std r3, 8(r4)
-; CHECK-PPC64-NEXT:    std r5, 16(r4)
+; CHECK-PPC64-NEXT:    ld r5, 4(r3)
+; CHECK-PPC64-NEXT:    ld r3, 12(r3)
+; CHECK-PPC64-NEXT:    std r3, 16(r4)
+; CHECK-PPC64-NEXT:    std r5, 8(r4)
 ; CHECK-PPC64-NEXT:    blr
 entry:
   %add.ptr = getelementptr inbounds i8, ptr %PtrC, i64 4
@@ -333,8 +333,8 @@ define dso_local void @qpSqrt(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl sqrtf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -360,10 +360,10 @@ define dso_local void @qpCpsgn(ptr nocapture readonly %a, ptr nocapture readonly
 ;
 ; CHECK-P8-LABEL: qpCpsgn:
 ; CHECK-P8:       # %bb.0: # %entry
-; CHECK-P8-NEXT:    lxvd2x vs0, 0, r4
-; CHECK-P8-NEXT:    addi r4, r1, -16
-; CHECK-P8-NEXT:    stxvd2x vs0, 0, r4
+; CHECK-P8-NEXT:    lxvd2x vs1, 0, r4
 ; CHECK-P8-NEXT:    lxvd2x vs0, 0, r3
+; CHECK-P8-NEXT:    addi r3, r1, -16
+; CHECK-P8-NEXT:    stxvd2x vs1, 0, r3
 ; CHECK-P8-NEXT:    addi r3, r1, -32
 ; CHECK-P8-NEXT:    stxvd2x vs0, 0, r3
 ; CHECK-P8-NEXT:    lbz r4, -1(r1)
@@ -1240,8 +1240,8 @@ define dso_local void @qp_powi(ptr nocapture readonly %a, ptr nocapture readonly
 ; CHECK-PPC64-NEXT:    mr r4, r6
 ; CHECK-PPC64-NEXT:    bl __powikf2
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -1376,8 +1376,8 @@ define dso_local void @qpCeil(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl ceilf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -1436,8 +1436,8 @@ define dso_local void @qpFloor(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl floorf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -1496,8 +1496,8 @@ define dso_local void @qpTrunc(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl truncf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -1556,8 +1556,8 @@ define dso_local void @qpRound(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl roundf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -1758,8 +1758,8 @@ define dso_local void @qpRint(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl rintf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -1960,8 +1960,8 @@ define dso_local void @qpNearByInt(ptr nocapture readonly %a, ptr nocapture %res
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl nearbyintf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -2032,8 +2032,8 @@ define dso_local void @qpFMA(ptr %a, ptr %b, ptr %c, ptr %res) {
 ; CHECK-PPC64-NEXT:    mr r5, r11
 ; CHECK-PPC64-NEXT:    bl fmaf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)

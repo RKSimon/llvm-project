@@ -5440,8 +5440,6 @@ label2:
 define i1 @brRR_i1_eq(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_eq:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    andi32 a0, a0, 1
-; CHECK-NEXT:    andi32 a1, a1, 1
 ; CHECK-NEXT:    cmpne16 a1, a0
 ; CHECK-NEXT:    bt32 .LBB116_2
 ; CHECK-NEXT:  # %bb.1: # %label1
@@ -5456,9 +5454,6 @@ define i1 @brRR_i1_eq(i1 %x, i1 %y) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a2, 1
-; GENERIC-NEXT:    and16 a0, a2
-; GENERIC-NEXT:    and16 a1, a2
 ; GENERIC-NEXT:    cmpne16 a1, a0
 ; GENERIC-NEXT:    bt16 .LBB116_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
@@ -5481,7 +5476,6 @@ label2:
 define i1 @brRI_i1_eq(i1 %x) {
 ; CHECK-LABEL: brRI_i1_eq:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    andi32 a0, a0, 1
 ; CHECK-NEXT:    btsti16 a0, 0
 ; CHECK-NEXT:    bf32 .LBB117_2
 ; CHECK-NEXT:  # %bb.1: # %label2
@@ -5496,9 +5490,7 @@ define i1 @brRI_i1_eq(i1 %x) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a1, 1
-; GENERIC-NEXT:    and16 a1, a0
-; GENERIC-NEXT:    btsti16 a1, 0
+; GENERIC-NEXT:    btsti16 a0, 0
 ; GENERIC-NEXT:    bf16 .LBB117_2
 ; GENERIC-NEXT:  # %bb.1: # %label2
 ; GENERIC-NEXT:    movi16 a0, 0
@@ -5520,7 +5512,6 @@ label2:
 define i1 @brR0_i1_eq(i1 %x) {
 ; CHECK-LABEL: brR0_i1_eq:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    andi32 a0, a0, 1
 ; CHECK-NEXT:    btsti16 a0, 0
 ; CHECK-NEXT:    bf32 .LBB118_2
 ; CHECK-NEXT:  # %bb.1: # %label2
@@ -5535,9 +5526,7 @@ define i1 @brR0_i1_eq(i1 %x) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a1, 1
-; GENERIC-NEXT:    and16 a1, a0
-; GENERIC-NEXT:    btsti16 a1, 0
+; GENERIC-NEXT:    btsti16 a0, 0
 ; GENERIC-NEXT:    bf16 .LBB118_2
 ; GENERIC-NEXT:  # %bb.1: # %label2
 ; GENERIC-NEXT:    movi16 a0, 0
@@ -5560,10 +5549,9 @@ label2:
 define i1 @brRR_i1_ne(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_ne:
 ; CHECK:       # %bb.0: # %entry
+; CHECK-NEXT:    xor16 a0, a1
 ; CHECK-NEXT:    andi32 a0, a0, 1
-; CHECK-NEXT:    andi32 a1, a1, 1
-; CHECK-NEXT:    cmpne16 a1, a0
-; CHECK-NEXT:    bf32 .LBB119_2
+; CHECK-NEXT:    bez32 a0, .LBB119_2
 ; CHECK-NEXT:  # %bb.1: # %label1
 ; CHECK-NEXT:    movi16 a0, 1
 ; CHECK-NEXT:    rts16
@@ -5576,10 +5564,10 @@ define i1 @brRR_i1_ne(i1 %x, i1 %y) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a2, 1
-; GENERIC-NEXT:    and16 a0, a2
-; GENERIC-NEXT:    and16 a1, a2
-; GENERIC-NEXT:    cmpne16 a1, a0
+; GENERIC-NEXT:    xor16 a0, a1
+; GENERIC-NEXT:    movi16 a1, 1
+; GENERIC-NEXT:    and16 a1, a0
+; GENERIC-NEXT:    cmpnei16 a1, 0
 ; GENERIC-NEXT:    bf16 .LBB119_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
@@ -5678,10 +5666,9 @@ label2:
 define i1 @brRR_i1_ugt(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_ugt:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    andi32 a1, a1, 1
+; CHECK-NEXT:    andn32 a0, a1, a0
 ; CHECK-NEXT:    andi32 a0, a0, 1
-; CHECK-NEXT:    cmphs16 a0, a1
-; CHECK-NEXT:    bt32 .LBB122_2
+; CHECK-NEXT:    bez32 a0, .LBB122_2
 ; CHECK-NEXT:  # %bb.1: # %label1
 ; CHECK-NEXT:    movi16 a0, 1
 ; CHECK-NEXT:    rts16
@@ -5694,11 +5681,11 @@ define i1 @brRR_i1_ugt(i1 %x, i1 %y) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a2, 1
-; GENERIC-NEXT:    and16 a1, a2
-; GENERIC-NEXT:    and16 a0, a2
-; GENERIC-NEXT:    cmphs16 a0, a1
-; GENERIC-NEXT:    bt16 .LBB122_2
+; GENERIC-NEXT:    andn16 a1, a0
+; GENERIC-NEXT:    movi16 a0, 1
+; GENERIC-NEXT:    and16 a0, a1
+; GENERIC-NEXT:    cmpnei16 a0, 0
+; GENERIC-NEXT:    bf16 .LBB122_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
 ; GENERIC-NEXT:    addi16 sp, sp, 4
@@ -5802,10 +5789,10 @@ label2:
 define i1 @brRR_i1_uge(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_uge:
 ; CHECK:       # %bb.0: # %entry
+; CHECK-NEXT:    not16 a0
+; CHECK-NEXT:    or16 a0, a1
 ; CHECK-NEXT:    andi32 a0, a0, 1
-; CHECK-NEXT:    andi32 a1, a1, 1
-; CHECK-NEXT:    cmphs16 a1, a0
-; CHECK-NEXT:    bf32 .LBB125_2
+; CHECK-NEXT:    bez32 a0, .LBB125_2
 ; CHECK-NEXT:  # %bb.1: # %label1
 ; CHECK-NEXT:    movi16 a0, 1
 ; CHECK-NEXT:    rts16
@@ -5815,20 +5802,33 @@ define i1 @brRR_i1_uge(i1 %x, i1 %y) {
 ;
 ; GENERIC-LABEL: brRR_i1_uge:
 ; GENERIC:       # %bb.0: # %entry
-; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a2, 1
-; GENERIC-NEXT:    and16 a0, a2
-; GENERIC-NEXT:    and16 a1, a2
-; GENERIC-NEXT:    cmphs16 a1, a0
+; GENERIC-NEXT:    st16.w l0, (sp, 0) # 4-byte Folded Spill
+; GENERIC-NEXT:    .cfi_offset l0, -4
+; GENERIC-NEXT:    subi16 sp, sp, 4
+; GENERIC-NEXT:    .cfi_def_cfa_offset 8
+; GENERIC-NEXT:    movi16 a2, 255
+; GENERIC-NEXT:    lsli16 a3, a2, 24
+; GENERIC-NEXT:    lsli16 l0, a2, 16
+; GENERIC-NEXT:    or16 l0, a3
+; GENERIC-NEXT:    lsli16 a3, a2, 8
+; GENERIC-NEXT:    or16 a3, l0
+; GENERIC-NEXT:    or16 a3, a2
+; GENERIC-NEXT:    xor16 a3, a0
+; GENERIC-NEXT:    or16 a3, a1
+; GENERIC-NEXT:    movi16 a0, 1
+; GENERIC-NEXT:    and16 a0, a3
+; GENERIC-NEXT:    cmpnei16 a0, 0
 ; GENERIC-NEXT:    bf16 .LBB125_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
-; GENERIC-NEXT:    addi16 sp, sp, 4
-; GENERIC-NEXT:    rts16
+; GENERIC-NEXT:    br32 .LBB125_3
 ; GENERIC-NEXT:  .LBB125_2: # %label2
 ; GENERIC-NEXT:    movi16 a0, 0
+; GENERIC-NEXT:  .LBB125_3: # %label1
+; GENERIC-NEXT:    addi16 sp, sp, 4
+; GENERIC-NEXT:    ld16.w l0, (sp, 0) # 4-byte Folded Reload
 ; GENERIC-NEXT:    addi16 sp, sp, 4
 ; GENERIC-NEXT:    rts16
 ; CHECK-UGTXT:    icmpu32 a0, a1, a0
@@ -5881,10 +5881,9 @@ label2:
 define i1 @brRR_i1_ult(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_ult:
 ; CHECK:       # %bb.0: # %entry
+; CHECK-NEXT:    andn16 a0, a1
 ; CHECK-NEXT:    andi32 a0, a0, 1
-; CHECK-NEXT:    andi32 a1, a1, 1
-; CHECK-NEXT:    cmphs16 a1, a0
-; CHECK-NEXT:    bt32 .LBB127_2
+; CHECK-NEXT:    bez32 a0, .LBB127_2
 ; CHECK-NEXT:  # %bb.1: # %label1
 ; CHECK-NEXT:    movi16 a0, 1
 ; CHECK-NEXT:    rts16
@@ -5897,11 +5896,11 @@ define i1 @brRR_i1_ult(i1 %x, i1 %y) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a2, 1
-; GENERIC-NEXT:    and16 a0, a2
-; GENERIC-NEXT:    and16 a1, a2
-; GENERIC-NEXT:    cmphs16 a1, a0
-; GENERIC-NEXT:    bt16 .LBB127_2
+; GENERIC-NEXT:    andn16 a0, a1
+; GENERIC-NEXT:    movi16 a1, 1
+; GENERIC-NEXT:    and16 a1, a0
+; GENERIC-NEXT:    cmpnei16 a1, 0
+; GENERIC-NEXT:    bf16 .LBB127_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
 ; GENERIC-NEXT:    addi16 sp, sp, 4
@@ -5964,10 +5963,10 @@ label2:
 define i1 @brRR_i1_ule(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_ule:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    andi32 a1, a1, 1
+; CHECK-NEXT:    not16 a1
+; CHECK-NEXT:    or16 a0, a1
 ; CHECK-NEXT:    andi32 a0, a0, 1
-; CHECK-NEXT:    cmphs16 a0, a1
-; CHECK-NEXT:    bf32 .LBB129_2
+; CHECK-NEXT:    bez32 a0, .LBB129_2
 ; CHECK-NEXT:  # %bb.1: # %label1
 ; CHECK-NEXT:    movi16 a0, 1
 ; CHECK-NEXT:    rts16
@@ -5977,20 +5976,33 @@ define i1 @brRR_i1_ule(i1 %x, i1 %y) {
 ;
 ; GENERIC-LABEL: brRR_i1_ule:
 ; GENERIC:       # %bb.0: # %entry
-; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a2, 1
-; GENERIC-NEXT:    and16 a1, a2
-; GENERIC-NEXT:    and16 a0, a2
-; GENERIC-NEXT:    cmphs16 a0, a1
+; GENERIC-NEXT:    st16.w l0, (sp, 0) # 4-byte Folded Spill
+; GENERIC-NEXT:    .cfi_offset l0, -4
+; GENERIC-NEXT:    subi16 sp, sp, 4
+; GENERIC-NEXT:    .cfi_def_cfa_offset 8
+; GENERIC-NEXT:    movi16 a2, 255
+; GENERIC-NEXT:    lsli16 a3, a2, 24
+; GENERIC-NEXT:    lsli16 l0, a2, 16
+; GENERIC-NEXT:    or16 l0, a3
+; GENERIC-NEXT:    lsli16 a3, a2, 8
+; GENERIC-NEXT:    or16 a3, l0
+; GENERIC-NEXT:    or16 a3, a2
+; GENERIC-NEXT:    xor16 a3, a1
+; GENERIC-NEXT:    or16 a3, a0
+; GENERIC-NEXT:    movi16 a0, 1
+; GENERIC-NEXT:    and16 a0, a3
+; GENERIC-NEXT:    cmpnei16 a0, 0
 ; GENERIC-NEXT:    bf16 .LBB129_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
-; GENERIC-NEXT:    addi16 sp, sp, 4
-; GENERIC-NEXT:    rts16
+; GENERIC-NEXT:    br32 .LBB129_3
 ; GENERIC-NEXT:  .LBB129_2: # %label2
 ; GENERIC-NEXT:    movi16 a0, 0
+; GENERIC-NEXT:  .LBB129_3: # %label1
+; GENERIC-NEXT:    addi16 sp, sp, 4
+; GENERIC-NEXT:    ld16.w l0, (sp, 0) # 4-byte Folded Reload
 ; GENERIC-NEXT:    addi16 sp, sp, 4
 ; GENERIC-NEXT:    rts16
 ; CHECK-UGTXT:    icmpu32 a0, a1, a0
@@ -6007,7 +6019,6 @@ label2:
 define i1 @brRI_i1_ule(i1 %x) {
 ; CHECK-LABEL: brRI_i1_ule:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    andi32 a0, a0, 1
 ; CHECK-NEXT:    btsti16 a0, 0
 ; CHECK-NEXT:    bt32 .LBB130_2
 ; CHECK-NEXT:  # %bb.1: # %label1
@@ -6022,9 +6033,7 @@ define i1 @brRI_i1_ule(i1 %x) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a1, 1
-; GENERIC-NEXT:    and16 a1, a0
-; GENERIC-NEXT:    btsti16 a1, 0
+; GENERIC-NEXT:    btsti16 a0, 0
 ; GENERIC-NEXT:    bt16 .LBB130_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
@@ -6048,7 +6057,6 @@ label2:
 define i1 @brR0_i1_ule(i1 %x) {
 ; CHECK-LABEL: brR0_i1_ule:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    andi32 a0, a0, 1
 ; CHECK-NEXT:    btsti16 a0, 0
 ; CHECK-NEXT:    bt32 .LBB131_2
 ; CHECK-NEXT:  # %bb.1: # %label1
@@ -6063,9 +6071,7 @@ define i1 @brR0_i1_ule(i1 %x) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a1, 1
-; GENERIC-NEXT:    and16 a1, a0
-; GENERIC-NEXT:    btsti16 a1, 0
+; GENERIC-NEXT:    btsti16 a0, 0
 ; GENERIC-NEXT:    bt16 .LBB131_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
@@ -6090,10 +6096,9 @@ label2:
 define i1 @brRR_i1_sgt(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_sgt:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    sext32 a1, a1, 0, 0
-; CHECK-NEXT:    sext32 a0, a0, 0, 0
-; CHECK-NEXT:    cmplt16 a0, a1
-; CHECK-NEXT:    bf32 .LBB132_2
+; CHECK-NEXT:    andn16 a0, a1
+; CHECK-NEXT:    andi32 a0, a0, 1
+; CHECK-NEXT:    bez32 a0, .LBB132_2
 ; CHECK-NEXT:  # %bb.1: # %label1
 ; CHECK-NEXT:    movi16 a0, 1
 ; CHECK-NEXT:    rts16
@@ -6106,11 +6111,10 @@ define i1 @brRR_i1_sgt(i1 %x, i1 %y) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    lsli16 a1, a1, 7
-; GENERIC-NEXT:    asri16 a1, a1, 7
-; GENERIC-NEXT:    lsli16 a0, a0, 7
-; GENERIC-NEXT:    asri16 a0, a0, 7
-; GENERIC-NEXT:    cmplt16 a0, a1
+; GENERIC-NEXT:    andn16 a0, a1
+; GENERIC-NEXT:    movi16 a1, 1
+; GENERIC-NEXT:    and16 a1, a0
+; GENERIC-NEXT:    cmpnei16 a1, 0
 ; GENERIC-NEXT:    bf16 .LBB132_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
@@ -6211,10 +6215,10 @@ label2:
 define i1 @brRR_i1_sge(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_sge:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    sext32 a0, a0, 0, 0
-; CHECK-NEXT:    sext32 a1, a1, 0, 0
-; CHECK-NEXT:    cmplt16 a1, a0
-; CHECK-NEXT:    bt32 .LBB135_2
+; CHECK-NEXT:    not16 a1
+; CHECK-NEXT:    or16 a0, a1
+; CHECK-NEXT:    andi32 a0, a0, 1
+; CHECK-NEXT:    bez32 a0, .LBB135_2
 ; CHECK-NEXT:  # %bb.1: # %label1
 ; CHECK-NEXT:    movi16 a0, 1
 ; CHECK-NEXT:    rts16
@@ -6224,21 +6228,33 @@ define i1 @brRR_i1_sge(i1 %x, i1 %y) {
 ;
 ; GENERIC-LABEL: brRR_i1_sge:
 ; GENERIC:       # %bb.0: # %entry
-; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    lsli16 a0, a0, 7
-; GENERIC-NEXT:    asri16 a0, a0, 7
-; GENERIC-NEXT:    lsli16 a1, a1, 7
-; GENERIC-NEXT:    asri16 a1, a1, 7
-; GENERIC-NEXT:    cmplt16 a1, a0
-; GENERIC-NEXT:    bt16 .LBB135_2
+; GENERIC-NEXT:    st16.w l0, (sp, 0) # 4-byte Folded Spill
+; GENERIC-NEXT:    .cfi_offset l0, -4
+; GENERIC-NEXT:    subi16 sp, sp, 4
+; GENERIC-NEXT:    .cfi_def_cfa_offset 8
+; GENERIC-NEXT:    movi16 a2, 255
+; GENERIC-NEXT:    lsli16 a3, a2, 24
+; GENERIC-NEXT:    lsli16 l0, a2, 16
+; GENERIC-NEXT:    or16 l0, a3
+; GENERIC-NEXT:    lsli16 a3, a2, 8
+; GENERIC-NEXT:    or16 a3, l0
+; GENERIC-NEXT:    or16 a3, a2
+; GENERIC-NEXT:    xor16 a3, a1
+; GENERIC-NEXT:    or16 a3, a0
+; GENERIC-NEXT:    movi16 a0, 1
+; GENERIC-NEXT:    and16 a0, a3
+; GENERIC-NEXT:    cmpnei16 a0, 0
+; GENERIC-NEXT:    bf16 .LBB135_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
-; GENERIC-NEXT:    addi16 sp, sp, 4
-; GENERIC-NEXT:    rts16
+; GENERIC-NEXT:    br32 .LBB135_3
 ; GENERIC-NEXT:  .LBB135_2: # %label2
 ; GENERIC-NEXT:    movi16 a0, 0
+; GENERIC-NEXT:  .LBB135_3: # %label1
+; GENERIC-NEXT:    addi16 sp, sp, 4
+; GENERIC-NEXT:    ld16.w l0, (sp, 0) # 4-byte Folded Reload
 ; GENERIC-NEXT:    addi16 sp, sp, 4
 ; GENERIC-NEXT:    rts16
 ; CHECK-UGTXT:    icmpu32 a0, a1, a0
@@ -6255,7 +6271,6 @@ label2:
 define i1 @brRI_i1_sge(i1 %x) {
 ; CHECK-LABEL: brRI_i1_sge:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    andi32 a0, a0, 1
 ; CHECK-NEXT:    btsti16 a0, 0
 ; CHECK-NEXT:    bt32 .LBB136_2
 ; CHECK-NEXT:  # %bb.1: # %label1
@@ -6270,9 +6285,7 @@ define i1 @brRI_i1_sge(i1 %x) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a1, 1
-; GENERIC-NEXT:    and16 a1, a0
-; GENERIC-NEXT:    btsti16 a1, 0
+; GENERIC-NEXT:    btsti16 a0, 0
 ; GENERIC-NEXT:    bt16 .LBB136_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
@@ -6296,7 +6309,6 @@ label2:
 define i1 @brR0_i1_sge(i1 %x) {
 ; CHECK-LABEL: brR0_i1_sge:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    andi32 a0, a0, 1
 ; CHECK-NEXT:    btsti16 a0, 0
 ; CHECK-NEXT:    bt32 .LBB137_2
 ; CHECK-NEXT:  # %bb.1: # %label1
@@ -6311,9 +6323,7 @@ define i1 @brR0_i1_sge(i1 %x) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    movi16 a1, 1
-; GENERIC-NEXT:    and16 a1, a0
-; GENERIC-NEXT:    btsti16 a1, 0
+; GENERIC-NEXT:    btsti16 a0, 0
 ; GENERIC-NEXT:    bt16 .LBB137_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
@@ -6338,10 +6348,9 @@ label2:
 define i1 @brRR_i1_slt(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_slt:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    sext32 a0, a0, 0, 0
-; CHECK-NEXT:    sext32 a1, a1, 0, 0
-; CHECK-NEXT:    cmplt16 a1, a0
-; CHECK-NEXT:    bf32 .LBB138_2
+; CHECK-NEXT:    andn32 a0, a1, a0
+; CHECK-NEXT:    andi32 a0, a0, 1
+; CHECK-NEXT:    bez32 a0, .LBB138_2
 ; CHECK-NEXT:  # %bb.1: # %label1
 ; CHECK-NEXT:    movi16 a0, 1
 ; CHECK-NEXT:    rts16
@@ -6354,11 +6363,10 @@ define i1 @brRR_i1_slt(i1 %x, i1 %y) {
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    lsli16 a0, a0, 7
-; GENERIC-NEXT:    asri16 a0, a0, 7
-; GENERIC-NEXT:    lsli16 a1, a1, 7
-; GENERIC-NEXT:    asri16 a1, a1, 7
-; GENERIC-NEXT:    cmplt16 a1, a0
+; GENERIC-NEXT:    andn16 a1, a0
+; GENERIC-NEXT:    movi16 a0, 1
+; GENERIC-NEXT:    and16 a0, a1
+; GENERIC-NEXT:    cmpnei16 a0, 0
 ; GENERIC-NEXT:    bf16 .LBB138_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
@@ -6463,10 +6471,10 @@ label2:
 define i1 @brRR_i1_sle(i1 %x, i1 %y) {
 ; CHECK-LABEL: brRR_i1_sle:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    sext32 a1, a1, 0, 0
-; CHECK-NEXT:    sext32 a0, a0, 0, 0
-; CHECK-NEXT:    cmplt16 a0, a1
-; CHECK-NEXT:    bt32 .LBB141_2
+; CHECK-NEXT:    not16 a0
+; CHECK-NEXT:    or16 a0, a1
+; CHECK-NEXT:    andi32 a0, a0, 1
+; CHECK-NEXT:    bez32 a0, .LBB141_2
 ; CHECK-NEXT:  # %bb.1: # %label1
 ; CHECK-NEXT:    movi16 a0, 1
 ; CHECK-NEXT:    rts16
@@ -6476,21 +6484,33 @@ define i1 @brRR_i1_sle(i1 %x, i1 %y) {
 ;
 ; GENERIC-LABEL: brRR_i1_sle:
 ; GENERIC:       # %bb.0: # %entry
-; GENERIC-NEXT:    .cfi_def_cfa_offset 0
 ; GENERIC-NEXT:    subi16 sp, sp, 4
 ; GENERIC-NEXT:    .cfi_def_cfa_offset 4
-; GENERIC-NEXT:    lsli16 a1, a1, 7
-; GENERIC-NEXT:    asri16 a1, a1, 7
-; GENERIC-NEXT:    lsli16 a0, a0, 7
-; GENERIC-NEXT:    asri16 a0, a0, 7
-; GENERIC-NEXT:    cmplt16 a0, a1
-; GENERIC-NEXT:    bt16 .LBB141_2
+; GENERIC-NEXT:    st16.w l0, (sp, 0) # 4-byte Folded Spill
+; GENERIC-NEXT:    .cfi_offset l0, -4
+; GENERIC-NEXT:    subi16 sp, sp, 4
+; GENERIC-NEXT:    .cfi_def_cfa_offset 8
+; GENERIC-NEXT:    movi16 a2, 255
+; GENERIC-NEXT:    lsli16 a3, a2, 24
+; GENERIC-NEXT:    lsli16 l0, a2, 16
+; GENERIC-NEXT:    or16 l0, a3
+; GENERIC-NEXT:    lsli16 a3, a2, 8
+; GENERIC-NEXT:    or16 a3, l0
+; GENERIC-NEXT:    or16 a3, a2
+; GENERIC-NEXT:    xor16 a3, a0
+; GENERIC-NEXT:    or16 a3, a1
+; GENERIC-NEXT:    movi16 a0, 1
+; GENERIC-NEXT:    and16 a0, a3
+; GENERIC-NEXT:    cmpnei16 a0, 0
+; GENERIC-NEXT:    bf16 .LBB141_2
 ; GENERIC-NEXT:  # %bb.1: # %label1
 ; GENERIC-NEXT:    movi16 a0, 1
-; GENERIC-NEXT:    addi16 sp, sp, 4
-; GENERIC-NEXT:    rts16
+; GENERIC-NEXT:    br32 .LBB141_3
 ; GENERIC-NEXT:  .LBB141_2: # %label2
 ; GENERIC-NEXT:    movi16 a0, 0
+; GENERIC-NEXT:  .LBB141_3: # %label1
+; GENERIC-NEXT:    addi16 sp, sp, 4
+; GENERIC-NEXT:    ld16.w l0, (sp, 0) # 4-byte Folded Reload
 ; GENERIC-NEXT:    addi16 sp, sp, 4
 ; GENERIC-NEXT:    rts16
 ; CHECK-UGTXT:    icmpu32 a0, a1, a0

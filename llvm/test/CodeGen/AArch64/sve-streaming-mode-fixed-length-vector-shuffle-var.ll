@@ -191,27 +191,26 @@ define <4 x i32> @shuffle_v4i32(<4 x i32> %v, <4 x i32> %mask) {
 ;
 ; NONEON-NOSVE-LABEL: shuffle_v4i32:
 ; NONEON-NOSVE:       // %bb.0:
-; NONEON-NOSVE-NEXT:    stp q1, q0, [sp, #-48]!
+; NONEON-NOSVE-NEXT:    sub sp, sp, #48
 ; NONEON-NOSVE-NEXT:    .cfi_def_cfa_offset 48
-; NONEON-NOSVE-NEXT:    ldr w8, [sp, #12]
-; NONEON-NOSVE-NEXT:    add x9, sp, #16
-; NONEON-NOSVE-NEXT:    bfi x9, x8, #2, #2
-; NONEON-NOSVE-NEXT:    ldr w8, [x9]
-; NONEON-NOSVE-NEXT:    add x9, sp, #16
+; NONEON-NOSVE-NEXT:    stp q1, q0, [sp]
+; NONEON-NOSVE-NEXT:    add x8, sp, #16
+; NONEON-NOSVE-NEXT:    add x12, sp, #16
+; NONEON-NOSVE-NEXT:    ldp w10, w9, [sp, #8]
+; NONEON-NOSVE-NEXT:    bfi x8, x9, #2, #2
+; NONEON-NOSVE-NEXT:    bfi x12, x10, #2, #2
+; NONEON-NOSVE-NEXT:    add x10, sp, #16
+; NONEON-NOSVE-NEXT:    ldp w9, w11, [sp]
+; NONEON-NOSVE-NEXT:    ldr w8, [x8]
 ; NONEON-NOSVE-NEXT:    str w8, [sp, #44]
-; NONEON-NOSVE-NEXT:    ldr w8, [sp, #8]
-; NONEON-NOSVE-NEXT:    bfi x9, x8, #2, #2
-; NONEON-NOSVE-NEXT:    ldr w8, [x9]
-; NONEON-NOSVE-NEXT:    add x9, sp, #16
+; NONEON-NOSVE-NEXT:    bfi x10, x11, #2, #2
+; NONEON-NOSVE-NEXT:    ldr w8, [x12]
 ; NONEON-NOSVE-NEXT:    str w8, [sp, #40]
-; NONEON-NOSVE-NEXT:    ldr w8, [sp, #4]
-; NONEON-NOSVE-NEXT:    bfi x9, x8, #2, #2
-; NONEON-NOSVE-NEXT:    ldr w8, [x9]
-; NONEON-NOSVE-NEXT:    add x9, sp, #16
-; NONEON-NOSVE-NEXT:    str w8, [sp, #36]
-; NONEON-NOSVE-NEXT:    ldr w8, [sp]
-; NONEON-NOSVE-NEXT:    bfi x9, x8, #2, #2
-; NONEON-NOSVE-NEXT:    ldr w8, [x9]
+; NONEON-NOSVE-NEXT:    add x8, sp, #16
+; NONEON-NOSVE-NEXT:    ldr w10, [x10]
+; NONEON-NOSVE-NEXT:    bfi x8, x9, #2, #2
+; NONEON-NOSVE-NEXT:    str w10, [sp, #36]
+; NONEON-NOSVE-NEXT:    ldr w8, [x8]
 ; NONEON-NOSVE-NEXT:    str w8, [sp, #32]
 ; NONEON-NOSVE-NEXT:    ldr q0, [sp, #32]
 ; NONEON-NOSVE-NEXT:    add sp, sp, #48

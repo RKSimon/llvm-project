@@ -129,7 +129,10 @@ define i32 @frexp_inf_clamp_exp_f32(float %x) {
 ; GFX6-NEXT:    s_mov_b32 s4, 0x7f800000
 ; GFX6-NEXT:    v_frexp_exp_i32_f32_e32 v1, v0
 ; GFX6-NEXT:    v_cmp_lt_f32_e64 vcc, |v0|, s4
-; GFX6-NEXT:    v_cndmask_b32_e32 v0, 0, v1, vcc
+; GFX6-NEXT:    s_movk_i32 s4, 0x204
+; GFX6-NEXT:    v_cndmask_b32_e32 v1, 0, v1, vcc
+; GFX6-NEXT:    v_cmp_class_f32_e64 s[4:5], v0, s4
+; GFX6-NEXT:    v_cndmask_b32_e64 v0, v1, 0, s[4:5]
 ; GFX6-NEXT:    s_setpc_b64 s[30:31]
   %frexp = call { float, i32 } @llvm.frexp.f32.i32(float %x)
   %exp = extractvalue { float, i32 } %frexp, 1

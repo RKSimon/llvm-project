@@ -82,9 +82,10 @@ define i128 @var_shift_i128(i128 %x, i128 %y, i128 %z) {
 ; CHECK-NEXT:    lg %r1, 8(%r5)
 ; CHECK-NEXT:    lg %r0, 0(%r4)
 ; CHECK-NEXT:    lg %r14, 8(%r3)
-; CHECK-NEXT:    tmll %r1, 64
+; CHECK-NEXT:    risbg %r5, %r1, 63, 191, 58
+; CHECK-NEXT:    chi %r5, 0
 ; CHECK-NEXT:    lgr %r13, %r0
-; CHECK-NEXT:    jne .LBB4_2
+; CHECK-NEXT:    jlh .LBB4_2
 ; CHECK-NEXT:  # %bb.1:
 ; CHECK-NEXT:    lgr %r13, %r14
 ; CHECK-NEXT:  .LBB4_2:

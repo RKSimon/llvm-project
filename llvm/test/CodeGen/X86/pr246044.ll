@@ -16,10 +16,12 @@ define i8 @PR246044(<3 x i8> %x) {
 ; SSE2-NEXT:    orl %ecx, %eax
 ; SSE2-NEXT:    movd %eax, %xmm0
 ; SSE2-NEXT:    pxor {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm0
-; SSE2-NEXT:    movd %xmm0, %eax
+; SSE2-NEXT:    movdqa %xmm0, %xmm1
+; SSE2-NEXT:    psrld $16, %xmm1
+; SSE2-NEXT:    pand {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm1
+; SSE2-NEXT:    paddb %xmm0, %xmm1
+; SSE2-NEXT:    movd %xmm1, %eax
 ; SSE2-NEXT:    movl %eax, %ecx
-; SSE2-NEXT:    shrl $16, %ecx
-; SSE2-NEXT:    addb %al, %cl
 ; SSE2-NEXT:    shrl $8, %eax
 ; SSE2-NEXT:    addb %cl, %al
 ; SSE2-NEXT:    movzbl %al, %eax
@@ -56,8 +58,7 @@ define i8 @PR246044(<3 x i8> %x) {
 ; AVX2-NEXT:    vpinsrb $1, %esi, %xmm0, %xmm0
 ; AVX2-NEXT:    vpinsrb $2, %edx, %xmm0, %xmm0
 ; AVX2-NEXT:    vpxor {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm0, %xmm0
-; AVX2-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX2-NEXT:    vmovd %eax, %xmm1
+; AVX2-NEXT:    vpshufb {{.*#+}} xmm1 = xmm0[2],zero,zero,zero,xmm0[u,u,u,u,u,u,u,u,u,u,u,u]
 ; AVX2-NEXT:    vpaddb %xmm1, %xmm0, %xmm1
 ; AVX2-NEXT:    vpextrb $1, %xmm0, %eax
 ; AVX2-NEXT:    vmovd %xmm1, %ecx
@@ -76,8 +77,7 @@ define i8 @PR246044(<3 x i8> %x) {
 ; AVX512-NEXT:    vpinsrb $1, %esi, %xmm0, %xmm0
 ; AVX512-NEXT:    vpinsrb $2, %edx, %xmm0, %xmm0
 ; AVX512-NEXT:    vpxord {{\.?LCPI[0-9]+_[0-9]+}}(%rip){1to4}, %xmm0, %xmm0
-; AVX512-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX512-NEXT:    vmovd %eax, %xmm1
+; AVX512-NEXT:    vpshufb {{.*#+}} xmm1 = xmm0[2],zero,zero,zero,xmm0[u,u,u,u,u,u,u,u,u,u,u,u]
 ; AVX512-NEXT:    vpaddb %xmm1, %xmm0, %xmm1
 ; AVX512-NEXT:    vmovd %xmm1, %eax
 ; AVX512-NEXT:    vpextrb $1, %xmm0, %ecx

@@ -81,8 +81,8 @@ define void @qpFmadd(ptr nocapture readonly %a, ptr nocapture %b,
 ; CHECK-PPC64-NEXT:    mr r6, r28
 ; CHECK-PPC64-NEXT:    bl __addkf3
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 128(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    ld r29, 120(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    ld r28, 112(r1) # 8-byte Folded Reload
@@ -176,8 +176,8 @@ define void @qpFmadd_02(ptr nocapture readonly %a,
 ; CHECK-PPC64-NEXT:    mr r4, r28
 ; CHECK-PPC64-NEXT:    bl __addkf3
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 128(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    ld r29, 120(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    ld r28, 112(r1) # 8-byte Folded Reload
@@ -265,8 +265,8 @@ define void @qpFmadd_03(ptr nocapture readonly %a,
 ; CHECK-PPC64-NEXT:    ld r6, 8(r29)
 ; CHECK-PPC64-NEXT:    bl __addkf3
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 128(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    ld r29, 120(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 144
@@ -564,8 +564,8 @@ define void @qpFmsub(ptr nocapture readonly %a,
 ; CHECK-PPC64-NEXT:    mr r4, r28
 ; CHECK-PPC64-NEXT:    bl __subkf3
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 128(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    ld r29, 120(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    ld r28, 112(r1) # 8-byte Folded Reload
@@ -653,8 +653,8 @@ define void @qpFmsub_02(ptr nocapture readonly %a,
 ; CHECK-PPC64-NEXT:    ld r6, 8(r29)
 ; CHECK-PPC64-NEXT:    bl __subkf3
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 128(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    ld r29, 120(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 144

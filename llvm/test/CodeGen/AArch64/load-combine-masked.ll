@@ -126,9 +126,12 @@ define i32 @load_4_bytes_last_masked(ptr %p) {
 ;
 ; BE-LABEL: load_4_bytes_last_masked:
 ; BE:       // %bb.0:
-; BE-NEXT:    ldr w8, [x0]
+; BE-NEXT:    ldrh w8, [x0]
+; BE-NEXT:    ldrb w9, [x0, #2]
+; BE-NEXT:    ldrb w10, [x0, #3]
 ; BE-NEXT:    rev w8, w8
-; BE-NEXT:    and w0, w8, #0x3fffffff
+; BE-NEXT:    extr w0, w9, w8, #16
+; BE-NEXT:    bfi w0, w10, #24, #6
 ; BE-NEXT:    ret
   %p1 = getelementptr i8, ptr %p, i64 1
   %p2 = getelementptr i8, ptr %p, i64 2
@@ -188,9 +191,12 @@ define i32 @load_4_bytes_nested_shl_masked(ptr %p) {
 ;
 ; BE-LABEL: load_4_bytes_nested_shl_masked:
 ; BE:       // %bb.0:
-; BE-NEXT:    ldr w8, [x0]
+; BE-NEXT:    ldrh w8, [x0, #2]
+; BE-NEXT:    ldrh w9, [x0]
 ; BE-NEXT:    rev w8, w8
-; BE-NEXT:    and w0, w8, #0xfffffff
+; BE-NEXT:    rev w9, w9
+; BE-NEXT:    ubfx w8, w8, #16, #12
+; BE-NEXT:    extr w0, w8, w9, #16
 ; BE-NEXT:    ret
   %p1 = getelementptr i8, ptr %p, i64 1
   %p2 = getelementptr i8, ptr %p, i64 2
@@ -225,9 +231,12 @@ define i32 @load_4_bytes_bswap_nested_shl_masked(ptr %p) {
 ;
 ; BE-LABEL: load_4_bytes_bswap_nested_shl_masked:
 ; BE:       // %bb.0:
-; BE-NEXT:    ldr w8, [x0]
-; BE-NEXT:    rev w8, w8
-; BE-NEXT:    and w0, w8, #0xffffff0f
+; BE-NEXT:    ldrh w8, [x0]
+; BE-NEXT:    ldrh w9, [x0, #2]
+; BE-NEXT:    and w8, w8, #0xfff
+; BE-NEXT:    rev16 w9, w9
+; BE-NEXT:    rev16 w8, w8
+; BE-NEXT:    orr w0, w8, w9, lsl #16
 ; BE-NEXT:    ret
   %p1 = getelementptr i8, ptr %p, i64 1
   %p2 = getelementptr i8, ptr %p, i64 2

@@ -40,13 +40,13 @@ define void @call_array(ptr %p, ptr %q) {
 ; CHECK-NEXT:    .cfi_def_cfa_register %fp
 ; CHECK-NEXT:    .cfi_window_save
 ; CHECK-NEXT:    .cfi_register %o7, %i7
-; CHECK-NEXT:    ldd [%i0+8], %i2
+; CHECK-NEXT:    ldd [%i1+8], %i2
 ; CHECK-NEXT:    ldd [%i1], %i4
-; CHECK-NEXT:    ldd [%i1+8], %g2
+; CHECK-NEXT:    ldd [%i0+8], %g2
 ; CHECK-NEXT:    ldd [%i0], %i0
-; CHECK-NEXT:    std %i2, [%fp+-8]
+; CHECK-NEXT:    std %i2, [%fp+-24]
 ; CHECK-NEXT:    std %i4, [%fp+-32]
-; CHECK-NEXT:    std %g2, [%fp+-24]
+; CHECK-NEXT:    std %g2, [%fp+-8]
 ; CHECK-NEXT:    std %i0, [%fp+-16]
 ; CHECK-NEXT:    add %fp, -16, %o0
 ; CHECK-NEXT:    call take_array

@@ -65,28 +65,28 @@ define i256 @udiv256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    tbnz w16, #0, .LBB0_5
 ; CHECK-NEXT:  // %bb.1: // %udiv-bb1
 ; CHECK-NEXT:    sub sp, sp, #208
-; CHECK-NEXT:    mov w8, #255 // =0xff
 ; CHECK-NEXT:    movi v0.2d, #0000000000000000
-; CHECK-NEXT:    stp x3, x27, [sp, #120] // 8-byte Folded Spill
+; CHECK-NEXT:    mov w8, #255 // =0xff
+; CHECK-NEXT:    add x9, sp, #64
 ; CHECK-NEXT:    sub x11, x8, x15
-; CHECK-NEXT:    add x8, sp, #64
+; CHECK-NEXT:    add x8, x9, #32
+; CHECK-NEXT:    stp x3, x27, [sp, #120] // 8-byte Folded Spill
+; CHECK-NEXT:    and x9, x11, #0xc0
 ; CHECK-NEXT:    stp x26, x25, [sp, #144] // 16-byte Folded Spill
-; CHECK-NEXT:    ubfx x9, x11, #6, #2
-; CHECK-NEXT:    add x8, x8, #32
-; CHECK-NEXT:    stp x24, x23, [sp, #160] // 16-byte Folded Spill
-; CHECK-NEXT:    stp x22, x21, [sp, #176] // 16-byte Folded Spill
 ; CHECK-NEXT:    and x18, x11, #0x3f
-; CHECK-NEXT:    sub x16, x8, x9, lsl #3
-; CHECK-NEXT:    stp x20, x19, [sp, #192] // 16-byte Folded Spill
+; CHECK-NEXT:    sub x16, x8, x9, lsr #3
+; CHECK-NEXT:    stp x24, x23, [sp, #160] // 16-byte Folded Spill
 ; CHECK-NEXT:    adds x8, x15, #1
-; CHECK-NEXT:    stp x0, x1, [sp, #96]
+; CHECK-NEXT:    stp x22, x21, [sp, #176] // 16-byte Folded Spill
 ; CHECK-NEXT:    adcs x9, x14, xzr
-; CHECK-NEXT:    mvn w19, w11
-; CHECK-NEXT:    str x2, [sp, #112]
-; CHECK-NEXT:    adcs x10, x13, xzr
 ; CHECK-NEXT:    eor x18, x18, #0x3f
-; CHECK-NEXT:    stp q0, q0, [sp, #64]
+; CHECK-NEXT:    stp x20, x19, [sp, #192] // 16-byte Folded Spill
+; CHECK-NEXT:    adcs x10, x13, xzr
+; CHECK-NEXT:    mvn w19, w11
+; CHECK-NEXT:    stp x0, x1, [sp, #96]
 ; CHECK-NEXT:    adcs x12, x12, xzr
+; CHECK-NEXT:    stp q0, q0, [sp, #64]
+; CHECK-NEXT:    str x2, [sp, #112]
 ; CHECK-NEXT:    ldp x15, x17, [x16, #8]
 ; CHECK-NEXT:    ldr x14, [x16, #24]
 ; CHECK-NEXT:    ldr x13, [x16]
@@ -107,43 +107,43 @@ define i256 @udiv256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    orr x13, x21, x18
 ; CHECK-NEXT:    tbnz w19, #0, .LBB0_4
 ; CHECK-NEXT:  // %bb.2: // %udiv-preheader
-; CHECK-NEXT:    ubfx x20, x8, #6, #2
 ; CHECK-NEXT:    stp x0, x1, [sp]
-; CHECK-NEXT:    mov x0, sp
+; CHECK-NEXT:    and x0, x8, #0xc0
+; CHECK-NEXT:    mov x20, sp
+; CHECK-NEXT:    add x0, x20, x0, lsr #3
 ; CHECK-NEXT:    stp q0, q0, [sp, #32]
-; CHECK-NEXT:    mov x18, xzr
-; CHECK-NEXT:    mov x19, xzr
-; CHECK-NEXT:    add x0, x0, x20, lsl #3
+; CHECK-NEXT:    mvn w20, w8
 ; CHECK-NEXT:    stp x2, x3, [sp, #16]
 ; CHECK-NEXT:    and x3, x8, #0x3f
-; CHECK-NEXT:    mvn w20, w8
-; CHECK-NEXT:    eor x3, x3, #0x3f
-; CHECK-NEXT:    mov x17, xzr
+; CHECK-NEXT:    mov x18, xzr
 ; CHECK-NEXT:    ldp x1, x2, [x0, #16]
-; CHECK-NEXT:    ldp x24, x21, [x0]
+; CHECK-NEXT:    eor x3, x3, #0x3f
+; CHECK-NEXT:    ldp x24, x22, [x0]
 ; CHECK-NEXT:    subs x0, x4, #1
-; CHECK-NEXT:    lsl x22, x2, #1
+; CHECK-NEXT:    mov x19, xzr
+; CHECK-NEXT:    mov x17, xzr
+; CHECK-NEXT:    lsl x21, x2, #1
 ; CHECK-NEXT:    lsl x23, x1, #1
 ; CHECK-NEXT:    lsr x25, x1, x8
-; CHECK-NEXT:    lsl x1, x21, #1
-; CHECK-NEXT:    lsr x26, x21, x8
+; CHECK-NEXT:    lsl x1, x22, #1
+; CHECK-NEXT:    lsr x22, x22, x8
 ; CHECK-NEXT:    lsr x24, x24, x8
-; CHECK-NEXT:    lsl x22, x22, x3
-; CHECK-NEXT:    lsl x23, x23, x20
-; CHECK-NEXT:    lsr x21, x2, x8
+; CHECK-NEXT:    lsl x21, x21, x3
+; CHECK-NEXT:    lsl x26, x23, x20
+; CHECK-NEXT:    lsr x23, x2, x8
 ; CHECK-NEXT:    lsl x3, x1, x3
 ; CHECK-NEXT:    sbcs x1, x5, xzr
 ; CHECK-NEXT:    sbcs x2, x6, xzr
-; CHECK-NEXT:    orr x20, x22, x25
-; CHECK-NEXT:    orr x23, x26, x23
-; CHECK-NEXT:    orr x22, x3, x24
+; CHECK-NEXT:    orr x20, x21, x25
+; CHECK-NEXT:    orr x22, x22, x26
+; CHECK-NEXT:    orr x21, x3, x24
 ; CHECK-NEXT:    sbc x3, x7, xzr
 ; CHECK-NEXT:  .LBB0_3: // %udiv-do-while
 ; CHECK-NEXT:    // =>This Inner Loop Header: Depth=1
-; CHECK-NEXT:    extr x24, x22, x15, #63
-; CHECK-NEXT:    extr x25, x23, x22, #63
-; CHECK-NEXT:    extr x26, x20, x23, #63
-; CHECK-NEXT:    extr x21, x21, x20, #63
+; CHECK-NEXT:    extr x24, x21, x15, #63
+; CHECK-NEXT:    extr x25, x22, x21, #63
+; CHECK-NEXT:    extr x26, x20, x22, #63
+; CHECK-NEXT:    extr x23, x23, x20, #63
 ; CHECK-NEXT:    extr x15, x15, x14, #63
 ; CHECK-NEXT:    extr x14, x14, x13, #63
 ; CHECK-NEXT:    cmp x0, x24
@@ -152,16 +152,16 @@ define i256 @udiv256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    orr x15, x17, x15
 ; CHECK-NEXT:    sbcs xzr, x2, x26
 ; CHECK-NEXT:    mov x17, xzr
-; CHECK-NEXT:    sbc x20, x3, x21
+; CHECK-NEXT:    sbc x20, x3, x23
 ; CHECK-NEXT:    asr x27, x20, #63
 ; CHECK-NEXT:    and x20, x27, x4
-; CHECK-NEXT:    subs x22, x24, x20
+; CHECK-NEXT:    subs x21, x24, x20
 ; CHECK-NEXT:    and x20, x27, x5
 ; CHECK-NEXT:    and x24, x27, x7
-; CHECK-NEXT:    sbcs x23, x25, x20
+; CHECK-NEXT:    sbcs x22, x25, x20
 ; CHECK-NEXT:    and x20, x27, x6
 ; CHECK-NEXT:    sbcs x20, x26, x20
-; CHECK-NEXT:    sbc x21, x21, x24
+; CHECK-NEXT:    sbc x23, x23, x24
 ; CHECK-NEXT:    subs x8, x8, #1
 ; CHECK-NEXT:    extr x24, x13, x11, #63
 ; CHECK-NEXT:    sbcs x9, x9, xzr
@@ -205,23 +205,23 @@ define i256 @sdiv256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    eor x8, x0, x12
 ; CHECK-NEXT:    eor x9, x1, x12
 ; CHECK-NEXT:    eor x10, x4, x17
-; CHECK-NEXT:    subs x13, x8, x12
+; CHECK-NEXT:    subs x14, x8, x12
 ; CHECK-NEXT:    eor x8, x2, x12
 ; CHECK-NEXT:    eor x11, x5, x17
-; CHECK-NEXT:    sbcs x14, x9, x12
+; CHECK-NEXT:    sbcs x13, x9, x12
 ; CHECK-NEXT:    eor x9, x3, x12
-; CHECK-NEXT:    clz x18, x13
+; CHECK-NEXT:    clz x18, x14
 ; CHECK-NEXT:    sbcs x15, x8, x12
-; CHECK-NEXT:    clz x0, x14
+; CHECK-NEXT:    clz x0, x13
 ; CHECK-NEXT:    add x18, x18, #64
 ; CHECK-NEXT:    sbc x16, x9, x12
 ; CHECK-NEXT:    subs x8, x10, x17
 ; CHECK-NEXT:    eor x10, x6, x17
 ; CHECK-NEXT:    sbcs x9, x11, x17
 ; CHECK-NEXT:    eor x11, x7, x17
-; CHECK-NEXT:    orr x1, x13, x15
+; CHECK-NEXT:    orr x1, x14, x15
 ; CHECK-NEXT:    sbcs x10, x10, x17
-; CHECK-NEXT:    orr x4, x14, x16
+; CHECK-NEXT:    orr x4, x13, x16
 ; CHECK-NEXT:    clz x5, x8
 ; CHECK-NEXT:    sbc x11, x11, x17
 ; CHECK-NEXT:    orr x2, x8, x10
@@ -250,7 +250,7 @@ define i256 @sdiv256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    csel x1, x1, x2, ne
 ; CHECK-NEXT:    cmp x16, #0
 ; CHECK-NEXT:    csel x2, x5, x3, ne
-; CHECK-NEXT:    cmp x14, #0
+; CHECK-NEXT:    cmp x13, #0
 ; CHECK-NEXT:    orr x3, x15, x16
 ; CHECK-NEXT:    csel x18, x0, x18, ne
 ; CHECK-NEXT:    cmp x3, #0
@@ -269,8 +269,8 @@ define i256 @sdiv256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    cmp w5, #0
 ; CHECK-NEXT:    csel x17, xzr, x16, ne
 ; CHECK-NEXT:    csel x3, xzr, x15, ne
-; CHECK-NEXT:    csel x7, xzr, x14, ne
-; CHECK-NEXT:    csel x4, xzr, x13, ne
+; CHECK-NEXT:    csel x7, xzr, x13, ne
+; CHECK-NEXT:    csel x4, xzr, x14, ne
 ; CHECK-NEXT:    tbnz w5, #0, .LBB1_6
 ; CHECK-NEXT:  // %bb.1: // %_udiv-special-cases
 ; CHECK-NEXT:    eor x5, x2, #0xff
@@ -280,41 +280,41 @@ define i256 @sdiv256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    cbz x5, .LBB1_6
 ; CHECK-NEXT:  // %bb.2: // %udiv-bb1
 ; CHECK-NEXT:    sub sp, sp, #208
-; CHECK-NEXT:    mov w17, #255 // =0xff
 ; CHECK-NEXT:    movi v0.2d, #0000000000000000
+; CHECK-NEXT:    mov w17, #255 // =0xff
+; CHECK-NEXT:    add x3, sp, #64
+; CHECK-NEXT:    sub x4, x17, x2
+; CHECK-NEXT:    add x17, x3, #32
 ; CHECK-NEXT:    stp x28, x27, [sp, #128] // 16-byte Folded Spill
-; CHECK-NEXT:    sub x3, x17, x2
-; CHECK-NEXT:    add x17, sp, #64
+; CHECK-NEXT:    and x3, x4, #0xc0
 ; CHECK-NEXT:    stp x26, x25, [sp, #144] // 16-byte Folded Spill
-; CHECK-NEXT:    ubfx x4, x3, #6, #2
-; CHECK-NEXT:    add x17, x17, #32
+; CHECK-NEXT:    sub x3, x17, x3, lsr #3
 ; CHECK-NEXT:    stp x24, x23, [sp, #160] // 16-byte Folded Spill
-; CHECK-NEXT:    stp x22, x21, [sp, #176] // 16-byte Folded Spill
-; CHECK-NEXT:    sub x4, x17, x4, lsl #3
-; CHECK-NEXT:    stp x20, x19, [sp, #192] // 16-byte Folded Spill
 ; CHECK-NEXT:    adds x17, x2, #1
-; CHECK-NEXT:    stp x13, x14, [sp, #96]
-; CHECK-NEXT:    and x19, x3, #0x3f
+; CHECK-NEXT:    stp x22, x21, [sp, #176] // 16-byte Folded Spill
 ; CHECK-NEXT:    adcs x18, x18, xzr
-; CHECK-NEXT:    stp x15, x16, [sp, #112]
-; CHECK-NEXT:    mvn w20, w3
+; CHECK-NEXT:    stp x20, x19, [sp, #192] // 16-byte Folded Spill
+; CHECK-NEXT:    and x19, x4, #0x3f
+; CHECK-NEXT:    mvn w20, w4
+; CHECK-NEXT:    stp x14, x13, [sp, #96]
 ; CHECK-NEXT:    eor x19, x19, #0x3f
-; CHECK-NEXT:    stp q0, q0, [sp, #64]
 ; CHECK-NEXT:    adcs x0, x0, xzr
-; CHECK-NEXT:    ldp x5, x7, [x4, #8]
-; CHECK-NEXT:    ldr x6, [x4, #24]
-; CHECK-NEXT:    ldr x4, [x4]
-; CHECK-NEXT:    lsl x6, x6, x3
+; CHECK-NEXT:    stp q0, q0, [sp, #64]
+; CHECK-NEXT:    stp x15, x16, [sp, #112]
+; CHECK-NEXT:    ldp x5, x7, [x3, #8]
+; CHECK-NEXT:    ldr x6, [x3, #24]
+; CHECK-NEXT:    ldr x3, [x3]
+; CHECK-NEXT:    lsl x6, x6, x4
 ; CHECK-NEXT:    lsr x2, x5, #1
 ; CHECK-NEXT:    lsr x21, x7, #1
-; CHECK-NEXT:    lsr x22, x4, #1
-; CHECK-NEXT:    lsl x7, x7, x3
-; CHECK-NEXT:    lsl x23, x5, x3
+; CHECK-NEXT:    lsr x22, x3, #1
+; CHECK-NEXT:    lsl x7, x7, x4
+; CHECK-NEXT:    lsl x23, x5, x4
 ; CHECK-NEXT:    lsr x20, x2, x20
 ; CHECK-NEXT:    lsr x21, x21, x19
 ; CHECK-NEXT:    lsr x19, x22, x19
 ; CHECK-NEXT:    adcs x2, x1, xzr
-; CHECK-NEXT:    lsl x1, x4, x3
+; CHECK-NEXT:    lsl x1, x3, x4
 ; CHECK-NEXT:    cset w22, hs
 ; CHECK-NEXT:    orr x5, x6, x21
 ; CHECK-NEXT:    orr x4, x7, x20
@@ -322,43 +322,43 @@ define i256 @sdiv256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    mov x6, xzr
 ; CHECK-NEXT:    tbnz w22, #0, .LBB1_5
 ; CHECK-NEXT:  // %bb.3: // %udiv-preheader
-; CHECK-NEXT:    ubfx x21, x17, #6, #2
-; CHECK-NEXT:    stp x13, x14, [sp]
-; CHECK-NEXT:    mov x13, sp
+; CHECK-NEXT:    stp x14, x13, [sp]
+; CHECK-NEXT:    and x14, x17, #0xc0
+; CHECK-NEXT:    mov x21, sp
+; CHECK-NEXT:    add x13, x21, x14, lsr #3
 ; CHECK-NEXT:    stp q0, q0, [sp, #32]
-; CHECK-NEXT:    mov x19, xzr
-; CHECK-NEXT:    mov x20, xzr
-; CHECK-NEXT:    add x13, x13, x21, lsl #3
+; CHECK-NEXT:    mvn w21, w17
 ; CHECK-NEXT:    stp x15, x16, [sp, #16]
 ; CHECK-NEXT:    and x16, x17, #0x3f
-; CHECK-NEXT:    mvn w21, w17
-; CHECK-NEXT:    eor x16, x16, #0x3f
-; CHECK-NEXT:    mov x7, xzr
+; CHECK-NEXT:    mov x19, xzr
 ; CHECK-NEXT:    ldp x14, x15, [x13, #16]
-; CHECK-NEXT:    ldp x25, x22, [x13]
+; CHECK-NEXT:    eor x16, x16, #0x3f
+; CHECK-NEXT:    ldp x25, x23, [x13]
 ; CHECK-NEXT:    subs x13, x8, #1
-; CHECK-NEXT:    lsl x23, x15, #1
+; CHECK-NEXT:    mov x20, xzr
+; CHECK-NEXT:    mov x7, xzr
+; CHECK-NEXT:    lsl x22, x15, #1
 ; CHECK-NEXT:    lsl x24, x14, #1
 ; CHECK-NEXT:    lsr x26, x14, x17
-; CHECK-NEXT:    lsl x14, x22, #1
-; CHECK-NEXT:    lsr x27, x22, x17
+; CHECK-NEXT:    lsl x14, x23, #1
+; CHECK-NEXT:    lsr x23, x23, x17
 ; CHECK-NEXT:    lsr x25, x25, x17
-; CHECK-NEXT:    lsl x23, x23, x16
-; CHECK-NEXT:    lsl x24, x24, x21
-; CHECK-NEXT:    lsr x22, x15, x17
+; CHECK-NEXT:    lsl x22, x22, x16
+; CHECK-NEXT:    lsl x27, x24, x21
+; CHECK-NEXT:    lsr x24, x15, x17
 ; CHECK-NEXT:    lsl x16, x14, x16
 ; CHECK-NEXT:    sbcs x14, x9, xzr
 ; CHECK-NEXT:    sbcs x15, x10, xzr
-; CHECK-NEXT:    orr x21, x23, x26
-; CHECK-NEXT:    orr x24, x27, x24
-; CHECK-NEXT:    orr x23, x16, x25
+; CHECK-NEXT:    orr x21, x22, x26
+; CHECK-NEXT:    orr x23, x23, x27
+; CHECK-NEXT:    orr x22, x16, x25
 ; CHECK-NEXT:    sbc x16, x11, xzr
 ; CHECK-NEXT:  .LBB1_4: // %udiv-do-while
 ; CHECK-NEXT:    // =>This Inner Loop Header: Depth=1
-; CHECK-NEXT:    extr x25, x23, x5, #63
-; CHECK-NEXT:    extr x26, x24, x23, #63
-; CHECK-NEXT:    extr x27, x21, x24, #63
-; CHECK-NEXT:    extr x22, x22, x21, #63
+; CHECK-NEXT:    extr x25, x22, x5, #63
+; CHECK-NEXT:    extr x26, x23, x22, #63
+; CHECK-NEXT:    extr x27, x21, x23, #63
+; CHECK-NEXT:    extr x24, x24, x21, #63
 ; CHECK-NEXT:    extr x5, x5, x4, #63
 ; CHECK-NEXT:    extr x4, x4, x3, #63
 ; CHECK-NEXT:    cmp x13, x25
@@ -367,16 +367,16 @@ define i256 @sdiv256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    orr x5, x7, x5
 ; CHECK-NEXT:    sbcs xzr, x15, x27
 ; CHECK-NEXT:    mov x7, xzr
-; CHECK-NEXT:    sbc x21, x16, x22
+; CHECK-NEXT:    sbc x21, x16, x24
 ; CHECK-NEXT:    asr x28, x21, #63
 ; CHECK-NEXT:    and x21, x28, x8
-; CHECK-NEXT:    subs x23, x25, x21
+; CHECK-NEXT:    subs x22, x25, x21
 ; CHECK-NEXT:    and x21, x28, x9
 ; CHECK-NEXT:    and x25, x28, x11
-; CHECK-NEXT:    sbcs x24, x26, x21
+; CHECK-NEXT:    sbcs x23, x26, x21
 ; CHECK-NEXT:    and x21, x28, x10
 ; CHECK-NEXT:    sbcs x21, x27, x21
-; CHECK-NEXT:    sbc x22, x22, x25
+; CHECK-NEXT:    sbc x24, x24, x25
 ; CHECK-NEXT:    subs x17, x17, #1
 ; CHECK-NEXT:    extr x25, x3, x1, #63
 ; CHECK-NEXT:    sbcs x18, x18, xzr
@@ -487,80 +487,80 @@ define i256 @urem256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    csinc w15, w15, wzr, ne
 ; CHECK-NEXT:    tbnz w15, #0, .LBB2_5
 ; CHECK-NEXT:  // %bb.1: // %udiv-bb1
-; CHECK-NEXT:    mov w12, #255 // =0xff
 ; CHECK-NEXT:    movi v0.2d, #0000000000000000
+; CHECK-NEXT:    mov w12, #255 // =0xff
+; CHECK-NEXT:    add x13, sp, #80
+; CHECK-NEXT:    sub x14, x12, x8
+; CHECK-NEXT:    add x12, x13, #32
 ; CHECK-NEXT:    stp x0, x1, [sp, #112]
-; CHECK-NEXT:    sub x13, x12, x8
-; CHECK-NEXT:    add x12, sp, #80
+; CHECK-NEXT:    and x13, x14, #0xc0
 ; CHECK-NEXT:    stp x2, x3, [sp, #128]
-; CHECK-NEXT:    ubfx x14, x13, #6, #2
-; CHECK-NEXT:    add x12, x12, #32
-; CHECK-NEXT:    mvn w20, w13
+; CHECK-NEXT:    mvn w20, w14
+; CHECK-NEXT:    sub x12, x12, x13, lsr #3
 ; CHECK-NEXT:    adds x8, x8, #1
-; CHECK-NEXT:    and x18, x13, #0x3f
-; CHECK-NEXT:    sub x12, x12, x14, lsl #3
+; CHECK-NEXT:    and x18, x14, #0x3f
 ; CHECK-NEXT:    stp q0, q0, [sp, #80]
 ; CHECK-NEXT:    adcs x9, x9, xzr
 ; CHECK-NEXT:    eor x18, x18, #0x3f
-; CHECK-NEXT:    adcs x10, x10, xzr
-; CHECK-NEXT:    ldp x14, x16, [x12, #8]
+; CHECK-NEXT:    ldp x13, x16, [x12, #8]
 ; CHECK-NEXT:    ldr x15, [x12, #24]
 ; CHECK-NEXT:    ldr x17, [x12]
-; CHECK-NEXT:    lsl x15, x15, x13
-; CHECK-NEXT:    lsr x12, x14, #1
+; CHECK-NEXT:    adcs x10, x10, xzr
+; CHECK-NEXT:    lsl x15, x15, x14
+; CHECK-NEXT:    lsr x12, x13, #1
 ; CHECK-NEXT:    lsr x19, x16, #1
-; CHECK-NEXT:    lsl x16, x16, x13
-; CHECK-NEXT:    lsl x21, x14, x13
-; CHECK-NEXT:    lsr x22, x12, x20
+; CHECK-NEXT:    lsl x16, x16, x14
+; CHECK-NEXT:    lsl x13, x13, x14
+; CHECK-NEXT:    lsr x21, x12, x20
 ; CHECK-NEXT:    lsr x20, x17, #1
 ; CHECK-NEXT:    lsr x19, x19, x18
 ; CHECK-NEXT:    adcs x12, x11, xzr
-; CHECK-NEXT:    lsl x11, x17, x13
+; CHECK-NEXT:    lsl x11, x17, x14
 ; CHECK-NEXT:    lsr x18, x20, x18
 ; CHECK-NEXT:    cset w20, hs
 ; CHECK-NEXT:    orr x15, x15, x19
-; CHECK-NEXT:    orr x14, x16, x22
+; CHECK-NEXT:    orr x14, x16, x21
 ; CHECK-NEXT:    mov x16, xzr
-; CHECK-NEXT:    orr x13, x21, x18
+; CHECK-NEXT:    orr x13, x13, x18
 ; CHECK-NEXT:    tbnz w20, #0, .LBB2_4
 ; CHECK-NEXT:  // %bb.2: // %udiv-preheader
-; CHECK-NEXT:    ubfx x21, x8, #6, #2
-; CHECK-NEXT:    add x20, sp, #16
 ; CHECK-NEXT:    stp x0, x1, [sp, #16]
+; CHECK-NEXT:    and x0, x8, #0xc0
+; CHECK-NEXT:    add x20, sp, #16
+; CHECK-NEXT:    add x0, x20, x0, lsr #3
 ; CHECK-NEXT:    stp q0, q0, [sp, #48]
-; CHECK-NEXT:    mvn w23, w8
-; CHECK-NEXT:    mov x18, xzr
-; CHECK-NEXT:    add x0, x20, x21, lsl #3
+; CHECK-NEXT:    and x22, x8, #0x3f
 ; CHECK-NEXT:    stp x2, x3, [sp, #32]
-; CHECK-NEXT:    and x21, x8, #0x3f
-; CHECK-NEXT:    eor x21, x21, #0x3f
+; CHECK-NEXT:    mvn w23, w8
+; CHECK-NEXT:    eor x22, x22, #0x3f
+; CHECK-NEXT:    ldp x21, x20, [x0, #16]
+; CHECK-NEXT:    mov x18, xzr
+; CHECK-NEXT:    ldp x27, x25, [x0]
+; CHECK-NEXT:    subs x0, x4, #1
 ; CHECK-NEXT:    mov x19, xzr
 ; CHECK-NEXT:    mov x17, xzr
-; CHECK-NEXT:    ldp x20, x22, [x0, #16]
-; CHECK-NEXT:    ldp x27, x24, [x0]
-; CHECK-NEXT:    subs x0, x4, #1
-; CHECK-NEXT:    lsl x25, x22, #1
-; CHECK-NEXT:    lsl x26, x20, #1
-; CHECK-NEXT:    lsr x20, x20, x8
-; CHECK-NEXT:    lsr x28, x24, x8
-; CHECK-NEXT:    lsl x24, x24, #1
-; CHECK-NEXT:    lsl x29, x25, x21
+; CHECK-NEXT:    lsl x24, x20, #1
+; CHECK-NEXT:    lsl x26, x21, #1
+; CHECK-NEXT:    lsr x28, x21, x8
+; CHECK-NEXT:    lsl x21, x25, #1
+; CHECK-NEXT:    lsr x25, x25, x8
+; CHECK-NEXT:    lsr x29, x27, x8
+; CHECK-NEXT:    lsl x24, x24, x22
 ; CHECK-NEXT:    lsl x23, x26, x23
-; CHECK-NEXT:    lsr x26, x27, x8
-; CHECK-NEXT:    lsl x30, x24, x21
+; CHECK-NEXT:    lsr x27, x20, x8
+; CHECK-NEXT:    lsl x30, x21, x22
 ; CHECK-NEXT:    sbcs x21, x5, xzr
-; CHECK-NEXT:    lsr x25, x22, x8
 ; CHECK-NEXT:    sbcs x22, x6, xzr
-; CHECK-NEXT:    orr x24, x29, x20
-; CHECK-NEXT:    orr x27, x28, x23
-; CHECK-NEXT:    orr x26, x30, x26
+; CHECK-NEXT:    orr x24, x24, x28
+; CHECK-NEXT:    orr x26, x25, x23
+; CHECK-NEXT:    orr x25, x30, x29
 ; CHECK-NEXT:    sbc x23, x7, xzr
 ; CHECK-NEXT:  .LBB2_3: // %udiv-do-while
 ; CHECK-NEXT:    // =>This Inner Loop Header: Depth=1
-; CHECK-NEXT:    extr x28, x26, x15, #63
-; CHECK-NEXT:    extr x29, x27, x26, #63
-; CHECK-NEXT:    extr x30, x24, x27, #63
-; CHECK-NEXT:    extr x25, x25, x24, #63
+; CHECK-NEXT:    extr x28, x25, x15, #63
+; CHECK-NEXT:    extr x29, x26, x25, #63
+; CHECK-NEXT:    extr x30, x24, x26, #63
+; CHECK-NEXT:    extr x27, x27, x24, #63
 ; CHECK-NEXT:    extr x15, x15, x14, #63
 ; CHECK-NEXT:    extr x14, x14, x13, #63
 ; CHECK-NEXT:    cmp x0, x28
@@ -569,16 +569,16 @@ define i256 @urem256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    orr x15, x17, x15
 ; CHECK-NEXT:    sbcs xzr, x22, x30
 ; CHECK-NEXT:    mov x17, xzr
-; CHECK-NEXT:    sbc x24, x23, x25
+; CHECK-NEXT:    sbc x24, x23, x27
 ; CHECK-NEXT:    asr x20, x24, #63
 ; CHECK-NEXT:    and x24, x20, x4
-; CHECK-NEXT:    subs x26, x28, x24
+; CHECK-NEXT:    subs x25, x28, x24
 ; CHECK-NEXT:    and x24, x20, x5
 ; CHECK-NEXT:    and x28, x20, x7
-; CHECK-NEXT:    sbcs x27, x29, x24
+; CHECK-NEXT:    sbcs x26, x29, x24
 ; CHECK-NEXT:    and x24, x20, x6
 ; CHECK-NEXT:    sbcs x24, x30, x24
-; CHECK-NEXT:    sbc x25, x25, x28
+; CHECK-NEXT:    sbc x27, x27, x28
 ; CHECK-NEXT:    subs x8, x8, #1
 ; CHECK-NEXT:    extr x28, x13, x11, #63
 ; CHECK-NEXT:    sbcs x9, x9, xzr
@@ -732,25 +732,25 @@ define i256 @srem256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    orr x5, x5, x6
 ; CHECK-NEXT:    cbz x5, .LBB3_6
 ; CHECK-NEXT:  // %bb.2: // %udiv-bb1
-; CHECK-NEXT:    mov w9, #255 // =0xff
 ; CHECK-NEXT:    movi v0.2d, #0000000000000000
+; CHECK-NEXT:    mov w9, #255 // =0xff
 ; CHECK-NEXT:    add x10, sp, #80
 ; CHECK-NEXT:    sub x9, x9, x17
 ; CHECK-NEXT:    add x10, x10, #32
 ; CHECK-NEXT:    stp x22, x23, [sp, #112]
-; CHECK-NEXT:    ubfx x2, x9, #6, #2
+; CHECK-NEXT:    and x2, x9, #0xc0
 ; CHECK-NEXT:    stp x11, x12, [sp, #128]
 ; CHECK-NEXT:    adds x17, x17, #1
+; CHECK-NEXT:    sub x10, x10, x2, lsr #3
 ; CHECK-NEXT:    and x6, x9, #0x3f
 ; CHECK-NEXT:    adcs x18, x18, xzr
-; CHECK-NEXT:    mvn w7, w9
-; CHECK-NEXT:    sub x10, x10, x2, lsl #3
 ; CHECK-NEXT:    stp q0, q0, [sp, #80]
+; CHECK-NEXT:    mvn w7, w9
 ; CHECK-NEXT:    eor x6, x6, #0x3f
-; CHECK-NEXT:    adcs x0, x0, xzr
 ; CHECK-NEXT:    ldp x3, x5, [x10, #8]
 ; CHECK-NEXT:    ldr x4, [x10, #24]
 ; CHECK-NEXT:    ldr x10, [x10]
+; CHECK-NEXT:    adcs x0, x0, xzr
 ; CHECK-NEXT:    stp x23, x22, [sp] // 16-byte Folded Spill
 ; CHECK-NEXT:    lsl x4, x4, x9
 ; CHECK-NEXT:    lsr x2, x3, #1
@@ -770,43 +770,43 @@ define i256 @srem256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    mov x6, xzr
 ; CHECK-NEXT:    tbnz w20, #0, .LBB3_5
 ; CHECK-NEXT:  // %bb.3: // %udiv-preheader
-; CHECK-NEXT:    ubfx x9, x17, #6, #2
+; CHECK-NEXT:    and x9, x17, #0xc0
 ; CHECK-NEXT:    add x10, sp, #16
 ; CHECK-NEXT:    stp q0, q0, [sp, #48]
+; CHECK-NEXT:    add x9, x10, x9, lsr #3
 ; CHECK-NEXT:    stp x22, x23, [sp, #16]
-; CHECK-NEXT:    and x21, x17, #0x3f
-; CHECK-NEXT:    mvn w22, w17
-; CHECK-NEXT:    add x9, x10, x9, lsl #3
+; CHECK-NEXT:    and x22, x17, #0x3f
 ; CHECK-NEXT:    stp x11, x12, [sp, #32]
-; CHECK-NEXT:    eor x24, x21, #0x3f
+; CHECK-NEXT:    mvn w23, w17
+; CHECK-NEXT:    eor x22, x22, #0x3f
+; CHECK-NEXT:    ldp x21, x10, [x9, #16]
 ; CHECK-NEXT:    mov x19, xzr
+; CHECK-NEXT:    ldp x9, x25, [x9]
 ; CHECK-NEXT:    mov x20, xzr
 ; CHECK-NEXT:    mov x7, xzr
-; CHECK-NEXT:    ldp x10, x23, [x9, #16]
-; CHECK-NEXT:    ldp x9, x21, [x9]
-; CHECK-NEXT:    lsl x25, x23, #1
-; CHECK-NEXT:    lsl x26, x10, #1
-; CHECK-NEXT:    lsr x10, x10, x17
-; CHECK-NEXT:    lsl x28, x21, #1
+; CHECK-NEXT:    lsl x24, x10, #1
+; CHECK-NEXT:    lsl x26, x21, #1
 ; CHECK-NEXT:    lsr x27, x21, x17
+; CHECK-NEXT:    lsl x28, x25, #1
 ; CHECK-NEXT:    subs x21, x13, #1
-; CHECK-NEXT:    lsl x25, x25, x24
-; CHECK-NEXT:    lsl x29, x26, x22
+; CHECK-NEXT:    lsr x29, x25, x17
+; CHECK-NEXT:    lsl x24, x24, x22
+; CHECK-NEXT:    lsl x26, x26, x23
 ; CHECK-NEXT:    lsr x9, x9, x17
-; CHECK-NEXT:    lsl x24, x28, x24
+; CHECK-NEXT:    lsl x30, x28, x22
 ; CHECK-NEXT:    sbcs x22, x14, xzr
-; CHECK-NEXT:    lsr x26, x23, x17
+; CHECK-NEXT:    lsr x28, x10, x17
 ; CHECK-NEXT:    sbcs x23, x15, xzr
-; CHECK-NEXT:    orr x25, x25, x10
-; CHECK-NEXT:    orr x28, x27, x29
-; CHECK-NEXT:    orr x27, x24, x9
+; CHECK-NEXT:    orr x25, x24, x27
+; CHECK-NEXT:    orr x27, x29, x26
+; CHECK-NEXT:    orr x26, x30, x9
 ; CHECK-NEXT:    sbc x24, x16, xzr
 ; CHECK-NEXT:  .LBB3_4: // %udiv-do-while
 ; CHECK-NEXT:    // =>This Inner Loop Header: Depth=1
-; CHECK-NEXT:    extr x29, x27, x5, #63
-; CHECK-NEXT:    extr x30, x28, x27, #63
-; CHECK-NEXT:    extr x9, x25, x28, #63
-; CHECK-NEXT:    extr x26, x26, x25, #63
+; CHECK-NEXT:    extr x29, x26, x5, #63
+; CHECK-NEXT:    extr x30, x27, x26, #63
+; CHECK-NEXT:    extr x9, x25, x27, #63
+; CHECK-NEXT:    extr x28, x28, x25, #63
 ; CHECK-NEXT:    extr x5, x5, x4, #63
 ; CHECK-NEXT:    extr x4, x4, x3, #63
 ; CHECK-NEXT:    cmp x21, x29
@@ -816,16 +816,16 @@ define i256 @srem256(i256 %a, i256 %b) nounwind {
 ; CHECK-NEXT:    sbcs xzr, x23, x9
 ; CHECK-NEXT:    mov x20, xzr
 ; CHECK-NEXT:    mov x7, xzr
-; CHECK-NEXT:    sbc x25, x24, x26
+; CHECK-NEXT:    sbc x25, x24, x28
 ; CHECK-NEXT:    asr x10, x25, #63
 ; CHECK-NEXT:    and x25, x10, x13
-; CHECK-NEXT:    subs x27, x29, x25
+; CHECK-NEXT:    subs x26, x29, x25
 ; CHECK-NEXT:    and x25, x10, x14
-; CHECK-NEXT:    sbcs x28, x30, x25
+; CHECK-NEXT:    sbcs x27, x30, x25
 ; CHECK-NEXT:    and x25, x10, x15
 ; CHECK-NEXT:    sbcs x25, x9, x25
 ; CHECK-NEXT:    and x9, x10, x16
-; CHECK-NEXT:    sbc x26, x26, x9
+; CHECK-NEXT:    sbc x28, x28, x9
 ; CHECK-NEXT:    subs x17, x17, #1
 ; CHECK-NEXT:    extr x9, x3, x1, #63
 ; CHECK-NEXT:    sbcs x18, x18, xzr
@@ -919,22 +919,22 @@ define i256 @sdiv256_const(i256 %a) nounwind {
 ; CHECK-NEXT:    mov w17, #255 // =0xff
 ; CHECK-NEXT:    eor x9, x0, x8
 ; CHECK-NEXT:    eor x10, x1, x8
-; CHECK-NEXT:    subs x12, x9, x8
+; CHECK-NEXT:    subs x14, x9, x8
 ; CHECK-NEXT:    eor x9, x2, x8
-; CHECK-NEXT:    sbcs x13, x10, x8
+; CHECK-NEXT:    sbcs x12, x10, x8
 ; CHECK-NEXT:    eor x10, x3, x8
-; CHECK-NEXT:    sbcs x14, x9, x8
-; CHECK-NEXT:    clz x9, x12
-; CHECK-NEXT:    clz x11, x13
+; CHECK-NEXT:    sbcs x13, x9, x8
+; CHECK-NEXT:    clz x9, x14
+; CHECK-NEXT:    clz x11, x12
 ; CHECK-NEXT:    sbcs x15, x10, x8
-; CHECK-NEXT:    clz x10, x14
+; CHECK-NEXT:    clz x10, x13
 ; CHECK-NEXT:    add x9, x9, #64
 ; CHECK-NEXT:    add x10, x10, #64
 ; CHECK-NEXT:    clz x16, x15
-; CHECK-NEXT:    orr x18, x13, x15
+; CHECK-NEXT:    orr x18, x12, x15
 ; CHECK-NEXT:    csel x10, x16, x10, ne
-; CHECK-NEXT:    cmp x13, #0
-; CHECK-NEXT:    orr x16, x14, x15
+; CHECK-NEXT:    cmp x12, #0
+; CHECK-NEXT:    orr x16, x13, x15
 ; CHECK-NEXT:    csel x9, x11, x9, ne
 ; CHECK-NEXT:    cmp x16, #0
 ; CHECK-NEXT:    mov w11, #253 // =0xfd
@@ -945,16 +945,16 @@ define i256 @sdiv256_const(i256 %a) nounwind {
 ; CHECK-NEXT:    ngcs x11, xzr
 ; CHECK-NEXT:    ngc x16, xzr
 ; CHECK-NEXT:    cmp x17, x9
-; CHECK-NEXT:    orr x17, x12, x14
+; CHECK-NEXT:    orr x17, x14, x13
 ; CHECK-NEXT:    ngcs xzr, x10
 ; CHECK-NEXT:    orr x17, x17, x18
 ; CHECK-NEXT:    ngcs xzr, x11
 ; CHECK-NEXT:    ngcs xzr, x16
 ; CHECK-NEXT:    ccmp x17, #0, #4, hs
 ; CHECK-NEXT:    csel x17, xzr, x15, eq
-; CHECK-NEXT:    csel x18, xzr, x14, eq
-; CHECK-NEXT:    csel x3, xzr, x13, eq
-; CHECK-NEXT:    csel x0, xzr, x12, eq
+; CHECK-NEXT:    csel x18, xzr, x13, eq
+; CHECK-NEXT:    csel x3, xzr, x12, eq
+; CHECK-NEXT:    csel x0, xzr, x14, eq
 ; CHECK-NEXT:    b.eq .LBB5_6
 ; CHECK-NEXT:  // %bb.1: // %_udiv-special-cases
 ; CHECK-NEXT:    eor x1, x9, #0xff
@@ -964,78 +964,78 @@ define i256 @sdiv256_const(i256 %a) nounwind {
 ; CHECK-NEXT:    cbz x1, .LBB5_6
 ; CHECK-NEXT:  // %bb.2: // %udiv-bb1
 ; CHECK-NEXT:    sub sp, sp, #192
-; CHECK-NEXT:    mov w17, #255 // =0xff
 ; CHECK-NEXT:    movi v0.2d, #0000000000000000
+; CHECK-NEXT:    mov w17, #255 // =0xff
+; CHECK-NEXT:    add x18, sp, #64
+; CHECK-NEXT:    sub x0, x17, x9
+; CHECK-NEXT:    add x17, x18, #32
 ; CHECK-NEXT:    stp x15, x25, [sp, #120] // 8-byte Folded Spill
-; CHECK-NEXT:    sub x18, x17, x9
-; CHECK-NEXT:    add x17, sp, #64
+; CHECK-NEXT:    and x18, x0, #0xc0
 ; CHECK-NEXT:    stp x24, x23, [sp, #144] // 16-byte Folded Spill
-; CHECK-NEXT:    ubfx x0, x18, #6, #2
-; CHECK-NEXT:    add x17, x17, #32
-; CHECK-NEXT:    stp x22, x21, [sp, #160] // 16-byte Folded Spill
-; CHECK-NEXT:    stp x20, x19, [sp, #176] // 16-byte Folded Spill
 ; CHECK-NEXT:    adds x9, x9, #1
-; CHECK-NEXT:    and x4, x18, #0x3f
-; CHECK-NEXT:    sub x17, x17, x0, lsl #3
-; CHECK-NEXT:    stp x12, x13, [sp, #96]
+; CHECK-NEXT:    sub x17, x17, x18, lsr #3
+; CHECK-NEXT:    stp x22, x21, [sp, #160] // 16-byte Folded Spill
+; CHECK-NEXT:    and x4, x0, #0x3f
+; CHECK-NEXT:    stp x20, x19, [sp, #176] // 16-byte Folded Spill
 ; CHECK-NEXT:    adcs x10, x10, xzr
-; CHECK-NEXT:    str x14, [sp, #112]
-; CHECK-NEXT:    mvn w5, w18
+; CHECK-NEXT:    mvn w5, w0
+; CHECK-NEXT:    stp x14, x12, [sp, #96]
 ; CHECK-NEXT:    eor x4, x4, #0x3f
-; CHECK-NEXT:    stp q0, q0, [sp, #64]
 ; CHECK-NEXT:    adcs x11, x11, xzr
-; CHECK-NEXT:    ldp x0, x2, [x17, #8]
+; CHECK-NEXT:    stp q0, q0, [sp, #64]
+; CHECK-NEXT:    str x13, [sp, #112]
+; CHECK-NEXT:    ldp x18, x2, [x17, #8]
 ; CHECK-NEXT:    ldr x3, [x17]
 ; CHECK-NEXT:    ldr x1, [x17, #24]
 ; CHECK-NEXT:    lsr x7, x3, #1
-; CHECK-NEXT:    lsr x17, x0, #1
+; CHECK-NEXT:    lsr x17, x18, #1
 ; CHECK-NEXT:    lsr x6, x2, #1
-; CHECK-NEXT:    lsl x1, x1, x18
-; CHECK-NEXT:    lsl x2, x2, x18
-; CHECK-NEXT:    lsl x19, x0, x18
+; CHECK-NEXT:    lsl x1, x1, x0
+; CHECK-NEXT:    lsl x2, x2, x0
+; CHECK-NEXT:    lsl x18, x18, x0
 ; CHECK-NEXT:    lsr x5, x17, x5
 ; CHECK-NEXT:    lsr x6, x6, x4
 ; CHECK-NEXT:    lsr x4, x7, x4
 ; CHECK-NEXT:    adcs x17, x16, xzr
-; CHECK-NEXT:    lsl x16, x3, x18
+; CHECK-NEXT:    lsl x16, x3, x0
 ; CHECK-NEXT:    cset w7, hs
 ; CHECK-NEXT:    orr x1, x1, x6
 ; CHECK-NEXT:    orr x0, x2, x5
-; CHECK-NEXT:    orr x18, x19, x4
+; CHECK-NEXT:    orr x18, x18, x4
 ; CHECK-NEXT:    mov x2, xzr
 ; CHECK-NEXT:    tbnz w7, #0, .LBB5_5
 ; CHECK-NEXT:  // %bb.3: // %udiv-preheader
-; CHECK-NEXT:    ubfx x6, x9, #6, #2
-; CHECK-NEXT:    stp x12, x13, [sp]
-; CHECK-NEXT:    mov x12, sp
+; CHECK-NEXT:    stp x14, x12, [sp]
+; CHECK-NEXT:    and x14, x9, #0xc0
+; CHECK-NEXT:    mov x6, sp
+; CHECK-NEXT:    add x14, x6, x14, lsr #3
 ; CHECK-NEXT:    stp q0, q0, [sp, #32]
-; CHECK-NEXT:    mvn w7, w9
-; CHECK-NEXT:    mov x4, xzr
-; CHECK-NEXT:    add x13, x12, x6, lsl #3
-; CHECK-NEXT:    stp x14, x15, [sp, #16]
 ; CHECK-NEXT:    mov w12, #7 // =0x7
+; CHECK-NEXT:    stp x13, x15, [sp, #16]
 ; CHECK-NEXT:    and x6, x9, #0x3f
+; CHECK-NEXT:    mvn w21, w9
+; CHECK-NEXT:    ldp x13, x15, [x14, #16]
+; CHECK-NEXT:    eor x6, x6, #0x3f
+; CHECK-NEXT:    ldp x14, x19, [x14]
+; CHECK-NEXT:    mov x4, xzr
 ; CHECK-NEXT:    mov x5, xzr
 ; CHECK-NEXT:    mov x3, xzr
-; CHECK-NEXT:    ldp x14, x15, [x13, #16]
-; CHECK-NEXT:    eor x6, x6, #0x3f
-; CHECK-NEXT:    ldp x21, x19, [x13]
-; CHECK-NEXT:    lsl x13, x14, #1
-; CHECK-NEXT:    lsl x20, x15, #1
-; CHECK-NEXT:    lsr x22, x14, x9
-; CHECK-NEXT:    lsl x14, x19, #1
-; CHECK-NEXT:    lsr x24, x19, x9
-; CHECK-NEXT:    lsr x21, x21, x9
-; CHECK-NEXT:    lsl x23, x13, x7
+; CHECK-NEXT:    lsr x20, x13, x9
+; CHECK-NEXT:    lsl x13, x13, #1
+; CHECK-NEXT:    lsl x7, x15, #1
+; CHECK-NEXT:    lsl x22, x19, #1
+; CHECK-NEXT:    lsr x23, x19, x9
+; CHECK-NEXT:    lsr x24, x14, x9
+; CHECK-NEXT:    lsl x21, x13, x21
 ; CHECK-NEXT:    subs x13, x12, #1
-; CHECK-NEXT:    lsl x20, x20, x6
-; CHECK-NEXT:    lsl x6, x14, x6
+; CHECK-NEXT:    lsl x7, x7, x6
+; CHECK-NEXT:    lsl x6, x22, x6
 ; CHECK-NEXT:    ngcs x14, xzr
 ; CHECK-NEXT:    lsr x19, x15, x9
 ; CHECK-NEXT:    ngcs x15, xzr
-; CHECK-NEXT:    orr x7, x20, x22
-; CHECK-NEXT:    orr x20, x24, x23
-; CHECK-NEXT:    orr x21, x6, x21
+; CHECK-NEXT:    orr x7, x7, x20
+; CHECK-NEXT:    orr x20, x23, x21
+; CHECK-NEXT:    orr x21, x6, x24
 ; CHECK-NEXT:    ngc x6, xzr
 ; CHECK-NEXT:  .LBB5_4: // %udiv-do-while
 ; CHECK-NEXT:    // =>This Inner Loop Header: Depth=1

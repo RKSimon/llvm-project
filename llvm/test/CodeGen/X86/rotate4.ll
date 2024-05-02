@@ -240,10 +240,10 @@ define void @rotate_left_m64(ptr%pa, i64 %b) nounwind {
 ; X86-NEXT:    movl %ebp, %esi
 ; X86-NEXT:    xorl %ebp, %ebp
 ; X86-NEXT:  .LBB6_4:
-; X86-NEXT:    orl %esi, %edx
 ; X86-NEXT:    orl %ebp, %edi
-; X86-NEXT:    movl %edx, (%eax)
+; X86-NEXT:    orl %esi, %edx
 ; X86-NEXT:    movl %edi, 4(%eax)
+; X86-NEXT:    movl %edx, (%eax)
 ; X86-NEXT:    popl %esi
 ; X86-NEXT:    popl %edi
 ; X86-NEXT:    popl %ebx
@@ -298,10 +298,10 @@ define void @rotate_right_m64(ptr%pa, i64 %b) nounwind {
 ; X86-NEXT:    movl %ebp, %esi
 ; X86-NEXT:    xorl %ebp, %ebp
 ; X86-NEXT:  .LBB7_4:
-; X86-NEXT:    orl %ebp, %edi
 ; X86-NEXT:    orl %esi, %edx
-; X86-NEXT:    movl %edi, (%eax)
+; X86-NEXT:    orl %ebp, %edi
 ; X86-NEXT:    movl %edx, 4(%eax)
+; X86-NEXT:    movl %edi, (%eax)
 ; X86-NEXT:    popl %esi
 ; X86-NEXT:    popl %edi
 ; X86-NEXT:    popl %ebx

@@ -154,9 +154,9 @@ define {i32, <8 x float>} @test_tcgen05_ld_spcompress_min_32x32b_x16_noabs(ptr a
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_min_32x32b_x16_noabs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x16.min.sp::2:4.f32.b2 {%r2}, {%r3, %r4, %r5, %r6, %r7, %r8, %r9, %r10}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+48], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+32], {%r3, %r4, %r5, %r6};
 ; CHECK-NEXT:    st.param::func.b32 [func_retval0], %r2;
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+48], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    ret;
   %res = call {i32, <8 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.i32.v8f32(ptr addrspace(6) %taddr, i32 0, i1 0)
   ret {i32, <8 x float>} %res
@@ -172,9 +172,9 @@ define {i32, <8 x float>} @test_tcgen05_ld_spcompress_min_32x32b_x16_abs(ptr add
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_min_32x32b_x16_abs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x16.min.sp::2:4.abs.f32.b2 {%r2}, {%r3, %r4, %r5, %r6, %r7, %r8, %r9, %r10}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+48], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+32], {%r3, %r4, %r5, %r6};
 ; CHECK-NEXT:    st.param::func.b32 [func_retval0], %r2;
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+48], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    ret;
   %res = call {i32, <8 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.i32.v8f32(ptr addrspace(6) %taddr, i32 0, i1 1)
   ret {i32, <8 x float>} %res
@@ -190,9 +190,9 @@ define {i32, <8 x float>} @test_tcgen05_ld_spcompress_max_32x32b_x16_noabs(ptr a
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_max_32x32b_x16_noabs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x16.max.sp::2:4.f32.b2 {%r2}, {%r3, %r4, %r5, %r6, %r7, %r8, %r9, %r10}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+48], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+32], {%r3, %r4, %r5, %r6};
 ; CHECK-NEXT:    st.param::func.b32 [func_retval0], %r2;
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+48], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    ret;
   %res = call {i32, <8 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.i32.v8f32(ptr addrspace(6) %taddr, i32 1, i1 0)
   ret {i32, <8 x float>} %res
@@ -208,9 +208,9 @@ define {i32, <8 x float>} @test_tcgen05_ld_spcompress_max_32x32b_x16_abs(ptr add
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_max_32x32b_x16_abs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x16.max.sp::2:4.abs.f32.b2 {%r2}, {%r3, %r4, %r5, %r6, %r7, %r8, %r9, %r10}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+48], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+32], {%r3, %r4, %r5, %r6};
 ; CHECK-NEXT:    st.param::func.b32 [func_retval0], %r2;
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+48], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    ret;
   %res = call {i32, <8 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.i32.v8f32(ptr addrspace(6) %taddr, i32 1, i1 1)
   ret {i32, <8 x float>} %res
@@ -228,11 +228,11 @@ define {i32, <16 x float>} @test_tcgen05_ld_spcompress_min_32x32b_x32_noabs(ptr 
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_min_32x32b_x32_noabs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x32.min.sp::2:4.f32.b2 {%r2}, {%r3, %r4, %r5, %r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+112], {%r15, %r16, %r17, %r18};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+96], {%r11, %r12, %r13, %r14};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+80], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+64], {%r3, %r4, %r5, %r6};
 ; CHECK-NEXT:    st.param::func.b32 [func_retval0], %r2;
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+80], {%r7, %r8, %r9, %r10};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+96], {%r11, %r12, %r13, %r14};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+112], {%r15, %r16, %r17, %r18};
 ; CHECK-NEXT:    ret;
   %res = call {i32, <16 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.i32.v16f32(ptr addrspace(6) %taddr, i32 0, i1 0)
   ret {i32, <16 x float>} %res
@@ -248,11 +248,11 @@ define {i32, <16 x float>} @test_tcgen05_ld_spcompress_min_32x32b_x32_abs(ptr ad
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_min_32x32b_x32_abs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x32.min.sp::2:4.abs.f32.b2 {%r2}, {%r3, %r4, %r5, %r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+112], {%r15, %r16, %r17, %r18};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+96], {%r11, %r12, %r13, %r14};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+80], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+64], {%r3, %r4, %r5, %r6};
 ; CHECK-NEXT:    st.param::func.b32 [func_retval0], %r2;
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+80], {%r7, %r8, %r9, %r10};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+96], {%r11, %r12, %r13, %r14};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+112], {%r15, %r16, %r17, %r18};
 ; CHECK-NEXT:    ret;
   %res = call {i32, <16 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.i32.v16f32(ptr addrspace(6) %taddr, i32 0, i1 1)
   ret {i32, <16 x float>} %res
@@ -268,11 +268,11 @@ define {i32, <16 x float>} @test_tcgen05_ld_spcompress_max_32x32b_x32_noabs(ptr 
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_max_32x32b_x32_noabs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x32.max.sp::2:4.f32.b2 {%r2}, {%r3, %r4, %r5, %r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+112], {%r15, %r16, %r17, %r18};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+96], {%r11, %r12, %r13, %r14};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+80], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+64], {%r3, %r4, %r5, %r6};
 ; CHECK-NEXT:    st.param::func.b32 [func_retval0], %r2;
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+80], {%r7, %r8, %r9, %r10};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+96], {%r11, %r12, %r13, %r14};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+112], {%r15, %r16, %r17, %r18};
 ; CHECK-NEXT:    ret;
   %res = call {i32, <16 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.i32.v16f32(ptr addrspace(6) %taddr, i32 1, i1 0)
   ret {i32, <16 x float>} %res
@@ -288,11 +288,11 @@ define {i32, <16 x float>} @test_tcgen05_ld_spcompress_max_32x32b_x32_abs(ptr ad
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_max_32x32b_x32_abs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x32.max.sp::2:4.abs.f32.b2 {%r2}, {%r3, %r4, %r5, %r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+112], {%r15, %r16, %r17, %r18};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+96], {%r11, %r12, %r13, %r14};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+80], {%r7, %r8, %r9, %r10};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+64], {%r3, %r4, %r5, %r6};
 ; CHECK-NEXT:    st.param::func.b32 [func_retval0], %r2;
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+80], {%r7, %r8, %r9, %r10};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+96], {%r11, %r12, %r13, %r14};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+112], {%r15, %r16, %r17, %r18};
 ; CHECK-NEXT:    ret;
   %res = call {i32, <16 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.i32.v16f32(ptr addrspace(6) %taddr, i32 1, i1 1)
   ret {i32, <16 x float>} %res
@@ -310,15 +310,15 @@ define {<2 x i32>, <32 x float>} @test_tcgen05_ld_spcompress_min_32x32b_x64_noab
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_min_32x32b_x64_noabs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x64.min.sp::2:4.f32.b2 {%r2, %r3}, {%r4, %r5, %r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18, %r19, %r20, %r21, %r22, %r23, %r24, %r25, %r26, %r27, %r28, %r29, %r30, %r31, %r32, %r33, %r34, %r35}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+240], {%r32, %r33, %r34, %r35};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+224], {%r28, %r29, %r30, %r31};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+208], {%r24, %r25, %r26, %r27};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+192], {%r20, %r21, %r22, %r23};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+176], {%r16, %r17, %r18, %r19};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+160], {%r12, %r13, %r14, %r15};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+144], {%r8, %r9, %r10, %r11};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+128], {%r4, %r5, %r6, %r7};
 ; CHECK-NEXT:    st.param::func.v2.b32 [func_retval0], {%r2, %r3};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+144], {%r8, %r9, %r10, %r11};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+160], {%r12, %r13, %r14, %r15};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+176], {%r16, %r17, %r18, %r19};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+192], {%r20, %r21, %r22, %r23};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+208], {%r24, %r25, %r26, %r27};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+224], {%r28, %r29, %r30, %r31};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+240], {%r32, %r33, %r34, %r35};
 ; CHECK-NEXT:    ret;
   %res = call {<2 x i32>, <32 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.v2i32.v32f32(ptr addrspace(6) %taddr, i32 0, i1 0)
   ret {<2 x i32>, <32 x float>} %res
@@ -334,15 +334,15 @@ define {<2 x i32>, <32 x float>} @test_tcgen05_ld_spcompress_min_32x32b_x64_abs(
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_min_32x32b_x64_abs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x64.min.sp::2:4.abs.f32.b2 {%r2, %r3}, {%r4, %r5, %r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18, %r19, %r20, %r21, %r22, %r23, %r24, %r25, %r26, %r27, %r28, %r29, %r30, %r31, %r32, %r33, %r34, %r35}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+240], {%r32, %r33, %r34, %r35};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+224], {%r28, %r29, %r30, %r31};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+208], {%r24, %r25, %r26, %r27};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+192], {%r20, %r21, %r22, %r23};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+176], {%r16, %r17, %r18, %r19};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+160], {%r12, %r13, %r14, %r15};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+144], {%r8, %r9, %r10, %r11};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+128], {%r4, %r5, %r6, %r7};
 ; CHECK-NEXT:    st.param::func.v2.b32 [func_retval0], {%r2, %r3};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+144], {%r8, %r9, %r10, %r11};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+160], {%r12, %r13, %r14, %r15};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+176], {%r16, %r17, %r18, %r19};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+192], {%r20, %r21, %r22, %r23};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+208], {%r24, %r25, %r26, %r27};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+224], {%r28, %r29, %r30, %r31};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+240], {%r32, %r33, %r34, %r35};
 ; CHECK-NEXT:    ret;
   %res = call {<2 x i32>, <32 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.v2i32.v32f32(ptr addrspace(6) %taddr, i32 0, i1 1)
   ret {<2 x i32>, <32 x float>} %res
@@ -358,15 +358,15 @@ define {<2 x i32>, <32 x float>} @test_tcgen05_ld_spcompress_max_32x32b_x64_noab
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_max_32x32b_x64_noabs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x64.max.sp::2:4.f32.b2 {%r2, %r3}, {%r4, %r5, %r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18, %r19, %r20, %r21, %r22, %r23, %r24, %r25, %r26, %r27, %r28, %r29, %r30, %r31, %r32, %r33, %r34, %r35}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+240], {%r32, %r33, %r34, %r35};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+224], {%r28, %r29, %r30, %r31};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+208], {%r24, %r25, %r26, %r27};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+192], {%r20, %r21, %r22, %r23};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+176], {%r16, %r17, %r18, %r19};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+160], {%r12, %r13, %r14, %r15};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+144], {%r8, %r9, %r10, %r11};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+128], {%r4, %r5, %r6, %r7};
 ; CHECK-NEXT:    st.param::func.v2.b32 [func_retval0], {%r2, %r3};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+144], {%r8, %r9, %r10, %r11};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+160], {%r12, %r13, %r14, %r15};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+176], {%r16, %r17, %r18, %r19};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+192], {%r20, %r21, %r22, %r23};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+208], {%r24, %r25, %r26, %r27};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+224], {%r28, %r29, %r30, %r31};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+240], {%r32, %r33, %r34, %r35};
 ; CHECK-NEXT:    ret;
   %res = call {<2 x i32>, <32 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.v2i32.v32f32(ptr addrspace(6) %taddr, i32 1, i1 0)
   ret {<2 x i32>, <32 x float>} %res
@@ -382,15 +382,15 @@ define {<2 x i32>, <32 x float>} @test_tcgen05_ld_spcompress_max_32x32b_x64_abs(
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_max_32x32b_x64_abs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x64.max.sp::2:4.abs.f32.b2 {%r2, %r3}, {%r4, %r5, %r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18, %r19, %r20, %r21, %r22, %r23, %r24, %r25, %r26, %r27, %r28, %r29, %r30, %r31, %r32, %r33, %r34, %r35}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+240], {%r32, %r33, %r34, %r35};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+224], {%r28, %r29, %r30, %r31};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+208], {%r24, %r25, %r26, %r27};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+192], {%r20, %r21, %r22, %r23};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+176], {%r16, %r17, %r18, %r19};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+160], {%r12, %r13, %r14, %r15};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+144], {%r8, %r9, %r10, %r11};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+128], {%r4, %r5, %r6, %r7};
 ; CHECK-NEXT:    st.param::func.v2.b32 [func_retval0], {%r2, %r3};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+144], {%r8, %r9, %r10, %r11};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+160], {%r12, %r13, %r14, %r15};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+176], {%r16, %r17, %r18, %r19};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+192], {%r20, %r21, %r22, %r23};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+208], {%r24, %r25, %r26, %r27};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+224], {%r28, %r29, %r30, %r31};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+240], {%r32, %r33, %r34, %r35};
 ; CHECK-NEXT:    ret;
   %res = call {<2 x i32>, <32 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.v2i32.v32f32(ptr addrspace(6) %taddr, i32 1, i1 1)
   ret {<2 x i32>, <32 x float>} %res
@@ -408,23 +408,23 @@ define {<4 x i32>, <64 x float>} @test_tcgen05_ld_spcompress_min_32x32b_x128_noa
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_min_32x32b_x128_noabs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x128.min.sp::2:4.f32.b2 {%r2, %r3, %r4, %r5}, {%r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18, %r19, %r20, %r21, %r22, %r23, %r24, %r25, %r26, %r27, %r28, %r29, %r30, %r31, %r32, %r33, %r34, %r35, %r36, %r37, %r38, %r39, %r40, %r41, %r42, %r43, %r44, %r45, %r46, %r47, %r48, %r49, %r50, %r51, %r52, %r53, %r54, %r55, %r56, %r57, %r58, %r59, %r60, %r61, %r62, %r63, %r64, %r65, %r66, %r67, %r68, %r69}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+496], {%r66, %r67, %r68, %r69};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+480], {%r62, %r63, %r64, %r65};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+464], {%r58, %r59, %r60, %r61};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+448], {%r54, %r55, %r56, %r57};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+432], {%r50, %r51, %r52, %r53};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+416], {%r46, %r47, %r48, %r49};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+400], {%r42, %r43, %r44, %r45};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+384], {%r38, %r39, %r40, %r41};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+368], {%r34, %r35, %r36, %r37};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+352], {%r30, %r31, %r32, %r33};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+336], {%r26, %r27, %r28, %r29};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+320], {%r22, %r23, %r24, %r25};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+304], {%r18, %r19, %r20, %r21};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+288], {%r14, %r15, %r16, %r17};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+272], {%r10, %r11, %r12, %r13};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+256], {%r6, %r7, %r8, %r9};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0], {%r2, %r3, %r4, %r5};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+272], {%r10, %r11, %r12, %r13};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+288], {%r14, %r15, %r16, %r17};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+304], {%r18, %r19, %r20, %r21};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+320], {%r22, %r23, %r24, %r25};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+336], {%r26, %r27, %r28, %r29};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+352], {%r30, %r31, %r32, %r33};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+368], {%r34, %r35, %r36, %r37};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+384], {%r38, %r39, %r40, %r41};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+400], {%r42, %r43, %r44, %r45};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+416], {%r46, %r47, %r48, %r49};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+432], {%r50, %r51, %r52, %r53};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+448], {%r54, %r55, %r56, %r57};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+464], {%r58, %r59, %r60, %r61};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+480], {%r62, %r63, %r64, %r65};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+496], {%r66, %r67, %r68, %r69};
 ; CHECK-NEXT:    ret;
   %res = call {<4 x i32>, <64 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.v4i32.v64f32(ptr addrspace(6) %taddr, i32 0, i1 0)
   ret {<4 x i32>, <64 x float>} %res
@@ -440,23 +440,23 @@ define {<4 x i32>, <64 x float>} @test_tcgen05_ld_spcompress_min_32x32b_x128_abs
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_min_32x32b_x128_abs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x128.min.sp::2:4.abs.f32.b2 {%r2, %r3, %r4, %r5}, {%r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18, %r19, %r20, %r21, %r22, %r23, %r24, %r25, %r26, %r27, %r28, %r29, %r30, %r31, %r32, %r33, %r34, %r35, %r36, %r37, %r38, %r39, %r40, %r41, %r42, %r43, %r44, %r45, %r46, %r47, %r48, %r49, %r50, %r51, %r52, %r53, %r54, %r55, %r56, %r57, %r58, %r59, %r60, %r61, %r62, %r63, %r64, %r65, %r66, %r67, %r68, %r69}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+496], {%r66, %r67, %r68, %r69};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+480], {%r62, %r63, %r64, %r65};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+464], {%r58, %r59, %r60, %r61};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+448], {%r54, %r55, %r56, %r57};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+432], {%r50, %r51, %r52, %r53};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+416], {%r46, %r47, %r48, %r49};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+400], {%r42, %r43, %r44, %r45};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+384], {%r38, %r39, %r40, %r41};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+368], {%r34, %r35, %r36, %r37};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+352], {%r30, %r31, %r32, %r33};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+336], {%r26, %r27, %r28, %r29};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+320], {%r22, %r23, %r24, %r25};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+304], {%r18, %r19, %r20, %r21};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+288], {%r14, %r15, %r16, %r17};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+272], {%r10, %r11, %r12, %r13};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+256], {%r6, %r7, %r8, %r9};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0], {%r2, %r3, %r4, %r5};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+272], {%r10, %r11, %r12, %r13};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+288], {%r14, %r15, %r16, %r17};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+304], {%r18, %r19, %r20, %r21};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+320], {%r22, %r23, %r24, %r25};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+336], {%r26, %r27, %r28, %r29};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+352], {%r30, %r31, %r32, %r33};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+368], {%r34, %r35, %r36, %r37};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+384], {%r38, %r39, %r40, %r41};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+400], {%r42, %r43, %r44, %r45};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+416], {%r46, %r47, %r48, %r49};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+432], {%r50, %r51, %r52, %r53};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+448], {%r54, %r55, %r56, %r57};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+464], {%r58, %r59, %r60, %r61};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+480], {%r62, %r63, %r64, %r65};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+496], {%r66, %r67, %r68, %r69};
 ; CHECK-NEXT:    ret;
   %res = call {<4 x i32>, <64 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.v4i32.v64f32(ptr addrspace(6) %taddr, i32 0, i1 1)
   ret {<4 x i32>, <64 x float>} %res
@@ -472,23 +472,23 @@ define {<4 x i32>, <64 x float>} @test_tcgen05_ld_spcompress_max_32x32b_x128_noa
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_max_32x32b_x128_noabs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x128.max.sp::2:4.f32.b2 {%r2, %r3, %r4, %r5}, {%r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18, %r19, %r20, %r21, %r22, %r23, %r24, %r25, %r26, %r27, %r28, %r29, %r30, %r31, %r32, %r33, %r34, %r35, %r36, %r37, %r38, %r39, %r40, %r41, %r42, %r43, %r44, %r45, %r46, %r47, %r48, %r49, %r50, %r51, %r52, %r53, %r54, %r55, %r56, %r57, %r58, %r59, %r60, %r61, %r62, %r63, %r64, %r65, %r66, %r67, %r68, %r69}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+496], {%r66, %r67, %r68, %r69};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+480], {%r62, %r63, %r64, %r65};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+464], {%r58, %r59, %r60, %r61};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+448], {%r54, %r55, %r56, %r57};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+432], {%r50, %r51, %r52, %r53};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+416], {%r46, %r47, %r48, %r49};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+400], {%r42, %r43, %r44, %r45};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+384], {%r38, %r39, %r40, %r41};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+368], {%r34, %r35, %r36, %r37};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+352], {%r30, %r31, %r32, %r33};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+336], {%r26, %r27, %r28, %r29};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+320], {%r22, %r23, %r24, %r25};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+304], {%r18, %r19, %r20, %r21};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+288], {%r14, %r15, %r16, %r17};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+272], {%r10, %r11, %r12, %r13};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+256], {%r6, %r7, %r8, %r9};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0], {%r2, %r3, %r4, %r5};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+272], {%r10, %r11, %r12, %r13};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+288], {%r14, %r15, %r16, %r17};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+304], {%r18, %r19, %r20, %r21};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+320], {%r22, %r23, %r24, %r25};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+336], {%r26, %r27, %r28, %r29};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+352], {%r30, %r31, %r32, %r33};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+368], {%r34, %r35, %r36, %r37};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+384], {%r38, %r39, %r40, %r41};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+400], {%r42, %r43, %r44, %r45};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+416], {%r46, %r47, %r48, %r49};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+432], {%r50, %r51, %r52, %r53};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+448], {%r54, %r55, %r56, %r57};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+464], {%r58, %r59, %r60, %r61};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+480], {%r62, %r63, %r64, %r65};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+496], {%r66, %r67, %r68, %r69};
 ; CHECK-NEXT:    ret;
   %res = call {<4 x i32>, <64 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.v4i32.v64f32(ptr addrspace(6) %taddr, i32 1, i1 0)
   ret {<4 x i32>, <64 x float>} %res
@@ -504,23 +504,23 @@ define {<4 x i32>, <64 x float>} @test_tcgen05_ld_spcompress_max_32x32b_x128_abs
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param::func.b32 %r1, [test_tcgen05_ld_spcompress_max_32x32b_x128_abs_param_0];
 ; CHECK-NEXT:    tcgen05.ld.spcompress.sync.aligned.32x32b.x128.max.sp::2:4.abs.f32.b2 {%r2, %r3, %r4, %r5}, {%r6, %r7, %r8, %r9, %r10, %r11, %r12, %r13, %r14, %r15, %r16, %r17, %r18, %r19, %r20, %r21, %r22, %r23, %r24, %r25, %r26, %r27, %r28, %r29, %r30, %r31, %r32, %r33, %r34, %r35, %r36, %r37, %r38, %r39, %r40, %r41, %r42, %r43, %r44, %r45, %r46, %r47, %r48, %r49, %r50, %r51, %r52, %r53, %r54, %r55, %r56, %r57, %r58, %r59, %r60, %r61, %r62, %r63, %r64, %r65, %r66, %r67, %r68, %r69}, [%r1];
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+496], {%r66, %r67, %r68, %r69};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+480], {%r62, %r63, %r64, %r65};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+464], {%r58, %r59, %r60, %r61};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+448], {%r54, %r55, %r56, %r57};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+432], {%r50, %r51, %r52, %r53};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+416], {%r46, %r47, %r48, %r49};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+400], {%r42, %r43, %r44, %r45};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+384], {%r38, %r39, %r40, %r41};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+368], {%r34, %r35, %r36, %r37};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+352], {%r30, %r31, %r32, %r33};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+336], {%r26, %r27, %r28, %r29};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+320], {%r22, %r23, %r24, %r25};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+304], {%r18, %r19, %r20, %r21};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+288], {%r14, %r15, %r16, %r17};
-; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+272], {%r10, %r11, %r12, %r13};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+256], {%r6, %r7, %r8, %r9};
 ; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0], {%r2, %r3, %r4, %r5};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+272], {%r10, %r11, %r12, %r13};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+288], {%r14, %r15, %r16, %r17};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+304], {%r18, %r19, %r20, %r21};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+320], {%r22, %r23, %r24, %r25};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+336], {%r26, %r27, %r28, %r29};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+352], {%r30, %r31, %r32, %r33};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+368], {%r34, %r35, %r36, %r37};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+384], {%r38, %r39, %r40, %r41};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+400], {%r42, %r43, %r44, %r45};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+416], {%r46, %r47, %r48, %r49};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+432], {%r50, %r51, %r52, %r53};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+448], {%r54, %r55, %r56, %r57};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+464], {%r58, %r59, %r60, %r61};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+480], {%r62, %r63, %r64, %r65};
+; CHECK-NEXT:    st.param::func.v4.b32 [func_retval0+496], {%r66, %r67, %r68, %r69};
 ; CHECK-NEXT:    ret;
   %res = call {<4 x i32>, <64 x float>} @llvm.nvvm.tcgen05.ld.spcompress.32x32b.v4i32.v64f32(ptr addrspace(6) %taddr, i32 1, i1 1)
   ret {<4 x i32>, <64 x float>} %res

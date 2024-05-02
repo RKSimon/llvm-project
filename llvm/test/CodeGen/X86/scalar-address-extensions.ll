@@ -75,7 +75,7 @@ define void @sext_halfword_store(ptr %indices, ptr %base) nounwind {
 ; X86-AVX2:       # %bb.0:
 ; X86-AVX2-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-AVX2-NEXT:    movl {{[0-9]+}}(%esp), %ecx
-; X86-AVX2-NEXT:    vpmovzxdq 16(%ecx), %ymm0 # ymm0 = mem[0],zero,mem[1],zero,mem[2],zero,mem[3],zero
+; X86-AVX2-NEXT:    vpmovsxdq 16(%ecx), %ymm0
 ; X86-AVX2-NEXT:    vextracti128 $1, %ymm0, %xmm0
 ; X86-AVX2-NEXT:    vpextrd $2, %xmm0, %ecx
 ; X86-AVX2-NEXT:    movw $0, (%eax,%ecx,2)

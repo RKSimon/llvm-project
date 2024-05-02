@@ -478,6 +478,7 @@ define void @sitofp_i12_to_half(ptr addrspace(1) noalias %out, ptr addrspace(1) 
 ; GFX900:       ; %bb.0:
 ; GFX900-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
 ; GFX900-NEXT:    global_load_dwordx2 v[2:3], v[2:3], off
+; GFX900-NEXT:    s_mov_b32 s4, 0x5040100
 ; GFX900-NEXT:    s_waitcnt vmcnt(0)
 ; GFX900-NEXT:    v_pk_lshlrev_b16 v2, 4, v2 op_sel_hi:[0,1]
 ; GFX900-NEXT:    v_pk_lshlrev_b16 v3, 4, v3 op_sel_hi:[0,1]
@@ -487,8 +488,8 @@ define void @sitofp_i12_to_half(ptr addrspace(1) noalias %out, ptr addrspace(1) 
 ; GFX900-NEXT:    v_cvt_f16_i16_sdwa v2, v2 dst_sel:DWORD dst_unused:UNUSED_PAD src0_sel:WORD_1
 ; GFX900-NEXT:    v_cvt_f16_i16_e32 v5, v3
 ; GFX900-NEXT:    v_cvt_f16_i16_sdwa v3, v3 dst_sel:DWORD dst_unused:UNUSED_PAD src0_sel:WORD_1
-; GFX900-NEXT:    v_pack_b32_f16 v3, v5, v3
-; GFX900-NEXT:    v_pack_b32_f16 v2, v4, v2
+; GFX900-NEXT:    v_perm_b32 v2, v2, v4, s4
+; GFX900-NEXT:    v_perm_b32 v3, v3, v5, s4
 ; GFX900-NEXT:    global_store_dwordx2 v[0:1], v[2:3], off
 ; GFX900-NEXT:    s_waitcnt vmcnt(0)
 ; GFX900-NEXT:    s_setpc_b64 s[30:31]
@@ -599,8 +600,8 @@ define void @sitofp_i12_to_bfloat(ptr addrspace(1) noalias %out, ptr addrspace(1
 ; GFX900-NEXT:    v_add3_u32 v2, v7, v2, s4
 ; GFX900-NEXT:    v_add3_u32 v5, v8, v5, s4
 ; GFX900-NEXT:    v_add3_u32 v3, v9, v3, s4
-; GFX900-NEXT:    v_perm_b32 v3, v3, v5, s5
 ; GFX900-NEXT:    v_perm_b32 v2, v2, v4, s5
+; GFX900-NEXT:    v_perm_b32 v3, v3, v5, s5
 ; GFX900-NEXT:    global_store_dwordx2 v[0:1], v[2:3], off
 ; GFX900-NEXT:    s_waitcnt vmcnt(0)
 ; GFX900-NEXT:    s_setpc_b64 s[30:31]
@@ -639,14 +640,14 @@ define void @sitofp_i12_to_bfloat(ptr addrspace(1) noalias %out, ptr addrspace(1
 ; GFX1100-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
 ; GFX1100-NEXT:    global_load_b64 v[2:3], v[2:3], off
 ; GFX1100-NEXT:    s_waitcnt vmcnt(0)
-; GFX1100-NEXT:    v_pk_lshlrev_b16 v3, 4, v3 op_sel_hi:[0,1]
 ; GFX1100-NEXT:    v_pk_lshlrev_b16 v2, 4, v2 op_sel_hi:[0,1]
+; GFX1100-NEXT:    v_pk_lshlrev_b16 v3, 4, v3 op_sel_hi:[0,1]
 ; GFX1100-NEXT:    s_delay_alu instid0(VALU_DEP_2) | instskip(NEXT) | instid1(VALU_DEP_2)
-; GFX1100-NEXT:    v_pk_ashrrev_i16 v3, 4, v3 op_sel_hi:[0,1]
 ; GFX1100-NEXT:    v_pk_ashrrev_i16 v2, 4, v2 op_sel_hi:[0,1]
+; GFX1100-NEXT:    v_pk_ashrrev_i16 v3, 4, v3 op_sel_hi:[0,1]
 ; GFX1100-NEXT:    s_delay_alu instid0(VALU_DEP_2) | instskip(NEXT) | instid1(VALU_DEP_2)
-; GFX1100-NEXT:    v_bfe_i32 v4, v3, 0, 16
-; GFX1100-NEXT:    v_bfe_i32 v5, v2, 0, 16
+; GFX1100-NEXT:    v_bfe_i32 v4, v2, 0, 16
+; GFX1100-NEXT:    v_bfe_i32 v5, v3, 0, 16
 ; GFX1100-NEXT:    v_ashrrev_i32_e32 v2, 16, v2
 ; GFX1100-NEXT:    v_ashrrev_i32_e32 v3, 16, v3
 ; GFX1100-NEXT:    s_delay_alu instid0(VALU_DEP_4) | instskip(NEXT) | instid1(VALU_DEP_4)
@@ -668,8 +669,8 @@ define void @sitofp_i12_to_bfloat(ptr addrspace(1) noalias %out, ptr addrspace(1
 ; GFX1100-NEXT:    v_add3_u32 v2, v8, v2, 0x7fff
 ; GFX1100-NEXT:    v_add3_u32 v3, v9, v3, 0x7fff
 ; GFX1100-NEXT:    s_delay_alu instid0(VALU_DEP_4) | instskip(NEXT) | instid1(VALU_DEP_4)
-; GFX1100-NEXT:    v_mov_b16_e32 v3.l, v4.h
-; GFX1100-NEXT:    v_mov_b16_e32 v2.l, v5.h
+; GFX1100-NEXT:    v_mov_b16_e32 v2.l, v4.h
+; GFX1100-NEXT:    v_mov_b16_e32 v3.l, v5.h
 ; GFX1100-NEXT:    global_store_b64 v[0:1], v[2:3], off
 ; GFX1100-NEXT:    s_setpc_b64 s[30:31]
 ;

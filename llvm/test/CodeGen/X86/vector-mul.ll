@@ -1372,7 +1372,7 @@ define <2 x i64> @mul_v2i64_neg_15_63(<2 x i64> %a0) nounwind {
 ; X86-SSE2-NEXT:    movdqa %xmm0, %xmm3
 ; X86-SSE2-NEXT:    psrlq $32, %xmm3
 ; X86-SSE2-NEXT:    pmuludq %xmm1, %xmm3
-; X86-SSE2-NEXT:    pmuludq {{\.?LCPI[0-9]+_[0-9]+}}, %xmm0 # [4294967295,0,4294967295,0]
+; X86-SSE2-NEXT:    pmuludq {{\.?LCPI[0-9]+_[0-9]+}}, %xmm0 # [255,255,255,255,0,0,0,0,255,255,255,255,0,0,0,0]
 ; X86-SSE2-NEXT:    paddq %xmm3, %xmm0
 ; X86-SSE2-NEXT:    psllq $32, %xmm0
 ; X86-SSE2-NEXT:    paddq %xmm2, %xmm0
@@ -1386,7 +1386,7 @@ define <2 x i64> @mul_v2i64_neg_15_63(<2 x i64> %a0) nounwind {
 ; X86-SSE4-NEXT:    movdqa %xmm0, %xmm3
 ; X86-SSE4-NEXT:    psrlq $32, %xmm3
 ; X86-SSE4-NEXT:    pmuludq %xmm1, %xmm3
-; X86-SSE4-NEXT:    pmuludq {{\.?LCPI[0-9]+_[0-9]+}}, %xmm0 # [4294967295,0,4294967295,0]
+; X86-SSE4-NEXT:    pmuludq {{\.?LCPI[0-9]+_[0-9]+}}, %xmm0 # [255,255,255,255,0,0,0,0,255,255,255,255,0,0,0,0]
 ; X86-SSE4-NEXT:    paddq %xmm3, %xmm0
 ; X86-SSE4-NEXT:    psllq $32, %xmm0
 ; X86-SSE4-NEXT:    paddq %xmm2, %xmm0
@@ -1461,7 +1461,7 @@ define <2 x i64> @mul_v2i64_neg_17_65(<2 x i64> %a0) nounwind {
 ; X86-SSE2-NEXT:    movdqa %xmm0, %xmm3
 ; X86-SSE2-NEXT:    psrlq $32, %xmm3
 ; X86-SSE2-NEXT:    pmuludq %xmm1, %xmm3
-; X86-SSE2-NEXT:    pmuludq {{\.?LCPI[0-9]+_[0-9]+}}, %xmm0 # [4294967295,0,4294967295,0]
+; X86-SSE2-NEXT:    pmuludq {{\.?LCPI[0-9]+_[0-9]+}}, %xmm0 # [255,255,255,255,0,0,0,0,255,255,255,255,0,0,0,0]
 ; X86-SSE2-NEXT:    paddq %xmm3, %xmm0
 ; X86-SSE2-NEXT:    psllq $32, %xmm0
 ; X86-SSE2-NEXT:    paddq %xmm2, %xmm0
@@ -1475,7 +1475,7 @@ define <2 x i64> @mul_v2i64_neg_17_65(<2 x i64> %a0) nounwind {
 ; X86-SSE4-NEXT:    movdqa %xmm0, %xmm3
 ; X86-SSE4-NEXT:    psrlq $32, %xmm3
 ; X86-SSE4-NEXT:    pmuludq %xmm1, %xmm3
-; X86-SSE4-NEXT:    pmuludq {{\.?LCPI[0-9]+_[0-9]+}}, %xmm0 # [4294967295,0,4294967295,0]
+; X86-SSE4-NEXT:    pmuludq {{\.?LCPI[0-9]+_[0-9]+}}, %xmm0 # [255,255,255,255,0,0,0,0,255,255,255,255,0,0,0,0]
 ; X86-SSE4-NEXT:    paddq %xmm3, %xmm0
 ; X86-SSE4-NEXT:    psllq $32, %xmm0
 ; X86-SSE4-NEXT:    paddq %xmm2, %xmm0
@@ -2140,13 +2140,14 @@ foo:
 
 ; Element 1 of the product is already zero.
 define <2 x i64> @mul_v2i64_zext_insert_zero(<2 x i64> %x, <2 x i64> %y) nounwind {
-; SSE2-LABEL: mul_v2i64_zext_insert_zero:
-; SSE2:       # %bb.0:
-; SSE2-NEXT:    xorps %xmm2, %xmm2
-; SSE2-NEXT:    movss {{.*#+}} xmm2 = xmm0[0],xmm2[1,2,3]
-; SSE2-NEXT:    pmuludq %xmm1, %xmm2
-; SSE2-NEXT:    movdqa %xmm2, %xmm0
-; SSE2-NEXT:    ret{{[l|q]}}
+; X86-SSE2-LABEL: mul_v2i64_zext_insert_zero:
+; X86-SSE2:       # %bb.0:
+; X86-SSE2-NEXT:    xorps %xmm2, %xmm2
+; X86-SSE2-NEXT:    unpcklps {{.*#+}} xmm1 = xmm1[0],xmm2[0],xmm1[1],xmm2[1]
+; X86-SSE2-NEXT:    movss {{.*#+}} xmm2 = xmm0[0],xmm2[1,2,3]
+; X86-SSE2-NEXT:    pmuludq %xmm1, %xmm2
+; X86-SSE2-NEXT:    movdqa %xmm2, %xmm0
+; X86-SSE2-NEXT:    retl
 ;
 ; X86-SSE4-LABEL: mul_v2i64_zext_insert_zero:
 ; X86-SSE4:       # %bb.0:
@@ -2154,17 +2155,28 @@ define <2 x i64> @mul_v2i64_zext_insert_zero(<2 x i64> %x, <2 x i64> %y) nounwin
 ; X86-SSE4-NEXT:    movq {{.*#+}} xmm0 = xmm0[0],zero
 ; X86-SSE4-NEXT:    retl
 ;
+; X64-SSE2-LABEL: mul_v2i64_zext_insert_zero:
+; X64-SSE2:       # %bb.0:
+; X64-SSE2-NEXT:    xorps %xmm2, %xmm2
+; X64-SSE2-NEXT:    movss {{.*#+}} xmm2 = xmm0[0],xmm2[1,2,3]
+; X64-SSE2-NEXT:    pand {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm1
+; X64-SSE2-NEXT:    pmuludq %xmm1, %xmm2
+; X64-SSE2-NEXT:    movdqa %xmm2, %xmm0
+; X64-SSE2-NEXT:    retq
+;
 ; X64-SSE4-LABEL: mul_v2i64_zext_insert_zero:
 ; X64-SSE4:       # %bb.0:
 ; X64-SSE4-NEXT:    pxor %xmm2, %xmm2
 ; X64-SSE4-NEXT:    pblendw {{.*#+}} xmm0 = xmm0[0,1],xmm2[2,3,4,5,6,7]
-; X64-SSE4-NEXT:    pmuludq %xmm1, %xmm0
+; X64-SSE4-NEXT:    pblendw {{.*#+}} xmm2 = xmm1[0,1],xmm2[2,3],xmm1[4,5],xmm2[6,7]
+; X64-SSE4-NEXT:    pmuludq %xmm2, %xmm0
 ; X64-SSE4-NEXT:    retq
 ;
 ; X64-XOP-LABEL: mul_v2i64_zext_insert_zero:
 ; X64-XOP:       # %bb.0:
 ; X64-XOP-NEXT:    vpxor %xmm2, %xmm2, %xmm2
 ; X64-XOP-NEXT:    vpblendw {{.*#+}} xmm0 = xmm0[0,1],xmm2[2,3,4,5,6,7]
+; X64-XOP-NEXT:    vpblendw {{.*#+}} xmm1 = xmm1[0,1],xmm2[2,3],xmm1[4,5],xmm2[6,7]
 ; X64-XOP-NEXT:    vpmuludq %xmm1, %xmm0, %xmm0
 ; X64-XOP-NEXT:    retq
 ;
@@ -2172,6 +2184,7 @@ define <2 x i64> @mul_v2i64_zext_insert_zero(<2 x i64> %x, <2 x i64> %y) nounwin
 ; X64-AVX2:       # %bb.0:
 ; X64-AVX2-NEXT:    vpxor %xmm2, %xmm2, %xmm2
 ; X64-AVX2-NEXT:    vpblendd {{.*#+}} xmm0 = xmm0[0],xmm2[1,2,3]
+; X64-AVX2-NEXT:    vpblendd {{.*#+}} xmm1 = xmm1[0],xmm2[1],xmm1[2],xmm2[3]
 ; X64-AVX2-NEXT:    vpmuludq %xmm1, %xmm0, %xmm0
 ; X64-AVX2-NEXT:    retq
 ;
@@ -2179,6 +2192,8 @@ define <2 x i64> @mul_v2i64_zext_insert_zero(<2 x i64> %x, <2 x i64> %y) nounwin
 ; X64-AVX512DQ:       # %bb.0:
 ; X64-AVX512DQ-NEXT:    vpxor %xmm2, %xmm2, %xmm2
 ; X64-AVX512DQ-NEXT:    vpblendd {{.*#+}} xmm0 = xmm0[0],xmm2[1,2,3]
+; X64-AVX512DQ-NEXT:    vpxor %xmm2, %xmm2, %xmm2
+; X64-AVX512DQ-NEXT:    vpblendd {{.*#+}} xmm1 = xmm1[0],xmm2[1],xmm1[2],xmm2[3]
 ; X64-AVX512DQ-NEXT:    vpmuludq %xmm1, %xmm0, %xmm0
 ; X64-AVX512DQ-NEXT:    retq
   %xm = and <2 x i64> %x, <i64 4294967295, i64 0>

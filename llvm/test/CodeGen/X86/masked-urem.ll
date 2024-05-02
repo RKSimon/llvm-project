@@ -1011,9 +1011,8 @@ define <8 x i64> @urem_v8i64(<8 x i64> %x, <8 x i64> %y, <8 x i1> %m) {
 ;
 ; AVX2-LABEL: urem_v8i64:
 ; AVX2:       # %bb.0:
-; AVX2-NEXT:    vpmovzxwd {{.*#+}} xmm5 = xmm4[0],zero,xmm4[1],zero,xmm4[2],zero,xmm4[3],zero
-; AVX2-NEXT:    vpslld $31, %xmm5, %xmm5
-; AVX2-NEXT:    vpmovsxdq %xmm5, %ymm6
+; AVX2-NEXT:    vpmovzxwq {{.*#+}} ymm5 = xmm4[0],zero,zero,zero,xmm4[1],zero,zero,zero,xmm4[2],zero,zero,zero,xmm4[3],zero,zero,zero
+; AVX2-NEXT:    vpsllq $63, %ymm5, %ymm6
 ; AVX2-NEXT:    vbroadcastsd {{.*#+}} ymm5 = [1,1,1,1]
 ; AVX2-NEXT:    vblendvpd %ymm6, %ymm2, %ymm5, %ymm2
 ; AVX2-NEXT:    vextractf128 $1, %ymm2, %xmm6

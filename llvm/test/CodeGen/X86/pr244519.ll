@@ -20,14 +20,14 @@ define <4 x i64> @splat_bitcast_i128_v4i64(i128 %x, ptr %p) nounwind {
 ; X86-NEXT:    movl %esi, 4(%edx)
 ; X86-NEXT:    movl %ecx, (%edx)
 ; X86-NEXT:    movl 8(%ebp), %eax
-; X86-NEXT:    movl %ecx, 24(%eax)
 ; X86-NEXT:    movl %esi, 28(%eax)
-; X86-NEXT:    movl %ecx, 16(%eax)
+; X86-NEXT:    movl %ecx, 24(%eax)
 ; X86-NEXT:    movl %esi, 20(%eax)
-; X86-NEXT:    movl %ecx, 8(%eax)
+; X86-NEXT:    movl %ecx, 16(%eax)
 ; X86-NEXT:    movl %esi, 12(%eax)
-; X86-NEXT:    movl %ecx, (%eax)
+; X86-NEXT:    movl %ecx, 8(%eax)
 ; X86-NEXT:    movl %esi, 4(%eax)
+; X86-NEXT:    movl %ecx, (%eax)
 ; X86-NEXT:    leal -4(%ebp), %esp
 ; X86-NEXT:    popl %esi
 ; X86-NEXT:    popl %ebp
@@ -71,22 +71,22 @@ define <4 x i128> @splat_bitcast_i256_v4i128(i256 %x, ptr %p) nounwind {
 ; X86-NEXT:    movl %edx, 4(%ebx)
 ; X86-NEXT:    movl %ecx, (%ebx)
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
-; X86-NEXT:    movl %esi, 56(%eax)
 ; X86-NEXT:    movl %edi, 60(%eax)
-; X86-NEXT:    movl %ecx, 48(%eax)
+; X86-NEXT:    movl %esi, 56(%eax)
 ; X86-NEXT:    movl %edx, 52(%eax)
-; X86-NEXT:    movl %esi, 40(%eax)
+; X86-NEXT:    movl %ecx, 48(%eax)
 ; X86-NEXT:    movl %edi, 44(%eax)
-; X86-NEXT:    movl %ecx, 32(%eax)
+; X86-NEXT:    movl %esi, 40(%eax)
 ; X86-NEXT:    movl %edx, 36(%eax)
-; X86-NEXT:    movl %esi, 24(%eax)
+; X86-NEXT:    movl %ecx, 32(%eax)
 ; X86-NEXT:    movl %edi, 28(%eax)
-; X86-NEXT:    movl %ecx, 16(%eax)
+; X86-NEXT:    movl %esi, 24(%eax)
 ; X86-NEXT:    movl %edx, 20(%eax)
-; X86-NEXT:    movl %esi, 8(%eax)
+; X86-NEXT:    movl %ecx, 16(%eax)
 ; X86-NEXT:    movl %edi, 12(%eax)
-; X86-NEXT:    movl %ecx, (%eax)
+; X86-NEXT:    movl %esi, 8(%eax)
 ; X86-NEXT:    movl %edx, 4(%eax)
+; X86-NEXT:    movl %ecx, (%eax)
 ; X86-NEXT:    popl %esi
 ; X86-NEXT:    popl %edi
 ; X86-NEXT:    popl %ebx
@@ -99,14 +99,14 @@ define <4 x i128> @splat_bitcast_i256_v4i128(i256 %x, ptr %p) nounwind {
 ; X64-NEXT:    movq %rcx, 16(%r9)
 ; X64-NEXT:    movq %rdx, 8(%r9)
 ; X64-NEXT:    movq %rsi, (%r9)
-; X64-NEXT:    movq %rsi, 48(%rdi)
 ; X64-NEXT:    movq %rdx, 56(%rdi)
-; X64-NEXT:    movq %rsi, 32(%rdi)
+; X64-NEXT:    movq %rsi, 48(%rdi)
 ; X64-NEXT:    movq %rdx, 40(%rdi)
-; X64-NEXT:    movq %rsi, 16(%rdi)
+; X64-NEXT:    movq %rsi, 32(%rdi)
 ; X64-NEXT:    movq %rdx, 24(%rdi)
-; X64-NEXT:    movq %rsi, (%rdi)
+; X64-NEXT:    movq %rsi, 16(%rdi)
 ; X64-NEXT:    movq %rdx, 8(%rdi)
+; X64-NEXT:    movq %rsi, (%rdi)
 ; X64-NEXT:    retq
   store i256 %x, ptr %p
   %v = bitcast i256 %x to <2 x i128>

@@ -12,10 +12,9 @@ define half @reduce_fmin_v32f16(<32 x half> %a0) nounwind {
 ; NOVL-NEXT:    vshufpd {{.*#+}} xmm1 = xmm0[1,0]
 ; NOVL-NEXT:    vminph %zmm1, %zmm0, %zmm0
 ; NOVL-NEXT:    vmovshdup {{.*#+}} xmm1 = xmm0[1,1,3,3]
-; NOVL-NEXT:    vminph %zmm1, %zmm0, %zmm1
-; NOVL-NEXT:    vpsrld $16, %xmm1, %xmm0
-; NOVL-NEXT:    vcmpltsh %xmm0, %xmm1, %k1
-; NOVL-NEXT:    vmovsh %xmm1, %xmm0, %xmm0 {%k1}
+; NOVL-NEXT:    vminph %zmm1, %zmm0, %zmm0
+; NOVL-NEXT:    vpsrld $16, %xmm0, %xmm1
+; NOVL-NEXT:    vminsh %xmm1, %xmm0, %xmm0
 ; NOVL-NEXT:    vzeroupper
 ; NOVL-NEXT:    retq
 ;
@@ -28,10 +27,9 @@ define half @reduce_fmin_v32f16(<32 x half> %a0) nounwind {
 ; VL-NEXT:    vshufpd {{.*#+}} xmm1 = xmm0[1,0]
 ; VL-NEXT:    vminph %xmm1, %xmm0, %xmm0
 ; VL-NEXT:    vmovshdup {{.*#+}} xmm1 = xmm0[1,1,3,3]
-; VL-NEXT:    vminph %xmm1, %xmm0, %xmm1
-; VL-NEXT:    vpsrld $16, %xmm1, %xmm0
-; VL-NEXT:    vcmpltsh %xmm0, %xmm1, %k1
-; VL-NEXT:    vmovsh %xmm1, %xmm0, %xmm0 {%k1}
+; VL-NEXT:    vminph %xmm1, %xmm0, %xmm0
+; VL-NEXT:    vpsrld $16, %xmm0, %xmm1
+; VL-NEXT:    vminsh %xmm1, %xmm0, %xmm0
 ; VL-NEXT:    vzeroupper
 ; VL-NEXT:    retq
   %1 = call nnan half @llvm.vector.reduce.fmin.v32f16(<32 x half> %a0)
@@ -48,10 +46,9 @@ define half @reduce_fmax_v32f16(<32 x half> %a0) nounwind {
 ; NOVL-NEXT:    vshufpd {{.*#+}} xmm1 = xmm0[1,0]
 ; NOVL-NEXT:    vmaxph %zmm1, %zmm0, %zmm0
 ; NOVL-NEXT:    vmovshdup {{.*#+}} xmm1 = xmm0[1,1,3,3]
-; NOVL-NEXT:    vmaxph %zmm1, %zmm0, %zmm1
-; NOVL-NEXT:    vpsrld $16, %xmm1, %xmm0
-; NOVL-NEXT:    vcmpltsh %xmm1, %xmm0, %k1
-; NOVL-NEXT:    vmovsh %xmm1, %xmm0, %xmm0 {%k1}
+; NOVL-NEXT:    vmaxph %zmm1, %zmm0, %zmm0
+; NOVL-NEXT:    vpsrld $16, %xmm0, %xmm1
+; NOVL-NEXT:    vmaxsh %xmm1, %xmm0, %xmm0
 ; NOVL-NEXT:    vzeroupper
 ; NOVL-NEXT:    retq
 ;
@@ -64,10 +61,9 @@ define half @reduce_fmax_v32f16(<32 x half> %a0) nounwind {
 ; VL-NEXT:    vshufpd {{.*#+}} xmm1 = xmm0[1,0]
 ; VL-NEXT:    vmaxph %xmm1, %xmm0, %xmm0
 ; VL-NEXT:    vmovshdup {{.*#+}} xmm1 = xmm0[1,1,3,3]
-; VL-NEXT:    vmaxph %xmm1, %xmm0, %xmm1
-; VL-NEXT:    vpsrld $16, %xmm1, %xmm0
-; VL-NEXT:    vcmpltsh %xmm1, %xmm0, %k1
-; VL-NEXT:    vmovsh %xmm1, %xmm0, %xmm0 {%k1}
+; VL-NEXT:    vmaxph %xmm1, %xmm0, %xmm0
+; VL-NEXT:    vpsrld $16, %xmm0, %xmm1
+; VL-NEXT:    vmaxsh %xmm1, %xmm0, %xmm0
 ; VL-NEXT:    vzeroupper
 ; VL-NEXT:    retq
   %1 = call nnan half @llvm.vector.reduce.fmax.v32f16(<32 x half> %a0)

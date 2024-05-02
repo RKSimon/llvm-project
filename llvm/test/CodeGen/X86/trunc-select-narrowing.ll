@@ -153,27 +153,33 @@ define i32 @trunc_select_shift_amount(i32 %x, i32 %y) nounwind {
 ; X64-LABEL: trunc_select_shift_amount:
 ; X64:       # %bb.0:
 ; X64-NEXT:    movl %edi, %eax
+; X64-NEXT:    xorl %ecx, %ecx
 ; X64-NEXT:    cmpl $1, %esi
 ; X64-NEXT:    setne %cl
-; X64-NEXT:    addb %cl, %cl
+; X64-NEXT:    addl %ecx, %ecx
+; X64-NEXT:    # kill: def $cl killed $cl killed $ecx
 ; X64-NEXT:    shll %cl, %eax
 ; X64-NEXT:    retq
 ;
 ; X86-CMOV-LABEL: trunc_select_shift_amount:
 ; X86-CMOV:       # %bb.0:
+; X86-CMOV-NEXT:    xorl %ecx, %ecx
 ; X86-CMOV-NEXT:    cmpl $1, {{[0-9]+}}(%esp)
 ; X86-CMOV-NEXT:    setne %cl
 ; X86-CMOV-NEXT:    movl {{[0-9]+}}(%esp), %eax
-; X86-CMOV-NEXT:    addb %cl, %cl
+; X86-CMOV-NEXT:    addl %ecx, %ecx
+; X86-CMOV-NEXT:    # kill: def $cl killed $cl killed $ecx
 ; X86-CMOV-NEXT:    shll %cl, %eax
 ; X86-CMOV-NEXT:    retl
 ;
 ; X86-NOCMOV-LABEL: trunc_select_shift_amount:
 ; X86-NOCMOV:       # %bb.0:
+; X86-NOCMOV-NEXT:    xorl %ecx, %ecx
 ; X86-NOCMOV-NEXT:    cmpl $1, {{[0-9]+}}(%esp)
 ; X86-NOCMOV-NEXT:    setne %cl
 ; X86-NOCMOV-NEXT:    movl {{[0-9]+}}(%esp), %eax
-; X86-NOCMOV-NEXT:    addb %cl, %cl
+; X86-NOCMOV-NEXT:    addl %ecx, %ecx
+; X86-NOCMOV-NEXT:    # kill: def $cl killed $cl killed $ecx
 ; X86-NOCMOV-NEXT:    shll %cl, %eax
 ; X86-NOCMOV-NEXT:    retl
   %c = icmp eq i32 %y, 1

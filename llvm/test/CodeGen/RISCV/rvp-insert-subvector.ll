@@ -108,7 +108,21 @@ define <8 x i8> @insert_hi_undef_v4i8(<4 x i8> %s) {
 ;
 ; RV64-LABEL: insert_hi_undef_v4i8:
 ; RV64:       # %bb.0:
+; RV64-NEXT:    li a1, 255
+; RV64-NEXT:    slli a2, a0, 32
 ; RV64-NEXT:    ppairoe.w a0, a0, a0
+; RV64-NEXT:    srli a3, a2, 40
+; RV64-NEXT:    slli a4, a1, 40
+; RV64-NEXT:    slli a3, a3, 40
+; RV64-NEXT:    mvm a0, a3, a4
+; RV64-NEXT:    srli a3, a2, 48
+; RV64-NEXT:    slli a3, a3, 48
+; RV64-NEXT:    li a4, -1
+; RV64-NEXT:    slli a1, a1, 48
+; RV64-NEXT:    slli a4, a4, 56
+; RV64-NEXT:    mvm a0, a3, a1
+; RV64-NEXT:    and a2, a2, a4
+; RV64-NEXT:    mvm a0, a2, a4
 ; RV64-NEXT:    ret
   %r = call <8 x i8> @llvm.vector.insert.v8i8.v4i8(<8 x i8> poison, <4 x i8> %s, i64 4)
   ret <8 x i8> %r

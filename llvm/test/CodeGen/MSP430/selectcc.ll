@@ -54,7 +54,8 @@ define ptr @select_zext_nneg_load_i8(ptr %p, ptr %q) {
 ; CHECK:         .cfi_startproc
 ; CHECK-NEXT:  ; %bb.0:
 ; CHECK-NEXT:    mov.b 0(r12), r14
-; CHECK-NEXT:    cmp.b #6, r14
+; CHECK-NEXT:    sxt r14
+; CHECK-NEXT:    cmp #6, r14
 ; CHECK-NEXT:    jge .LBB2_2
 ; CHECK-NEXT:  ; %bb.1:
 ; CHECK-NEXT:    mov r13, r12

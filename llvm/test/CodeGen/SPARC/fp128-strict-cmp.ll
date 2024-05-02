@@ -19,12 +19,12 @@ define i32 @fcmp_oeq(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_feq
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -43,8 +43,8 @@ define i32 @fcmp_oeq(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_feq
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -65,12 +65,12 @@ define i32 @fcmp_ogt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -89,8 +89,8 @@ define i32 @fcmp_ogt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -111,12 +111,12 @@ define i32 @fcmp_oge(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -135,8 +135,8 @@ define i32 @fcmp_oge(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -157,12 +157,12 @@ define i32 @fcmp_olt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -181,8 +181,8 @@ define i32 @fcmp_olt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -203,12 +203,12 @@ define i32 @fcmp_ole(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -227,8 +227,8 @@ define i32 @fcmp_ole(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -249,12 +249,12 @@ define i32 @fcmp_one(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -274,8 +274,8 @@ define i32 @fcmp_one(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -297,12 +297,12 @@ define i32 @fcmp_ord(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -321,8 +321,8 @@ define i32 @fcmp_ord(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -343,12 +343,12 @@ define i32 @fcmp_ueq(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -368,8 +368,8 @@ define i32 @fcmp_ueq(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -391,12 +391,12 @@ define i32 @fcmp_ugt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -415,8 +415,8 @@ define i32 @fcmp_ugt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -437,12 +437,12 @@ define i32 @fcmp_uge(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -461,8 +461,8 @@ define i32 @fcmp_uge(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -483,12 +483,12 @@ define i32 @fcmp_ult(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -507,8 +507,8 @@ define i32 @fcmp_ult(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -529,12 +529,12 @@ define i32 @fcmp_ule(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -553,8 +553,8 @@ define i32 @fcmp_ule(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -575,12 +575,12 @@ define i32 @fcmp_une(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_fne
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -599,8 +599,8 @@ define i32 @fcmp_une(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_fne
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -621,12 +621,12 @@ define i32 @fcmp_uno(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmp
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -645,8 +645,8 @@ define i32 @fcmp_uno(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmp
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -667,29 +667,29 @@ define i32 @fcmps_oeq(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -192, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f2
 ; SOFT32-NEXT:    std %f2, [%fp+-80] ! 8-byte Folded Spill
-; SOFT32-NEXT:    ldd [%i0], %f6
-; SOFT32-NEXT:    std %f6, [%fp+-96] ! 8-byte Folded Spill
-; SOFT32-NEXT:    ldd [%i1], %f4
+; SOFT32-NEXT:    ldd [%i0], %f4
 ; SOFT32-NEXT:    std %f4, [%fp+-88] ! 8-byte Folded Spill
-; SOFT32-NEXT:    ldd [%i1+8], %f0
+; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    std %f6, [%fp+-96] ! 8-byte Folded Spill
+; SOFT32-NEXT:    ldd [%i1], %f0
 ; SOFT32-NEXT:    std %f0, [%fp+-72] ! 8-byte Folded Spill
 ; SOFT32-NEXT:    std %f2, [%fp+-8]
-; SOFT32-NEXT:    std %f6, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f0, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-16]
+; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f0, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_fge
 ; SOFT32-NEXT:    add %fp, -32, %o1
-; SOFT32-NEXT:    ldd [%fp+-96], %f0 ! 8-byte Folded Reload
-; SOFT32-NEXT:    std %f0, [%fp+-48]
 ; SOFT32-NEXT:    ldd [%fp+-80], %f0 ! 8-byte Folded Reload
 ; SOFT32-NEXT:    std %f0, [%fp+-40]
 ; SOFT32-NEXT:    ldd [%fp+-88], %f0 ! 8-byte Folded Reload
-; SOFT32-NEXT:    std %f0, [%fp+-64]
+; SOFT32-NEXT:    std %f0, [%fp+-48]
+; SOFT32-NEXT:    ldd [%fp+-96], %f0 ! 8-byte Folded Reload
+; SOFT32-NEXT:    std %f0, [%fp+-56]
 ; SOFT32-NEXT:    mov 1, %i0
 ; SOFT32-NEXT:    cmp %o0, 0
 ; SOFT32-NEXT:    ldd [%fp+-72], %f0 ! 8-byte Folded Reload
-; SOFT32-NEXT:    std %f0, [%fp+-56]
+; SOFT32-NEXT:    std %f0, [%fp+-64]
 ; SOFT32-NEXT:    bne .LBB14_2
 ; SOFT32-NEXT:    mov %i0, %i1
 ; SOFT32-NEXT:  ! %bb.1:
@@ -726,20 +726,20 @@ define i32 @fcmps_oeq(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
 ; SOFT64-NEXT:    std %f4, [%fp+1951]
 ; SOFT64-NEXT:    std %f6, [%fp+1959] ! 16-byte Folded Spill
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_fge
 ; SOFT64-NEXT:    add %fp, 2015, %o1
 ; SOFT64-NEXT:    mov %g0, %i0
 ; SOFT64-NEXT:    ldd [%fp+1967], %f0
 ; SOFT64-NEXT:    ldd [%fp+1975], %f2 ! 16-byte Folded Reload
-; SOFT64-NEXT:    std %f0, [%fp+1999]
 ; SOFT64-NEXT:    std %f2, [%fp+2007]
+; SOFT64-NEXT:    std %f0, [%fp+1999]
 ; SOFT64-NEXT:    ldd [%fp+1951], %f0
 ; SOFT64-NEXT:    ldd [%fp+1959], %f2 ! 16-byte Folded Reload
-; SOFT64-NEXT:    std %f0, [%fp+1983]
 ; SOFT64-NEXT:    std %f2, [%fp+1991]
+; SOFT64-NEXT:    std %f0, [%fp+1983]
 ; SOFT64-NEXT:    cmp %o0, 0
 ; SOFT64-NEXT:    movne %icc, 1, %i0
 ; SOFT64-NEXT:    add %fp, 1999, %o0
@@ -765,12 +765,12 @@ define i32 @fcmps_ogt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_fgt
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -789,8 +789,8 @@ define i32 @fcmps_ogt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_fgt
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -811,12 +811,12 @@ define i32 @fcmps_oge(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_fge
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -835,8 +835,8 @@ define i32 @fcmps_oge(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_fge
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -857,12 +857,12 @@ define i32 @fcmps_olt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_flt
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -881,8 +881,8 @@ define i32 @fcmps_olt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_flt
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -903,12 +903,12 @@ define i32 @fcmps_ole(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_fle
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -927,8 +927,8 @@ define i32 @fcmps_ole(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_fle
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -949,12 +949,12 @@ define i32 @fcmps_one(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmpe
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -974,8 +974,8 @@ define i32 @fcmps_one(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmpe
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -997,12 +997,12 @@ define i32 @fcmps_ord(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmpe
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -1021,8 +1021,8 @@ define i32 @fcmps_ord(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmpe
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -1043,12 +1043,12 @@ define i32 @fcmps_ueq(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmpe
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -1068,8 +1068,8 @@ define i32 @fcmps_ueq(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmpe
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -1091,12 +1091,12 @@ define i32 @fcmps_ugt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_fle
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -1115,8 +1115,8 @@ define i32 @fcmps_ugt(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_fle
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -1137,12 +1137,12 @@ define i32 @fcmps_uge(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_flt
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -1161,8 +1161,8 @@ define i32 @fcmps_uge(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_flt
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -1183,12 +1183,12 @@ define i32 @fcmps_ult(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_fge
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -1207,8 +1207,8 @@ define i32 @fcmps_ult(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_fge
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -1229,12 +1229,12 @@ define i32 @fcmps_ule(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_fgt
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -1253,8 +1253,8 @@ define i32 @fcmps_ule(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_fgt
 ; SOFT64-NEXT:    add %fp, 2015, %o1
@@ -1275,29 +1275,29 @@ define i32 @fcmps_une(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -192, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f2
 ; SOFT32-NEXT:    std %f2, [%fp+-80] ! 8-byte Folded Spill
-; SOFT32-NEXT:    ldd [%i0], %f6
-; SOFT32-NEXT:    std %f6, [%fp+-96] ! 8-byte Folded Spill
-; SOFT32-NEXT:    ldd [%i1], %f4
+; SOFT32-NEXT:    ldd [%i0], %f4
 ; SOFT32-NEXT:    std %f4, [%fp+-88] ! 8-byte Folded Spill
-; SOFT32-NEXT:    ldd [%i1+8], %f0
+; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    std %f6, [%fp+-96] ! 8-byte Folded Spill
+; SOFT32-NEXT:    ldd [%i1], %f0
 ; SOFT32-NEXT:    std %f0, [%fp+-72] ! 8-byte Folded Spill
 ; SOFT32-NEXT:    std %f2, [%fp+-8]
-; SOFT32-NEXT:    std %f6, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f0, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-16]
+; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f0, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_fge
 ; SOFT32-NEXT:    add %fp, -32, %o1
-; SOFT32-NEXT:    ldd [%fp+-96], %f0 ! 8-byte Folded Reload
-; SOFT32-NEXT:    std %f0, [%fp+-48]
 ; SOFT32-NEXT:    ldd [%fp+-80], %f0 ! 8-byte Folded Reload
 ; SOFT32-NEXT:    std %f0, [%fp+-40]
 ; SOFT32-NEXT:    ldd [%fp+-88], %f0 ! 8-byte Folded Reload
-; SOFT32-NEXT:    std %f0, [%fp+-64]
+; SOFT32-NEXT:    std %f0, [%fp+-48]
+; SOFT32-NEXT:    ldd [%fp+-96], %f0 ! 8-byte Folded Reload
+; SOFT32-NEXT:    std %f0, [%fp+-56]
 ; SOFT32-NEXT:    mov 1, %i0
 ; SOFT32-NEXT:    cmp %o0, 0
 ; SOFT32-NEXT:    ldd [%fp+-72], %f0 ! 8-byte Folded Reload
-; SOFT32-NEXT:    std %f0, [%fp+-56]
+; SOFT32-NEXT:    std %f0, [%fp+-64]
 ; SOFT32-NEXT:    bne .LBB26_2
 ; SOFT32-NEXT:    mov %i0, %i1
 ; SOFT32-NEXT:  ! %bb.1:
@@ -1334,20 +1334,20 @@ define i32 @fcmps_une(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
 ; SOFT64-NEXT:    std %f4, [%fp+1951]
 ; SOFT64-NEXT:    std %f6, [%fp+1959] ! 16-byte Folded Spill
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_fge
 ; SOFT64-NEXT:    add %fp, 2015, %o1
 ; SOFT64-NEXT:    mov %g0, %i0
 ; SOFT64-NEXT:    ldd [%fp+1967], %f0
 ; SOFT64-NEXT:    ldd [%fp+1975], %f2 ! 16-byte Folded Reload
-; SOFT64-NEXT:    std %f0, [%fp+1999]
 ; SOFT64-NEXT:    std %f2, [%fp+2007]
+; SOFT64-NEXT:    std %f0, [%fp+1999]
 ; SOFT64-NEXT:    ldd [%fp+1951], %f0
 ; SOFT64-NEXT:    ldd [%fp+1959], %f2 ! 16-byte Folded Reload
-; SOFT64-NEXT:    std %f0, [%fp+1983]
 ; SOFT64-NEXT:    std %f2, [%fp+1991]
+; SOFT64-NEXT:    std %f0, [%fp+1983]
 ; SOFT64-NEXT:    cmp %o0, 0
 ; SOFT64-NEXT:    movne %icc, 1, %i0
 ; SOFT64-NEXT:    add %fp, 1999, %o0
@@ -1373,12 +1373,12 @@ define i32 @fcmps_uno(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT32-NEXT:    save %sp, -128, %sp
 ; SOFT32-NEXT:    ldd [%i0+8], %f0
 ; SOFT32-NEXT:    ldd [%i0], %f2
-; SOFT32-NEXT:    ldd [%i1], %f4
-; SOFT32-NEXT:    ldd [%i1+8], %f6
+; SOFT32-NEXT:    ldd [%i1+8], %f4
+; SOFT32-NEXT:    ldd [%i1], %f6
 ; SOFT32-NEXT:    std %f0, [%fp+-8]
 ; SOFT32-NEXT:    std %f2, [%fp+-16]
-; SOFT32-NEXT:    std %f4, [%fp+-32]
-; SOFT32-NEXT:    std %f6, [%fp+-24]
+; SOFT32-NEXT:    std %f4, [%fp+-24]
+; SOFT32-NEXT:    std %f6, [%fp+-32]
 ; SOFT32-NEXT:    add %fp, -16, %o0
 ; SOFT32-NEXT:    call _Q_cmpe
 ; SOFT32-NEXT:    add %fp, -32, %o1
@@ -1397,8 +1397,8 @@ define i32 @fcmps_uno(fp128 %a, fp128 %b) nounwind strictfp {
 ; SOFT64-NEXT:    save %sp, -208, %sp
 ; SOFT64-NEXT:    std %f2, [%fp+2039]
 ; SOFT64-NEXT:    std %f0, [%fp+2031]
-; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    std %f6, [%fp+2023]
+; SOFT64-NEXT:    std %f4, [%fp+2015]
 ; SOFT64-NEXT:    add %fp, 2031, %o0
 ; SOFT64-NEXT:    call _Qp_cmpe
 ; SOFT64-NEXT:    add %fp, 2015, %o1

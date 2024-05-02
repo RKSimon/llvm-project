@@ -158,45 +158,39 @@ define <8 x bfloat> @load_vector8_bf(ptr %addr) {
 ; HARD:       @ %bb.0: @ %entry
 ; HARD-NEXT:    .save {r4, r5, r11, lr}
 ; HARD-NEXT:    push {r4, r5, r11, lr}
-; HARD-NEXT:    add r1, r0, #8
-; HARD-NEXT:    vld1.32 {d16[0]}, [r0:32]
-; HARD-NEXT:    vld1.32 {d17[0]}, [r1:32]
-; HARD-NEXT:    add r1, r0, #4
-; HARD-NEXT:    add r0, r0, #12
-; HARD-NEXT:    vld1.32 {d17[1]}, [r0:32]
-; HARD-NEXT:    vld1.32 {d16[1]}, [r1:32]
-; HARD-NEXT:    vmov.u16 r0, d17[3]
-; HARD-NEXT:    vmov.u16 r1, d17[2]
-; HARD-NEXT:    vmov.u16 r2, d17[1]
-; HARD-NEXT:    vmov.u16 r3, d17[0]
-; HARD-NEXT:    vmov.u16 r4, d16[1]
-; HARD-NEXT:    vmov.u16 r5, d16[0]
-; HARD-NEXT:    vmov.f16 s0, r0
-; HARD-NEXT:    vmov.u16 r0, d16[3]
-; HARD-NEXT:    vmov.f16 r12, s0
-; HARD-NEXT:    vmov.f16 s0, r1
-; HARD-NEXT:    vmov.u16 r1, d16[2]
-; HARD-NEXT:    vmov.f16 lr, s0
-; HARD-NEXT:    vmov.f16 s0, r2
-; HARD-NEXT:    vmov.f16 r2, s0
-; HARD-NEXT:    vmov.f16 s0, r3
-; HARD-NEXT:    vmov.f16 r3, s0
-; HARD-NEXT:    vmov.f16 s0, r0
-; HARD-NEXT:    vmov.f16 r0, s0
-; HARD-NEXT:    vmov.f16 s0, r1
-; HARD-NEXT:    vmov s7, r12
-; HARD-NEXT:    vmov.f16 r1, s0
-; HARD-NEXT:    vmov.f16 s0, r4
-; HARD-NEXT:    vmov s6, lr
-; HARD-NEXT:    vmov.f16 r4, s0
+; HARD-NEXT:    vldmia r0, {s0, s1, s2, s3}
+; HARD-NEXT:    vmov.u16 r0, d1[3]
+; HARD-NEXT:    vmov.u16 r1, d1[2]
+; HARD-NEXT:    vmov.u16 r3, d1[0]
+; HARD-NEXT:    vmov.u16 r2, d1[1]
+; HARD-NEXT:    vmov.u16 r4, d0[1]
+; HARD-NEXT:    vmov.u16 r5, d0[0]
+; HARD-NEXT:    vmov.f16 s4, r0
+; HARD-NEXT:    vmov.u16 r0, d0[3]
+; HARD-NEXT:    vmov.f16 r12, s4
+; HARD-NEXT:    vmov.f16 s4, r1
+; HARD-NEXT:    vmov.u16 r1, d0[2]
+; HARD-NEXT:    vmov.f16 s2, r3
+; HARD-NEXT:    vmov.f16 lr, s4
+; HARD-NEXT:    vmov.f16 r3, s2
+; HARD-NEXT:    vmov.f16 s4, r2
 ; HARD-NEXT:    vmov.f16 s0, r5
-; HARD-NEXT:    vmov s5, r2
+; HARD-NEXT:    vmov.f16 r2, s4
 ; HARD-NEXT:    vmov.f16 r5, s0
+; HARD-NEXT:    vmov.f16 s2, r0
+; HARD-NEXT:    vmov.f16 r0, s2
+; HARD-NEXT:    vmov.f16 s2, r1
+; HARD-NEXT:    vmov s7, r12
+; HARD-NEXT:    vmov.f16 r1, s2
+; HARD-NEXT:    vmov.f16 s2, r4
 ; HARD-NEXT:    vmov s4, r3
+; HARD-NEXT:    vmov.f16 r4, s2
+; HARD-NEXT:    vmov s5, r2
+; HARD-NEXT:    vmov s0, r5
+; HARD-NEXT:    vmov s6, lr
 ; HARD-NEXT:    vmov s3, r0
 ; HARD-NEXT:    vmov s2, r1
 ; HARD-NEXT:    vmov s1, r4
-; HARD-NEXT:    vmov s0, r5
 ; HARD-NEXT:    pop {r4, r5, r11, pc}
 ;
 ; HARD-BF16-LABEL: load_vector8_bf:
@@ -328,7 +322,7 @@ define void @extract_vector8_bf(<8 x bfloat> %a, ptr %p) {
 ; SOFT-LABEL: extract_vector8_bf:
 ; SOFT:       @ %bb.0:
 ; SOFT-NEXT:    ldr r0, [sp, #16]
-; SOFT-NEXT:    ldr r1, [sp, #12]
+; SOFT-NEXT:    ldrh r1, [sp, #12]
 ; SOFT-NEXT:    strh r1, [r0]
 ; SOFT-NEXT:    bx lr
 ;
@@ -458,10 +452,9 @@ define <5 x bfloat> @identity_vector5_bf(float %ignored, <5 x bfloat> %a) nounwi
 ;
 ; SOFT-BF16-LABEL: identity_vector5_bf:
 ; SOFT-BF16:       @ %bb.0:
-; SOFT-BF16-NEXT:    vldr d16, [sp]
 ; SOFT-BF16-NEXT:    mov r1, r3
 ; SOFT-BF16-NEXT:    mov r0, r2
-; SOFT-BF16-NEXT:    vmov r2, r3, d16
+; SOFT-BF16-NEXT:    ldm sp, {r2, r3}
 ; SOFT-BF16-NEXT:    bx lr
   ret <5 x bfloat> %a
 }

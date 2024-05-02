@@ -235,8 +235,8 @@ define <3 x bfloat> @v_uitofp_v3i1_to_v3bf16(<3 x i1> %num) {
 ; GFX7-NEXT:    v_and_b32_e32 v1, 0x3f80, v1
 ; GFX7-NEXT:    v_bfe_i32 v0, v0, 0, 1
 ; GFX7-NEXT:    v_and_b32_e32 v2, 0x3f80, v2
-; GFX7-NEXT:    v_and_b32_e32 v0, 0x3f80, v0
 ; GFX7-NEXT:    v_lshlrev_b32_e32 v1, 16, v1
+; GFX7-NEXT:    v_and_b32_e32 v0, 0x3f80, v0
 ; GFX7-NEXT:    v_or_b32_e32 v0, v0, v1
 ; GFX7-NEXT:    v_mov_b32_e32 v1, v2
 ; GFX7-NEXT:    s_setpc_b64 s[30:31]
@@ -802,8 +802,8 @@ define <3 x bfloat> @v_sitofp_v3i1_to_v3bf16(<3 x i1> %num) {
 ; GFX7-NEXT:    v_and_b32_e32 v1, 0xbf80, v1
 ; GFX7-NEXT:    v_bfe_i32 v0, v0, 0, 1
 ; GFX7-NEXT:    v_and_b32_e32 v2, 0xbf80, v2
-; GFX7-NEXT:    v_and_b32_e32 v0, 0xbf80, v0
 ; GFX7-NEXT:    v_lshlrev_b32_e32 v1, 16, v1
+; GFX7-NEXT:    v_and_b32_e32 v0, 0xbf80, v0
 ; GFX7-NEXT:    v_or_b32_e32 v0, v0, v1
 ; GFX7-NEXT:    v_mov_b32_e32 v1, v2
 ; GFX7-NEXT:    s_setpc_b64 s[30:31]

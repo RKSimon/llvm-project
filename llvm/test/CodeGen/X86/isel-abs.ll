@@ -71,9 +71,9 @@ define i16 @abs_i16(i16 %a) nounwind {
 ;
 ; DAG-X86-LABEL: abs_i16:
 ; DAG-X86:       # %bb.0:
-; DAG-X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
-; DAG-X86-NEXT:    movswl %ax, %ecx
-; DAG-X86-NEXT:    sarl $15, %ecx
+; DAG-X86-NEXT:    movswl {{[0-9]+}}(%esp), %eax
+; DAG-X86-NEXT:    movl %eax, %ecx
+; DAG-X86-NEXT:    shrl $15, %ecx
 ; DAG-X86-NEXT:    xorl %ecx, %eax
 ; DAG-X86-NEXT:    subl %ecx, %eax
 ; DAG-X86-NEXT:    # kill: def $ax killed $ax killed $eax
@@ -83,7 +83,7 @@ define i16 @abs_i16(i16 %a) nounwind {
 ; FASTISEL-X86:       # %bb.0:
 ; FASTISEL-X86-NEXT:    movzwl {{[0-9]+}}(%esp), %eax
 ; FASTISEL-X86-NEXT:    movswl %ax, %ecx
-; FASTISEL-X86-NEXT:    sarl $15, %ecx
+; FASTISEL-X86-NEXT:    shrl $15, %ecx
 ; FASTISEL-X86-NEXT:    xorl %ecx, %eax
 ; FASTISEL-X86-NEXT:    subl %ecx, %eax
 ; FASTISEL-X86-NEXT:    # kill: def $ax killed $ax killed $eax
@@ -263,7 +263,7 @@ define i15 @abs_i15(i15 %a) nounwind {
 ; DAG-X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; DAG-X86-NEXT:    leal (%eax,%eax), %ecx
 ; DAG-X86-NEXT:    movswl %cx, %ecx
-; DAG-X86-NEXT:    sarl $15, %ecx
+; DAG-X86-NEXT:    shrl $15, %ecx
 ; DAG-X86-NEXT:    xorl %ecx, %eax
 ; DAG-X86-NEXT:    subl %ecx, %eax
 ; DAG-X86-NEXT:    # kill: def $ax killed $ax killed $eax
@@ -274,7 +274,7 @@ define i15 @abs_i15(i15 %a) nounwind {
 ; FASTISEL-X86-NEXT:    movzwl {{[0-9]+}}(%esp), %eax
 ; FASTISEL-X86-NEXT:    leal (%eax,%eax), %ecx
 ; FASTISEL-X86-NEXT:    movswl %cx, %ecx
-; FASTISEL-X86-NEXT:    sarl $15, %ecx
+; FASTISEL-X86-NEXT:    shrl $15, %ecx
 ; FASTISEL-X86-NEXT:    xorl %ecx, %eax
 ; FASTISEL-X86-NEXT:    subl %ecx, %eax
 ; FASTISEL-X86-NEXT:    # kill: def $ax killed $ax killed $eax

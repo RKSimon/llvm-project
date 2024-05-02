@@ -5382,9 +5382,9 @@ define <2 x i64> @clmulh_v2i64_vx(<2 x i64> %a, i64 %b) nounwind {
 ; RV32-LABEL: clmulh_v2i64_vx:
 ; RV32:       # %bb.0:
 ; RV32-NEXT:    addi sp, sp, -16
-; RV32-NEXT:    sw a1, 4(sp)
-; RV32-NEXT:    sw a0, 0(sp)
-; RV32-NEXT:    mv a0, sp
+; RV32-NEXT:    sw a1, 12(sp)
+; RV32-NEXT:    sw a0, 8(sp)
+; RV32-NEXT:    addi a0, sp, 8
 ; RV32-NEXT:    vsetivli zero, 2, e64, m1, ta, ma
 ; RV32-NEXT:    vlse64.v v10, (a0), zero
 ; RV32-NEXT:    li a0, 56
@@ -5394,11 +5394,11 @@ define <2 x i64> @clmulh_v2i64_vx(<2 x i64> %a, i64 %b) nounwind {
 ; RV32-NEXT:    lui a3, 1044480
 ; RV32-NEXT:    vsrl.vi v13, v10, 24
 ; RV32-NEXT:    lui a2, 16
-; RV32-NEXT:    addi a4, sp, 8
+; RV32-NEXT:    mv a4, sp
 ; RV32-NEXT:    addi a2, a2, -256
 ; RV32-NEXT:    vsrl.vi v14, v10, 8
-; RV32-NEXT:    sw a3, 8(sp)
-; RV32-NEXT:    sw zero, 12(sp)
+; RV32-NEXT:    sw a3, 0(sp)
+; RV32-NEXT:    sw zero, 4(sp)
 ; RV32-NEXT:    vlse64.v v9, (a4), zero
 ; RV32-NEXT:    vand.vx v12, v12, a2
 ; RV32-NEXT:    lui a3, 4080
@@ -5805,20 +5805,20 @@ define <2 x i64> @clmulh_v2i64_vx(<2 x i64> %a, i64 %b) nounwind {
 ; RV32ZVBC32E-NEXT:    li a2, 56
 ; RV32ZVBC32E-NEXT:    vsetivli zero, 2, e64, m1, ta, ma
 ; RV32ZVBC32E-NEXT:    vsrl.vx v10, v8, a2
-; RV32ZVBC32E-NEXT:    mv a4, sp
+; RV32ZVBC32E-NEXT:    addi a4, sp, 8
 ; RV32ZVBC32E-NEXT:    li a3, 40
 ; RV32ZVBC32E-NEXT:    lui a5, 16
 ; RV32ZVBC32E-NEXT:    vsrl.vx v9, v8, a3
-; RV32ZVBC32E-NEXT:    sw a1, 4(sp)
-; RV32ZVBC32E-NEXT:    sw a0, 0(sp)
+; RV32ZVBC32E-NEXT:    sw a1, 12(sp)
+; RV32ZVBC32E-NEXT:    sw a0, 8(sp)
 ; RV32ZVBC32E-NEXT:    vlse64.v v11, (a4), zero
 ; RV32ZVBC32E-NEXT:    vsrl.vi v12, v8, 24
 ; RV32ZVBC32E-NEXT:    lui a1, 1044480
 ; RV32ZVBC32E-NEXT:    addi a0, a5, -256
 ; RV32ZVBC32E-NEXT:    vand.vx v13, v9, a0
-; RV32ZVBC32E-NEXT:    sw a1, 8(sp)
-; RV32ZVBC32E-NEXT:    sw zero, 12(sp)
-; RV32ZVBC32E-NEXT:    addi a1, sp, 8
+; RV32ZVBC32E-NEXT:    sw a1, 0(sp)
+; RV32ZVBC32E-NEXT:    sw zero, 4(sp)
+; RV32ZVBC32E-NEXT:    mv a1, sp
 ; RV32ZVBC32E-NEXT:    vsrl.vi v14, v8, 8
 ; RV32ZVBC32E-NEXT:    vlse64.v v9, (a1), zero
 ; RV32ZVBC32E-NEXT:    lui a1, 4080

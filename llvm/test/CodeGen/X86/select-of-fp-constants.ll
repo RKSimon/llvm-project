@@ -98,22 +98,25 @@ define float @fcmp_select_fp_constants(float %x) nounwind readnone {
 define double @trunc_nuw_select_fp_constants(i32 %x) nounwind {
 ; X86-LABEL: trunc_nuw_select_fp_constants:
 ; X86:       # %bb.0:
-; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
-; X86-NEXT:    andl $1, %eax
+; X86-NEXT:    xorl %eax, %eax
+; X86-NEXT:    cmpl $0, {{[0-9]+}}(%esp)
+; X86-NEXT:    setne %al
 ; X86-NEXT:    fldl {{\.?LCPI[0-9]+_[0-9]+}}(,%eax,8)
 ; X86-NEXT:    retl
 ;
 ; X64-SSE-LABEL: trunc_nuw_select_fp_constants:
 ; X64-SSE:       # %bb.0:
-; X64-SSE-NEXT:    # kill: def $edi killed $edi def $rdi
-; X64-SSE-NEXT:    andl $1, %edi
+; X64-SSE-NEXT:    xorl %eax, %eax
+; X64-SSE-NEXT:    testl %edi, %edi
+; X64-SSE-NEXT:    setne %al
 ; X64-SSE-NEXT:    movsd {{.*#+}} xmm0 = mem[0],zero
 ; X64-SSE-NEXT:    retq
 ;
 ; X64-AVX-LABEL: trunc_nuw_select_fp_constants:
 ; X64-AVX:       # %bb.0:
-; X64-AVX-NEXT:    # kill: def $edi killed $edi def $rdi
-; X64-AVX-NEXT:    andl $1, %edi
+; X64-AVX-NEXT:    xorl %eax, %eax
+; X64-AVX-NEXT:    testl %edi, %edi
+; X64-AVX-NEXT:    setne %al
 ; X64-AVX-NEXT:    vmovsd {{.*#+}} xmm0 = mem[0],zero
 ; X64-AVX-NEXT:    retq
   %t = trunc nuw i32 %x to i1

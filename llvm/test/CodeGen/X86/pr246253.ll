@@ -6,10 +6,9 @@ define <16 x i8> @PR246253(<16 x i8> %a0) {
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[0,0,1,1]
 ; CHECK-NEXT:    pand {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm0
-; CHECK-NEXT:    movsd {{.*#+}} xmm1 = [1.2697487098120036E-321,0.0E+0]
-; CHECK-NEXT:    movsd {{.*#+}} xmm2 = [3.2379580231497775E-319,0.0E+0]
-; CHECK-NEXT:    xorps %xmm1, %xmm2
-; CHECK-NEXT:    shufps {{.*#+}} xmm0 = xmm0[0,1],xmm2[0,2]
+; CHECK-NEXT:    movss {{.*#+}} xmm1 = [65537,0,0,0]
+; CHECK-NEXT:    xorps {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm1
+; CHECK-NEXT:    shufps {{.*#+}} xmm0 = xmm0[0,1],xmm1[0,2]
 ; CHECK-NEXT:    retq
   %i = insertelement <2 x i8> splat (i8 1), i8 0, i64 1
   %i1 = shufflevector <16 x i8> zeroinitializer, <16 x i8> %a0, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 16, i32 5, i32 18, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 15>

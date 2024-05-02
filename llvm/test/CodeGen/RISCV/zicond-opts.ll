@@ -659,9 +659,7 @@ define i32 @clmul_known_one_bit(i32 %a, i32 %b) {
 ; RV32ZICOND-LABEL: clmul_known_one_bit:
 ; RV32ZICOND:       # %bb.0:
 ; RV32ZICOND-NEXT:    andi a1, a1, 2
-; RV32ZICOND-NEXT:    addi a1, a1, 1
 ; RV32ZICOND-NEXT:    slli a2, a0, 1
-; RV32ZICOND-NEXT:    andi a1, a1, 2
 ; RV32ZICOND-NEXT:    czero.eqz a1, a2, a1
 ; RV32ZICOND-NEXT:    xor a0, a0, a1
 ; RV32ZICOND-NEXT:    ret

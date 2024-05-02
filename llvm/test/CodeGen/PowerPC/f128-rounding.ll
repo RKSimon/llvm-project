@@ -53,8 +53,8 @@ define void @qp_trunc(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl truncf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -113,8 +113,8 @@ define void @qp_rint(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl rintf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -173,8 +173,8 @@ define void @qp_nearbyint(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl nearbyintf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -233,8 +233,8 @@ define void @qp_round(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl roundf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -293,8 +293,8 @@ define void @qp_floor(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl floorf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)
@@ -353,8 +353,8 @@ define void @qp_ceil(ptr nocapture readonly %a, ptr nocapture %res) {
 ; CHECK-PPC64-NEXT:    mr r3, r5
 ; CHECK-PPC64-NEXT:    bl ceilf128
 ; CHECK-PPC64-NEXT:    nop
-; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    std r4, 8(r30)
+; CHECK-PPC64-NEXT:    std r3, 0(r30)
 ; CHECK-PPC64-NEXT:    ld r30, 112(r1) # 8-byte Folded Reload
 ; CHECK-PPC64-NEXT:    addi r1, r1, 128
 ; CHECK-PPC64-NEXT:    ld r0, 16(r1)

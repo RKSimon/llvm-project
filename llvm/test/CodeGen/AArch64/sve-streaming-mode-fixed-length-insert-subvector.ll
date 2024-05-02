@@ -6,13 +6,21 @@
 target triple = "aarch64-unknown-linux-gnu"
 
 define <8 x i8> @insert_subvector_v8i8_hi_poison(<4 x i16> %vec) {
-; CHECK-LABEL: insert_subvector_v8i8_hi_poison:
-; CHECK:       // %bb.0:
-; CHECK-NEXT:    mov z1.h, z0.h[1]
-; CHECK-NEXT:    zip1 z0.s, z0.s, z1.s
-; CHECK-NEXT:    zip1 z0.d, z0.d, z0.d
-; CHECK-NEXT:    uzp1 z0.h, z0.h, z0.h
-; CHECK-NEXT:    ret
+; SVE-LABEL: insert_subvector_v8i8_hi_poison:
+; SVE:       // %bb.0:
+; SVE-NEXT:    uunpklo z0.s, z0.h
+; SVE-NEXT:    ptrue p0.s, vl2
+; SVE-NEXT:    splice z0.s, p0, z0.s, z0.s
+; SVE-NEXT:    uzp1 z0.h, z0.h, z0.h
+; SVE-NEXT:    ret
+;
+; SME-LABEL: insert_subvector_v8i8_hi_poison:
+; SME:       // %bb.0:
+; SME-NEXT:    uunpklo z1.s, z0.h
+; SME-NEXT:    ptrue p0.s, vl2
+; SME-NEXT:    splice z0.s, p0, { z0.s, z1.s }
+; SME-NEXT:    uzp1 z0.h, z0.h, z0.h
+; SME-NEXT:    ret
 ;
 ; NONEON-NOSVE-LABEL: insert_subvector_v8i8_hi_poison:
 ; NONEON-NOSVE:       // %bb.0:
@@ -138,9 +146,8 @@ define <4 x float> @insert_subvector_v4f32_lo(<4 x float> %dst, <2 x float> %src
 ; NONEON-NOSVE:       // %bb.0:
 ; NONEON-NOSVE-NEXT:    str q0, [sp, #-32]!
 ; NONEON-NOSVE-NEXT:    .cfi_def_cfa_offset 32
-; NONEON-NOSVE-NEXT:    ldr x8, [sp, #8]
-; NONEON-NOSVE-NEXT:    str d1, [sp, #16]
-; NONEON-NOSVE-NEXT:    str x8, [sp, #24]
+; NONEON-NOSVE-NEXT:    ldr d0, [sp, #8]
+; NONEON-NOSVE-NEXT:    stp d1, d0, [sp, #16]
 ; NONEON-NOSVE-NEXT:    ldr q0, [sp, #16]
 ; NONEON-NOSVE-NEXT:    add sp, sp, #32
 ; NONEON-NOSVE-NEXT:    ret

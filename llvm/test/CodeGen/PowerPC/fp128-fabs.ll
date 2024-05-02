@@ -24,7 +24,10 @@ define i1 @msb_set(ppc_fp128 %x) {
 ;
 ; BE32-LABEL: msb_set:
 ; BE32:       # %bb.0: # %entry
+; BE32-NEXT:    stwu 1, -32(1)
+; BE32-NEXT:    .cfi_def_cfa_offset 32
 ; BE32-NEXT:    li 3, 0
+; BE32-NEXT:    addi 1, 1, 32
 ; BE32-NEXT:    blr
 entry:
   %a = call ppc_fp128 @llvm.fabs.ppcf128(ppc_fp128 %x)
@@ -51,7 +54,10 @@ define i1 @fabs_clears_sign_be(ppc_fp128 %x) {
 ;
 ; BE32-LABEL: fabs_clears_sign_be:
 ; BE32:       # %bb.0: # %entry
+; BE32-NEXT:    stwu 1, -32(1)
+; BE32-NEXT:    .cfi_def_cfa_offset 32
 ; BE32-NEXT:    li 3, 0
+; BE32-NEXT:    addi 1, 1, 32
 ; BE32-NEXT:    blr
 entry:
   %neg = fneg ppc_fp128 %x

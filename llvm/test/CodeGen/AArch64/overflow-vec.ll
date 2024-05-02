@@ -4323,25 +4323,21 @@ define <2 x i128> @smul_v2i128(<2 x i128> %a, <2 x i128> %b) {
 ; CHECK-SD-NEXT:    adc x10, x11, x10
 ; CHECK-SD-NEXT:    asr x11, x16, #63
 ; CHECK-SD-NEXT:    asr x17, x10, #63
+; CHECK-SD-NEXT:    mul x18, x0, x4
 ; CHECK-SD-NEXT:    adds x10, x16, x10
-; CHECK-SD-NEXT:    mul x16, x0, x4
+; CHECK-SD-NEXT:    asr x16, x14, #63
 ; CHECK-SD-NEXT:    adc x11, x11, x17
 ; CHECK-SD-NEXT:    adds x10, x13, x10
-; CHECK-SD-NEXT:    asr x13, x14, #63
-; CHECK-SD-NEXT:    asr x17, x9, #63
+; CHECK-SD-NEXT:    mul x13, x2, x6
 ; CHECK-SD-NEXT:    adc x11, x15, x11
-; CHECK-SD-NEXT:    mul x15, x2, x6
-; CHECK-SD-NEXT:    eor x11, x11, x13
-; CHECK-SD-NEXT:    eor x10, x10, x13
-; CHECK-SD-NEXT:    eor x12, x12, x17
-; CHECK-SD-NEXT:    eor x8, x8, x17
-; CHECK-SD-NEXT:    orr x10, x10, x11
-; CHECK-SD-NEXT:    orr x8, x8, x12
-; CHECK-SD-NEXT:    cmp x10, #0
-; CHECK-SD-NEXT:    csel x0, x16, x0, ne
+; CHECK-SD-NEXT:    asr x15, x9, #63
+; CHECK-SD-NEXT:    cmp x10, x16
+; CHECK-SD-NEXT:    ccmp x11, x16, #0, eq
 ; CHECK-SD-NEXT:    csel x1, x14, x1, ne
-; CHECK-SD-NEXT:    cmp x8, #0
-; CHECK-SD-NEXT:    csel x2, x15, x2, ne
+; CHECK-SD-NEXT:    csel x0, x18, x0, ne
+; CHECK-SD-NEXT:    cmp x8, x15
+; CHECK-SD-NEXT:    ccmp x12, x15, #0, eq
+; CHECK-SD-NEXT:    csel x2, x13, x2, ne
 ; CHECK-SD-NEXT:    csel x3, x9, x3, ne
 ; CHECK-SD-NEXT:    ldp x20, x19, [sp], #16 // 16-byte Folded Reload
 ; CHECK-SD-NEXT:    ret
@@ -4991,13 +4987,12 @@ define <3 x i128> @umul_v3i128(<3 x i128> %a, <3 x i128> %b) {
 define <3 x i128> @smul_v3i128(<3 x i128> %a, <3 x i128> %b) {
 ; CHECK-SD-LABEL: smul_v3i128:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    str x29, [sp, #-96]! // 8-byte Folded Spill
-; CHECK-SD-NEXT:    stp x28, x27, [sp, #16] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    stp x26, x25, [sp, #32] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    stp x24, x23, [sp, #48] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    stp x22, x21, [sp, #64] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    stp x20, x19, [sp, #80] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    .cfi_def_cfa_offset 96
+; CHECK-SD-NEXT:    stp x28, x27, [sp, #-80]! // 16-byte Folded Spill
+; CHECK-SD-NEXT:    stp x26, x25, [sp, #16] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    stp x24, x23, [sp, #32] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    stp x22, x21, [sp, #48] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    stp x20, x19, [sp, #64] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    .cfi_def_cfa_offset 80
 ; CHECK-SD-NEXT:    .cfi_offset w19, -8
 ; CHECK-SD-NEXT:    .cfi_offset w20, -16
 ; CHECK-SD-NEXT:    .cfi_offset w21, -24
@@ -5008,16 +5003,15 @@ define <3 x i128> @smul_v3i128(<3 x i128> %a, <3 x i128> %b) {
 ; CHECK-SD-NEXT:    .cfi_offset w26, -64
 ; CHECK-SD-NEXT:    .cfi_offset w27, -72
 ; CHECK-SD-NEXT:    .cfi_offset w28, -80
-; CHECK-SD-NEXT:    .cfi_offset w29, -96
-; CHECK-SD-NEXT:    ldp x8, x12, [sp, #112]
+; CHECK-SD-NEXT:    ldp x8, x12, [sp, #96]
 ; CHECK-SD-NEXT:    asr x10, x5, #63
-; CHECK-SD-NEXT:    ldp x18, x22, [sp, #96]
-; CHECK-SD-NEXT:    asr x20, x3, #63
-; CHECK-SD-NEXT:    asr x28, x1, #63
-; CHECK-SD-NEXT:    umulh x29, x1, x6
-; CHECK-SD-NEXT:    asr x15, x12, #63
+; CHECK-SD-NEXT:    asr x19, x1, #63
+; CHECK-SD-NEXT:    umulh x20, x0, x6
+; CHECK-SD-NEXT:    asr x23, x7, #63
+; CHECK-SD-NEXT:    ldr x26, [sp, #80]
+; CHECK-SD-NEXT:    asr x28, x3, #63
 ; CHECK-SD-NEXT:    umulh x11, x4, x8
-; CHECK-SD-NEXT:    asr x25, x22, #63
+; CHECK-SD-NEXT:    asr x15, x12, #63
 ; CHECK-SD-NEXT:    mul x13, x5, x8
 ; CHECK-SD-NEXT:    umulh x9, x5, x8
 ; CHECK-SD-NEXT:    mul x10, x10, x8
@@ -5031,79 +5025,73 @@ define <3 x i128> @smul_v3i128(<3 x i128> %a, <3 x i128> %b) {
 ; CHECK-SD-NEXT:    mul x12, x5, x12
 ; CHECK-SD-NEXT:    adc x11, x14, x15
 ; CHECK-SD-NEXT:    asr x15, x9, #63
-; CHECK-SD-NEXT:    umulh x21, x2, x18
+; CHECK-SD-NEXT:    mul x21, x1, x6
 ; CHECK-SD-NEXT:    asr x16, x11, #63
 ; CHECK-SD-NEXT:    adds x9, x9, x11
-; CHECK-SD-NEXT:    mul x23, x3, x18
+; CHECK-SD-NEXT:    umulh x18, x1, x6
 ; CHECK-SD-NEXT:    adc x15, x15, x16
 ; CHECK-SD-NEXT:    adds x9, x12, x9
-; CHECK-SD-NEXT:    umulh x19, x3, x18
+; CHECK-SD-NEXT:    mul x19, x19, x6
 ; CHECK-SD-NEXT:    adc x12, x17, x15
-; CHECK-SD-NEXT:    mul x20, x20, x18
-; CHECK-SD-NEXT:    adds x15, x23, x21
-; CHECK-SD-NEXT:    mul x26, x2, x22
-; CHECK-SD-NEXT:    umulh x24, x2, x22
-; CHECK-SD-NEXT:    adc x17, x19, x20
-; CHECK-SD-NEXT:    asr x19, x7, #63
-; CHECK-SD-NEXT:    mul x25, x2, x25
-; CHECK-SD-NEXT:    asr x23, x17, #63
-; CHECK-SD-NEXT:    adds x15, x26, x15
-; CHECK-SD-NEXT:    smulh x27, x3, x22
-; CHECK-SD-NEXT:    mul x22, x3, x22
-; CHECK-SD-NEXT:    adc x21, x24, x25
-; CHECK-SD-NEXT:    ldp x26, x25, [sp, #32] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    umulh x14, x0, x6
-; CHECK-SD-NEXT:    asr x24, x21, #63
-; CHECK-SD-NEXT:    adds x17, x17, x21
-; CHECK-SD-NEXT:    mul x11, x1, x6
-; CHECK-SD-NEXT:    adc x21, x23, x24
-; CHECK-SD-NEXT:    adds x17, x22, x17
-; CHECK-SD-NEXT:    ldp x24, x23, [sp, #48] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    mul x13, x28, x6
-; CHECK-SD-NEXT:    adc x21, x27, x21
-; CHECK-SD-NEXT:    ldp x28, x27, [sp, #16] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    mul x20, x0, x7
+; CHECK-SD-NEXT:    adds x15, x21, x20
+; CHECK-SD-NEXT:    mul x24, x0, x7
+; CHECK-SD-NEXT:    umulh x22, x0, x7
+; CHECK-SD-NEXT:    adc x17, x18, x19
+; CHECK-SD-NEXT:    mul x23, x0, x23
+; CHECK-SD-NEXT:    asr x21, x17, #63
+; CHECK-SD-NEXT:    adds x15, x24, x15
+; CHECK-SD-NEXT:    mul x13, x28, x26
+; CHECK-SD-NEXT:    ldr x28, [sp, #88]
+; CHECK-SD-NEXT:    smulh x25, x1, x7
+; CHECK-SD-NEXT:    asr x18, x28, #63
+; CHECK-SD-NEXT:    adc x20, x22, x23
+; CHECK-SD-NEXT:    ldp x24, x23, [sp, #32] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    mul x7, x1, x7
+; CHECK-SD-NEXT:    asr x22, x20, #63
+; CHECK-SD-NEXT:    adds x17, x17, x20
+; CHECK-SD-NEXT:    umulh x14, x2, x26
+; CHECK-SD-NEXT:    adc x20, x21, x22
+; CHECK-SD-NEXT:    mul x11, x3, x26
+; CHECK-SD-NEXT:    adds x17, x7, x17
+; CHECK-SD-NEXT:    umulh x27, x3, x26
+; CHECK-SD-NEXT:    adc x20, x25, x20
+; CHECK-SD-NEXT:    mul x19, x2, x28
 ; CHECK-SD-NEXT:    adds x11, x11, x14
-; CHECK-SD-NEXT:    umulh x16, x0, x7
-; CHECK-SD-NEXT:    adc x13, x29, x13
-; CHECK-SD-NEXT:    mul x19, x0, x19
-; CHECK-SD-NEXT:    adds x11, x20, x11
-; CHECK-SD-NEXT:    asr x20, x13, #63
-; CHECK-SD-NEXT:    mul x14, x1, x7
-; CHECK-SD-NEXT:    smulh x7, x1, x7
-; CHECK-SD-NEXT:    adc x16, x16, x19
-; CHECK-SD-NEXT:    asr x19, x10, #63
-; CHECK-SD-NEXT:    asr x22, x16, #63
+; CHECK-SD-NEXT:    umulh x16, x2, x28
+; CHECK-SD-NEXT:    adc x13, x27, x13
+; CHECK-SD-NEXT:    mul x18, x2, x18
+; CHECK-SD-NEXT:    adds x11, x19, x11
+; CHECK-SD-NEXT:    mul x7, x3, x28
+; CHECK-SD-NEXT:    smulh x14, x3, x28
+; CHECK-SD-NEXT:    adc x16, x16, x18
+; CHECK-SD-NEXT:    asr x18, x13, #63
+; CHECK-SD-NEXT:    asr x19, x16, #63
+; CHECK-SD-NEXT:    mul x21, x2, x26
 ; CHECK-SD-NEXT:    adds x13, x13, x16
-; CHECK-SD-NEXT:    mul x16, x2, x18
-; CHECK-SD-NEXT:    eor x12, x12, x19
-; CHECK-SD-NEXT:    eor x9, x9, x19
-; CHECK-SD-NEXT:    adc x18, x20, x22
-; CHECK-SD-NEXT:    adds x13, x14, x13
-; CHECK-SD-NEXT:    asr x14, x11, #63
+; CHECK-SD-NEXT:    asr x16, x11, #63
+; CHECK-SD-NEXT:    ldp x26, x25, [sp, #16] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    adc x18, x18, x19
+; CHECK-SD-NEXT:    adds x13, x7, x13
 ; CHECK-SD-NEXT:    mul x6, x0, x6
-; CHECK-SD-NEXT:    adc x18, x7, x18
-; CHECK-SD-NEXT:    asr x7, x15, #63
-; CHECK-SD-NEXT:    eor x18, x18, x14
-; CHECK-SD-NEXT:    eor x13, x13, x14
-; CHECK-SD-NEXT:    orr x9, x9, x12
+; CHECK-SD-NEXT:    adc x14, x14, x18
+; CHECK-SD-NEXT:    asr x18, x15, #63
+; CHECK-SD-NEXT:    cmp x13, x16
+; CHECK-SD-NEXT:    ccmp x14, x16, #0, eq
 ; CHECK-SD-NEXT:    mul x8, x4, x8
-; CHECK-SD-NEXT:    eor x14, x21, x7
-; CHECK-SD-NEXT:    eor x17, x17, x7
-; CHECK-SD-NEXT:    orr x13, x13, x18
-; CHECK-SD-NEXT:    orr x12, x17, x14
-; CHECK-SD-NEXT:    cmp x13, #0
-; CHECK-SD-NEXT:    ldp x20, x19, [sp, #80] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    asr x13, x10, #63
+; CHECK-SD-NEXT:    csel x2, x21, x2, ne
+; CHECK-SD-NEXT:    csel x3, x11, x3, ne
+; CHECK-SD-NEXT:    cmp x17, x18
+; CHECK-SD-NEXT:    ccmp x20, x18, #0, eq
+; CHECK-SD-NEXT:    ldp x20, x19, [sp, #64] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    csel x1, x15, x1, ne
 ; CHECK-SD-NEXT:    csel x0, x6, x0, ne
-; CHECK-SD-NEXT:    csel x1, x11, x1, ne
-; CHECK-SD-NEXT:    cmp x12, #0
-; CHECK-SD-NEXT:    ldp x22, x21, [sp, #64] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    csel x2, x16, x2, ne
-; CHECK-SD-NEXT:    csel x3, x15, x3, ne
-; CHECK-SD-NEXT:    cmp x9, #0
+; CHECK-SD-NEXT:    cmp x9, x13
+; CHECK-SD-NEXT:    ldp x22, x21, [sp, #48] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    ccmp x12, x13, #0, eq
 ; CHECK-SD-NEXT:    csel x4, x8, x4, ne
 ; CHECK-SD-NEXT:    csel x5, x10, x5, ne
-; CHECK-SD-NEXT:    ldr x29, [sp], #96 // 8-byte Folded Reload
+; CHECK-SD-NEXT:    ldp x28, x27, [sp], #80 // 16-byte Folded Reload
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: smul_v3i128:
@@ -6039,14 +6027,14 @@ define <4 x i128> @umul_v4i128(<4 x i128> %a, <4 x i128> %b) {
 define <4 x i128> @smul_v4i128(<4 x i128> %a, <4 x i128> %b) {
 ; CHECK-SD-LABEL: smul_v4i128:
 ; CHECK-SD:       // %bb.0:
-; CHECK-SD-NEXT:    sub sp, sp, #128
-; CHECK-SD-NEXT:    stp x29, x30, [sp, #32] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    stp x28, x27, [sp, #48] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    stp x26, x25, [sp, #64] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    stp x24, x23, [sp, #80] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    stp x22, x21, [sp, #96] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    stp x20, x19, [sp, #112] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    .cfi_def_cfa_offset 128
+; CHECK-SD-NEXT:    sub sp, sp, #176
+; CHECK-SD-NEXT:    stp x29, x30, [sp, #80] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    stp x28, x27, [sp, #96] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    stp x26, x25, [sp, #112] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    stp x24, x23, [sp, #128] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    stp x22, x21, [sp, #144] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    stp x20, x19, [sp, #160] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    .cfi_def_cfa_offset 176
 ; CHECK-SD-NEXT:    .cfi_offset w19, -8
 ; CHECK-SD-NEXT:    .cfi_offset w20, -16
 ; CHECK-SD-NEXT:    .cfi_offset w21, -24
@@ -6059,142 +6047,141 @@ define <4 x i128> @smul_v4i128(<4 x i128> %a, <4 x i128> %b) {
 ; CHECK-SD-NEXT:    .cfi_offset w28, -80
 ; CHECK-SD-NEXT:    .cfi_offset w30, -88
 ; CHECK-SD-NEXT:    .cfi_offset w29, -96
-; CHECK-SD-NEXT:    ldp x19, x12, [sp, #168]
-; CHECK-SD-NEXT:    asr x10, x7, #63
-; CHECK-SD-NEXT:    asr x25, x3, #63
-; CHECK-SD-NEXT:    mul x18, x10, x12
-; CHECK-SD-NEXT:    ldr x10, [sp, #184]
-; CHECK-SD-NEXT:    asr x11, x10, #63
-; CHECK-SD-NEXT:    smulh x9, x5, x19
-; CHECK-SD-NEXT:    mul x15, x6, x11
-; CHECK-SD-NEXT:    ldp x26, x11, [sp, #152]
-; CHECK-SD-NEXT:    umulh x14, x6, x12
-; CHECK-SD-NEXT:    asr x28, x26, #63
-; CHECK-SD-NEXT:    umulh x8, x2, x26
-; CHECK-SD-NEXT:    umulh x21, x7, x12
-; CHECK-SD-NEXT:    mul x16, x6, x10
-; CHECK-SD-NEXT:    stp x8, x9, [sp, #8] // 16-byte Folded Spill
-; CHECK-SD-NEXT:    smulh x8, x3, x26
-; CHECK-SD-NEXT:    umulh x17, x6, x10
-; CHECK-SD-NEXT:    smulh x30, x7, x10
-; CHECK-SD-NEXT:    str x8, [sp, #24] // 8-byte Spill
-; CHECK-SD-NEXT:    mul x8, x7, x12
-; CHECK-SD-NEXT:    mul x20, x7, x10
-; CHECK-SD-NEXT:    asr x10, x5, #63
-; CHECK-SD-NEXT:    mul x24, x10, x11
-; CHECK-SD-NEXT:    asr x10, x19, #63
-; CHECK-SD-NEXT:    adds x8, x8, x14
-; CHECK-SD-NEXT:    umulh x9, x4, x11
-; CHECK-SD-NEXT:    adc x18, x21, x18
-; CHECK-SD-NEXT:    adds x8, x16, x8
-; CHECK-SD-NEXT:    adc x15, x17, x15
-; CHECK-SD-NEXT:    asr x17, x18, #63
-; CHECK-SD-NEXT:    str x8, [sp] // 8-byte Spill
-; CHECK-SD-NEXT:    mul x14, x5, x11
-; CHECK-SD-NEXT:    asr x21, x15, #63
-; CHECK-SD-NEXT:    adds x15, x18, x15
-; CHECK-SD-NEXT:    ldr x8, [sp, #16] // 8-byte Reload
-; CHECK-SD-NEXT:    mul x23, x4, x19
-; CHECK-SD-NEXT:    adc x17, x17, x21
-; CHECK-SD-NEXT:    adds x15, x20, x15
-; CHECK-SD-NEXT:    adc x17, x30, x17
-; CHECK-SD-NEXT:    ldr x20, [sp, #128]
-; CHECK-SD-NEXT:    umulh x13, x5, x11
-; CHECK-SD-NEXT:    adds x9, x14, x9
-; CHECK-SD-NEXT:    asr x14, x1, #63
-; CHECK-SD-NEXT:    umulh x27, x4, x19
-; CHECK-SD-NEXT:    mul x22, x4, x10
-; CHECK-SD-NEXT:    ldr x10, [sp, #144]
-; CHECK-SD-NEXT:    adc x13, x13, x24
-; CHECK-SD-NEXT:    adds x9, x23, x9
-; CHECK-SD-NEXT:    mul x19, x5, x19
-; CHECK-SD-NEXT:    asr x23, x13, #63
-; CHECK-SD-NEXT:    umulh x18, x2, x10
-; CHECK-SD-NEXT:    adc x22, x27, x22
-; CHECK-SD-NEXT:    mul x21, x3, x10
-; CHECK-SD-NEXT:    asr x24, x22, #63
-; CHECK-SD-NEXT:    adds x13, x13, x22
-; CHECK-SD-NEXT:    mul x25, x25, x10
-; CHECK-SD-NEXT:    adc x23, x23, x24
-; CHECK-SD-NEXT:    adds x13, x19, x13
-; CHECK-SD-NEXT:    adc x23, x8, x23
-; CHECK-SD-NEXT:    ldr x8, [sp, #8] // 8-byte Reload
-; CHECK-SD-NEXT:    ldr x19, [sp, #136]
-; CHECK-SD-NEXT:    mul x29, x2, x26
-; CHECK-SD-NEXT:    adds x18, x21, x18
-; CHECK-SD-NEXT:    umulh x16, x3, x10
-; CHECK-SD-NEXT:    mul x28, x2, x28
-; CHECK-SD-NEXT:    mul x26, x3, x26
-; CHECK-SD-NEXT:    adc x16, x16, x25
-; CHECK-SD-NEXT:    adds x18, x29, x18
-; CHECK-SD-NEXT:    asr x29, x19, #63
-; CHECK-SD-NEXT:    umulh x22, x0, x20
-; CHECK-SD-NEXT:    asr x25, x16, #63
-; CHECK-SD-NEXT:    adc x27, x8, x28
-; CHECK-SD-NEXT:    mul x24, x1, x20
-; CHECK-SD-NEXT:    asr x28, x27, #63
-; CHECK-SD-NEXT:    adds x16, x16, x27
-; CHECK-SD-NEXT:    ldr x27, [sp, #24] // 8-byte Reload
-; CHECK-SD-NEXT:    umulh x30, x1, x20
-; CHECK-SD-NEXT:    adc x25, x25, x28
-; CHECK-SD-NEXT:    adds x16, x26, x16
-; CHECK-SD-NEXT:    ldr x28, [sp] // 8-byte Reload
-; CHECK-SD-NEXT:    adc x25, x27, x25
-; CHECK-SD-NEXT:    mul x14, x14, x20
-; CHECK-SD-NEXT:    adds x22, x24, x22
-; CHECK-SD-NEXT:    asr x27, x28, #63
-; CHECK-SD-NEXT:    mul x8, x0, x19
-; CHECK-SD-NEXT:    eor x17, x17, x27
-; CHECK-SD-NEXT:    eor x15, x15, x27
-; CHECK-SD-NEXT:    umulh x21, x0, x19
-; CHECK-SD-NEXT:    orr x15, x15, x17
-; CHECK-SD-NEXT:    adc x14, x30, x14
-; CHECK-SD-NEXT:    mul x26, x0, x29
-; CHECK-SD-NEXT:    ldp x29, x30, [sp, #32] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    adds x8, x8, x22
-; CHECK-SD-NEXT:    asr x22, x9, #63
-; CHECK-SD-NEXT:    smulh x24, x1, x19
-; CHECK-SD-NEXT:    eor x17, x23, x22
-; CHECK-SD-NEXT:    asr x23, x18, #63
-; CHECK-SD-NEXT:    eor x13, x13, x22
-; CHECK-SD-NEXT:    mul x19, x1, x19
-; CHECK-SD-NEXT:    orr x13, x13, x17
-; CHECK-SD-NEXT:    adc x21, x21, x26
-; CHECK-SD-NEXT:    asr x26, x14, #63
-; CHECK-SD-NEXT:    eor x22, x25, x23
-; CHECK-SD-NEXT:    asr x27, x21, #63
-; CHECK-SD-NEXT:    adds x14, x14, x21
-; CHECK-SD-NEXT:    mul x20, x0, x20
-; CHECK-SD-NEXT:    eor x16, x16, x23
-; CHECK-SD-NEXT:    adc x21, x26, x27
-; CHECK-SD-NEXT:    mul x10, x2, x10
-; CHECK-SD-NEXT:    orr x16, x16, x22
-; CHECK-SD-NEXT:    adds x14, x19, x14
-; CHECK-SD-NEXT:    asr x19, x8, #63
-; CHECK-SD-NEXT:    adc x21, x24, x21
+; CHECK-SD-NEXT:    ldp x16, x10, [sp, #224]
+; CHECK-SD-NEXT:    asr x9, x7, #63
+; CHECK-SD-NEXT:    ldp x12, x17, [sp, #176]
+; CHECK-SD-NEXT:    asr x23, x5, #63
+; CHECK-SD-NEXT:    ldp x30, x29, [sp, #192]
+; CHECK-SD-NEXT:    asr x28, x3, #63
+; CHECK-SD-NEXT:    mul x8, x7, x10
+; CHECK-SD-NEXT:    mul x20, x9, x16
+; CHECK-SD-NEXT:    asr x9, x10, #63
+; CHECK-SD-NEXT:    asr x22, x29, #63
+; CHECK-SD-NEXT:    umulh x25, x6, x10
+; CHECK-SD-NEXT:    str x8, [sp, #72] // 8-byte Spill
+; CHECK-SD-NEXT:    mul x19, x6, x9
+; CHECK-SD-NEXT:    mul x18, x6, x10
+; CHECK-SD-NEXT:    smulh x9, x7, x10
+; CHECK-SD-NEXT:    asr x10, x1, #63
+; CHECK-SD-NEXT:    mul x11, x10, x12
+; CHECK-SD-NEXT:    asr x10, x17, #63
+; CHECK-SD-NEXT:    umulh x8, x0, x17
+; CHECK-SD-NEXT:    mul x21, x0, x17
+; CHECK-SD-NEXT:    umulh x14, x0, x12
+; CHECK-SD-NEXT:    stp x11, x8, [sp, #16] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    ldp x11, x24, [sp, #208]
+; CHECK-SD-NEXT:    mul x8, x0, x10
+; CHECK-SD-NEXT:    smulh x10, x1, x17
+; CHECK-SD-NEXT:    asr x26, x24, #63
+; CHECK-SD-NEXT:    mul x13, x1, x12
+; CHECK-SD-NEXT:    str x8, [sp, #8] // 8-byte Spill
+; CHECK-SD-NEXT:    mul x8, x1, x17
+; CHECK-SD-NEXT:    umulh x15, x1, x12
+; CHECK-SD-NEXT:    mul x23, x23, x11
+; CHECK-SD-NEXT:    stp x8, x9, [sp, #32] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    umulh x8, x4, x24
+; CHECK-SD-NEXT:    umulh x9, x6, x16
+; CHECK-SD-NEXT:    mul x27, x4, x24
+; CHECK-SD-NEXT:    stp x8, x10, [sp, #48] // 16-byte Folded Spill
+; CHECK-SD-NEXT:    smulh x8, x5, x24
+; CHECK-SD-NEXT:    umulh x10, x7, x16
+; CHECK-SD-NEXT:    mul x26, x4, x26
+; CHECK-SD-NEXT:    str x8, [sp, #64] // 8-byte Spill
+; CHECK-SD-NEXT:    mul x8, x7, x16
+; CHECK-SD-NEXT:    mul x24, x5, x24
+; CHECK-SD-NEXT:    mul x28, x28, x30
+; CHECK-SD-NEXT:    adds x8, x8, x9
+; CHECK-SD-NEXT:    adc x9, x10, x20
+; CHECK-SD-NEXT:    adds x17, x18, x8
+; CHECK-SD-NEXT:    ldr x8, [sp, #72] // 8-byte Reload
+; CHECK-SD-NEXT:    adc x18, x25, x19
+; CHECK-SD-NEXT:    asr x19, x9, #63
+; CHECK-SD-NEXT:    umulh x25, x4, x11
+; CHECK-SD-NEXT:    asr x20, x18, #63
+; CHECK-SD-NEXT:    adds x9, x9, x18
+; CHECK-SD-NEXT:    umulh x10, x5, x11
+; CHECK-SD-NEXT:    adc x18, x19, x20
+; CHECK-SD-NEXT:    adds x8, x8, x9
+; CHECK-SD-NEXT:    str x8, [sp, #72] // 8-byte Spill
+; CHECK-SD-NEXT:    ldr x8, [sp, #40] // 8-byte Reload
+; CHECK-SD-NEXT:    mul x19, x5, x11
+; CHECK-SD-NEXT:    adc x18, x8, x18
+; CHECK-SD-NEXT:    ldp x9, x8, [sp, #16] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    adds x13, x13, x14
+; CHECK-SD-NEXT:    mul x22, x2, x22
+; CHECK-SD-NEXT:    adc x14, x15, x9
+; CHECK-SD-NEXT:    ldr x9, [sp, #8] // 8-byte Reload
+; CHECK-SD-NEXT:    adds x13, x21, x13
+; CHECK-SD-NEXT:    asr x21, x14, #63
+; CHECK-SD-NEXT:    umulh x15, x3, x30
+; CHECK-SD-NEXT:    adc x20, x8, x9
+; CHECK-SD-NEXT:    asr x8, x20, #63
+; CHECK-SD-NEXT:    adds x14, x14, x20
+; CHECK-SD-NEXT:    ldr x20, [sp, #32] // 8-byte Reload
+; CHECK-SD-NEXT:    umulh x9, x2, x30
+; CHECK-SD-NEXT:    adc x8, x21, x8
+; CHECK-SD-NEXT:    ldr x21, [sp, #56] // 8-byte Reload
+; CHECK-SD-NEXT:    adds x14, x20, x14
+; CHECK-SD-NEXT:    mul x20, x3, x30
+; CHECK-SD-NEXT:    adc x8, x21, x8
+; CHECK-SD-NEXT:    adds x19, x19, x25
+; CHECK-SD-NEXT:    adc x10, x10, x23
+; CHECK-SD-NEXT:    ldr x23, [sp, #48] // 8-byte Reload
+; CHECK-SD-NEXT:    adds x19, x27, x19
+; CHECK-SD-NEXT:    mul x21, x2, x29
+; CHECK-SD-NEXT:    asr x25, x10, #63
+; CHECK-SD-NEXT:    adc x23, x23, x26
+; CHECK-SD-NEXT:    asr x26, x23, #63
+; CHECK-SD-NEXT:    umulh x27, x2, x29
+; CHECK-SD-NEXT:    adds x10, x10, x23
+; CHECK-SD-NEXT:    adc x23, x25, x26
+; CHECK-SD-NEXT:    ldr x25, [sp, #64] // 8-byte Reload
+; CHECK-SD-NEXT:    adds x10, x24, x10
+; CHECK-SD-NEXT:    mul x24, x3, x29
+; CHECK-SD-NEXT:    adc x23, x25, x23
+; CHECK-SD-NEXT:    adds x9, x20, x9
+; CHECK-SD-NEXT:    adc x15, x15, x28
+; CHECK-SD-NEXT:    adds x9, x21, x9
+; CHECK-SD-NEXT:    smulh x20, x3, x29
+; CHECK-SD-NEXT:    adc x21, x27, x22
+; CHECK-SD-NEXT:    asr x22, x15, #63
+; CHECK-SD-NEXT:    asr x25, x21, #63
+; CHECK-SD-NEXT:    mul x26, x2, x30
+; CHECK-SD-NEXT:    adds x15, x15, x21
+; CHECK-SD-NEXT:    asr x21, x9, #63
+; CHECK-SD-NEXT:    ldp x28, x27, [sp, #96] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    adc x22, x22, x25
+; CHECK-SD-NEXT:    adds x15, x24, x15
 ; CHECK-SD-NEXT:    mul x11, x4, x11
-; CHECK-SD-NEXT:    eor x21, x21, x19
-; CHECK-SD-NEXT:    eor x14, x14, x19
-; CHECK-SD-NEXT:    orr x14, x14, x21
-; CHECK-SD-NEXT:    mul x12, x6, x12
-; CHECK-SD-NEXT:    cmp x14, #0
-; CHECK-SD-NEXT:    ldp x22, x21, [sp, #96] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    csel x0, x20, x0, ne
-; CHECK-SD-NEXT:    csel x1, x8, x1, ne
-; CHECK-SD-NEXT:    cmp x16, #0
-; CHECK-SD-NEXT:    csel x2, x10, x2, ne
-; CHECK-SD-NEXT:    csel x3, x18, x3, ne
-; CHECK-SD-NEXT:    cmp x13, #0
+; CHECK-SD-NEXT:    adc x20, x20, x22
+; CHECK-SD-NEXT:    asr x22, x19, #63
+; CHECK-SD-NEXT:    cmp x15, x21
+; CHECK-SD-NEXT:    ccmp x20, x21, #0, eq
+; CHECK-SD-NEXT:    asr x15, x13, #63
+; CHECK-SD-NEXT:    mul x12, x0, x12
+; CHECK-SD-NEXT:    csel x3, x9, x3, ne
+; CHECK-SD-NEXT:    csel x2, x26, x2, ne
+; CHECK-SD-NEXT:    cmp x10, x22
+; CHECK-SD-NEXT:    ccmp x23, x22, #0, eq
+; CHECK-SD-NEXT:    mul x10, x6, x16
+; CHECK-SD-NEXT:    asr x9, x17, #63
 ; CHECK-SD-NEXT:    csel x4, x11, x4, ne
-; CHECK-SD-NEXT:    csel x5, x9, x5, ne
-; CHECK-SD-NEXT:    cmp x15, #0
-; CHECK-SD-NEXT:    csel x7, x28, x7, ne
-; CHECK-SD-NEXT:    ldp x20, x19, [sp, #112] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    ldp x24, x23, [sp, #80] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    csel x6, x12, x6, ne
-; CHECK-SD-NEXT:    ldp x26, x25, [sp, #64] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    ldp x28, x27, [sp, #48] // 16-byte Folded Reload
-; CHECK-SD-NEXT:    add sp, sp, #128
+; CHECK-SD-NEXT:    csel x5, x19, x5, ne
+; CHECK-SD-NEXT:    cmp x14, x15
+; CHECK-SD-NEXT:    ccmp x8, x15, #0, eq
+; CHECK-SD-NEXT:    ldr x8, [sp, #72] // 8-byte Reload
+; CHECK-SD-NEXT:    csel x1, x13, x1, ne
+; CHECK-SD-NEXT:    csel x0, x12, x0, ne
+; CHECK-SD-NEXT:    cmp x8, x9
+; CHECK-SD-NEXT:    ldp x20, x19, [sp, #160] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    ldp x22, x21, [sp, #144] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    ccmp x18, x9, #0, eq
+; CHECK-SD-NEXT:    ldp x24, x23, [sp, #128] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    csel x6, x10, x6, ne
+; CHECK-SD-NEXT:    ldp x26, x25, [sp, #112] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    csel x7, x17, x7, ne
+; CHECK-SD-NEXT:    ldp x29, x30, [sp, #80] // 16-byte Folded Reload
+; CHECK-SD-NEXT:    add sp, sp, #176
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: smul_v4i128:

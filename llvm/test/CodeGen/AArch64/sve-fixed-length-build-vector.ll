@@ -350,19 +350,28 @@ define double @build_vector_scalars_v4f64(double %a, double %b, double %c, doubl
 define void @build_vector_scalars_v4i64(i64 %a, i64 %b, i64 %c, i64 %d, ptr %p) #0 #1 {
 ; VBITS_GE_256-LABEL: build_vector_scalars_v4i64:
 ; VBITS_GE_256:       // %bb.0:
-; VBITS_GE_256-NEXT:    fmov d0, x2
-; VBITS_GE_256-NEXT:    fmov d1, x0
+; VBITS_GE_256-NEXT:    mov w8, #1 // =0x1
+; VBITS_GE_256-NEXT:    index z0.d, #0, #1
+; VBITS_GE_256-NEXT:    ptrue p0.d
+; VBITS_GE_256-NEXT:    mov z1.d, x8
+; VBITS_GE_256-NEXT:    mov w8, #2 // =0x2
+; VBITS_GE_256-NEXT:    mov z2.d, x8
+; VBITS_GE_256-NEXT:    mov w8, #3 // =0x3
+; VBITS_GE_256-NEXT:    cmpeq p1.d, p0/z, z0.d, z1.d
+; VBITS_GE_256-NEXT:    mov z1.d, x0
+; VBITS_GE_256-NEXT:    cmpeq p2.d, p0/z, z0.d, z2.d
+; VBITS_GE_256-NEXT:    mov z2.d, x8
+; VBITS_GE_256-NEXT:    mov z1.d, p1/m, x1
+; VBITS_GE_256-NEXT:    cmpeq p1.d, p0/z, z0.d, z2.d
 ; VBITS_GE_256-NEXT:    index z2.d, #3, #-1
-; VBITS_GE_256-NEXT:    ptrue p0.d, vl2
-; VBITS_GE_256-NEXT:    ptrue p1.d, vl4
-; VBITS_GE_256-NEXT:    mov v0.d[1], x3
-; VBITS_GE_256-NEXT:    mov v1.d[1], x1
-; VBITS_GE_256-NEXT:    splice z1.d, p0, z1.d, z0.d
-; VBITS_GE_256-NEXT:    ld1d { z0.d }, p1/z, [x4]
+; VBITS_GE_256-NEXT:    ptrue p0.d, vl4
+; VBITS_GE_256-NEXT:    mov z1.d, p2/m, x2
+; VBITS_GE_256-NEXT:    ld1d { z0.d }, p0/z, [x4]
+; VBITS_GE_256-NEXT:    mov z1.d, p1/m, x3
 ; VBITS_GE_256-NEXT:    add z1.d, z1.d, z0.d
 ; VBITS_GE_256-NEXT:    tbl z1.d, { z1.d }, z2.d
-; VBITS_GE_256-NEXT:    mul z0.d, p1/m, z0.d, z1.d
-; VBITS_GE_256-NEXT:    st1d { z0.d }, p1, [x4]
+; VBITS_GE_256-NEXT:    mul z0.d, p0/m, z0.d, z1.d
+; VBITS_GE_256-NEXT:    st1d { z0.d }, p0, [x4]
 ; VBITS_GE_256-NEXT:    ret
   %v0 = insertelement <4 x i64> poison, i64 %a, i64 0
   %v1 = insertelement <4 x i64> %v0, i64 %b, i64 1
@@ -379,16 +388,25 @@ define void @build_vector_scalars_v4i64(i64 %a, i64 %b, i64 %c, i64 %d, ptr %p) 
 define void @build_vector_scalars_v4ptr(ptr %a, ptr %b, ptr %c, ptr %d, ptr %p) #0 #1 {
 ; VBITS_GE_256-LABEL: build_vector_scalars_v4ptr:
 ; VBITS_GE_256:       // %bb.0:
-; VBITS_GE_256-NEXT:    fmov d0, x2
-; VBITS_GE_256-NEXT:    fmov d1, x0
-; VBITS_GE_256-NEXT:    ptrue p0.d, vl4
-; VBITS_GE_256-NEXT:    ptrue p1.d, vl2
-; VBITS_GE_256-NEXT:    ld1d { z2.d }, p0/z, [x4]
-; VBITS_GE_256-NEXT:    mov v0.d[1], x3
-; VBITS_GE_256-NEXT:    mov v1.d[1], x1
-; VBITS_GE_256-NEXT:    splice z1.d, p1, z1.d, z0.d
-; VBITS_GE_256-NEXT:    cmpne p1.d, p0/z, z2.d, #0
-; VBITS_GE_256-NEXT:    st1d { z2.d }, p1, [z1.d]
+; VBITS_GE_256-NEXT:    mov w8, #1 // =0x1
+; VBITS_GE_256-NEXT:    index z0.d, #0, #1
+; VBITS_GE_256-NEXT:    ptrue p0.d
+; VBITS_GE_256-NEXT:    mov z1.d, x8
+; VBITS_GE_256-NEXT:    mov w8, #2 // =0x2
+; VBITS_GE_256-NEXT:    mov z2.d, x8
+; VBITS_GE_256-NEXT:    mov w8, #3 // =0x3
+; VBITS_GE_256-NEXT:    cmpeq p1.d, p0/z, z0.d, z1.d
+; VBITS_GE_256-NEXT:    mov z1.d, x0
+; VBITS_GE_256-NEXT:    cmpeq p2.d, p0/z, z0.d, z2.d
+; VBITS_GE_256-NEXT:    mov z2.d, x8
+; VBITS_GE_256-NEXT:    mov z1.d, p1/m, x1
+; VBITS_GE_256-NEXT:    cmpeq p3.d, p0/z, z0.d, z2.d
+; VBITS_GE_256-NEXT:    ptrue p1.d, vl4
+; VBITS_GE_256-NEXT:    ld1d { z0.d }, p1/z, [x4]
+; VBITS_GE_256-NEXT:    mov z1.d, p2/m, x2
+; VBITS_GE_256-NEXT:    cmpne p0.d, p1/z, z0.d, #0
+; VBITS_GE_256-NEXT:    mov z1.d, p3/m, x3
+; VBITS_GE_256-NEXT:    st1d { z0.d }, p0, [z1.d]
 ; VBITS_GE_256-NEXT:    ret
   %v0 = insertelement <4 x ptr> poison, ptr %a, i64 0
   %v1 = insertelement <4 x ptr> %v0, ptr %b, i64 1
@@ -476,15 +494,22 @@ define float @build_vector_v16f32_legalized_to_512bits(float %a, ptr %p) #0 #2 {
 define void @wide_build_vector_streaming(i64 %a, i64 %b, i64 %c, i64 %d, ptr %p) "aarch64_pstate_sm_compatible" #0 #1 {
 ; VBITS_GE_256-LABEL: wide_build_vector_streaming:
 ; VBITS_GE_256:       // %bb.0:
-; VBITS_GE_256-NEXT:    fmov d0, x3
-; VBITS_GE_256-NEXT:    fmov d1, x2
-; VBITS_GE_256-NEXT:    fmov d2, x1
-; VBITS_GE_256-NEXT:    fmov d3, x0
-; VBITS_GE_256-NEXT:    ptrue p0.d, vl2
-; VBITS_GE_256-NEXT:    zip1 z0.d, z1.d, z0.d
-; VBITS_GE_256-NEXT:    zip1 z1.d, z3.d, z2.d
-; VBITS_GE_256-NEXT:    splice z1.d, p0, z1.d, z0.d
+; VBITS_GE_256-NEXT:    mov w8, #1 // =0x1
+; VBITS_GE_256-NEXT:    index z0.d, #0, #1
+; VBITS_GE_256-NEXT:    ptrue p0.d
+; VBITS_GE_256-NEXT:    mov z1.d, x8
+; VBITS_GE_256-NEXT:    mov w8, #2 // =0x2
+; VBITS_GE_256-NEXT:    mov z2.d, x8
+; VBITS_GE_256-NEXT:    mov w8, #3 // =0x3
+; VBITS_GE_256-NEXT:    cmpeq p1.d, p0/z, z0.d, z1.d
+; VBITS_GE_256-NEXT:    mov z1.d, x0
+; VBITS_GE_256-NEXT:    cmpeq p2.d, p0/z, z0.d, z2.d
+; VBITS_GE_256-NEXT:    mov z2.d, x8
+; VBITS_GE_256-NEXT:    mov z1.d, p1/m, x1
+; VBITS_GE_256-NEXT:    cmpeq p1.d, p0/z, z0.d, z2.d
 ; VBITS_GE_256-NEXT:    ptrue p0.d, vl4
+; VBITS_GE_256-NEXT:    mov z1.d, p2/m, x2
+; VBITS_GE_256-NEXT:    mov z1.d, p1/m, x3
 ; VBITS_GE_256-NEXT:    st1d { z1.d }, p0, [x4]
 ; VBITS_GE_256-NEXT:    ret
   %v0 = insertelement <4 x i64> poison, i64 %a, i64 0

@@ -337,7 +337,7 @@ define i64 @weighted_logical_or3_nested_br(i64 %gas, ptr %m, i64 %n) nounwind {
 ; CHECK-NEXT:  .LBB16_2: # %select.end
 ; CHECK-NEXT:    cmpq 16(%rsi), %rax
 ; CHECK-NEXT:    seta %r8b
-; CHECK-NEXT:    testb %r9b, %r9b
+; CHECK-NEXT:    testb $1, %r9b
 ; CHECK-NEXT:    jne .LBB16_4
 ; CHECK-NEXT:  # %bb.3: # %select.false2
 ; CHECK-NEXT:    movl %r8d, %ecx

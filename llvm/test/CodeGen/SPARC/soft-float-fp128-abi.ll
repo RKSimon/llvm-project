@@ -297,22 +297,22 @@ define void @add(ptr %p, ptr %q) {
 ; HARD-NEXT:    .cfi_register %o7, %i7
 ; HARD-NEXT:    ldd [%i0+8], %f0
 ; HARD-NEXT:    ldd [%i0], %f2
-; HARD-NEXT:    ldd [%i1], %f4
-; HARD-NEXT:    ldd [%i1+8], %f6
+; HARD-NEXT:    ldd [%i1+8], %f4
+; HARD-NEXT:    ldd [%i1], %f6
 ; HARD-NEXT:    std %f0, [%fp+-24]
 ; HARD-NEXT:    std %f2, [%fp+-32]
-; HARD-NEXT:    std %f4, [%fp+-48]
-; HARD-NEXT:    std %f6, [%fp+-40]
+; HARD-NEXT:    std %f4, [%fp+-40]
+; HARD-NEXT:    std %f6, [%fp+-48]
 ; HARD-NEXT:    add %fp, -16, %i1
 ; HARD-NEXT:    add %fp, -32, %o0
 ; HARD-NEXT:    add %fp, -48, %o1
 ; HARD-NEXT:    call _Q_add
 ; HARD-NEXT:    st %i1, [%sp+64]
 ; HARD-NEXT:    unimp 16
-; HARD-NEXT:    ldd [%fp+-16], %f0
-; HARD-NEXT:    ldd [%fp+-8], %f2
-; HARD-NEXT:    std %f0, [%i0]
-; HARD-NEXT:    std %f2, [%i0+8]
+; HARD-NEXT:    ldd [%fp+-8], %f0
+; HARD-NEXT:    ldd [%fp+-16], %f2
+; HARD-NEXT:    std %f0, [%i0+8]
+; HARD-NEXT:    std %f2, [%i0]
 ; HARD-NEXT:    ret
 ; HARD-NEXT:    restore
   %a = load fp128, ptr %p
@@ -365,10 +365,10 @@ define void @sqrt(ptr %p) {
 ; HARD-NEXT:    call _Q_sqrt
 ; HARD-NEXT:    st %i1, [%sp+64]
 ; HARD-NEXT:    unimp 16
-; HARD-NEXT:    ldd [%fp+-16], %f0
-; HARD-NEXT:    ldd [%fp+-8], %f2
-; HARD-NEXT:    std %f0, [%i0]
-; HARD-NEXT:    std %f2, [%i0+8]
+; HARD-NEXT:    ldd [%fp+-8], %f0
+; HARD-NEXT:    ldd [%fp+-16], %f2
+; HARD-NEXT:    std %f0, [%i0+8]
+; HARD-NEXT:    std %f2, [%i0]
 ; HARD-NEXT:    ret
 ; HARD-NEXT:    restore
   %a = load fp128, ptr %p
@@ -506,12 +506,12 @@ define i32 @cmp(ptr %p, ptr %q) {
 ; HARD-NEXT:    .cfi_register %o7, %i7
 ; HARD-NEXT:    ldd [%i0+8], %f0
 ; HARD-NEXT:    ldd [%i0], %f2
-; HARD-NEXT:    ldd [%i1], %f4
-; HARD-NEXT:    ldd [%i1+8], %f6
+; HARD-NEXT:    ldd [%i1+8], %f4
+; HARD-NEXT:    ldd [%i1], %f6
 ; HARD-NEXT:    std %f0, [%fp+-8]
 ; HARD-NEXT:    std %f2, [%fp+-16]
-; HARD-NEXT:    std %f4, [%fp+-32]
-; HARD-NEXT:    std %f6, [%fp+-24]
+; HARD-NEXT:    std %f4, [%fp+-24]
+; HARD-NEXT:    std %f6, [%fp+-32]
 ; HARD-NEXT:    add %fp, -16, %o0
 ; HARD-NEXT:    call _Q_flt
 ; HARD-NEXT:    add %fp, -32, %o1
@@ -572,12 +572,12 @@ define i32 @cmp_strict(ptr %p, ptr %q) strictfp {
 ; HARD-NEXT:    .cfi_register %o7, %i7
 ; HARD-NEXT:    ldd [%i0+8], %f0
 ; HARD-NEXT:    ldd [%i0], %f2
-; HARD-NEXT:    ldd [%i1], %f4
-; HARD-NEXT:    ldd [%i1+8], %f6
+; HARD-NEXT:    ldd [%i1+8], %f4
+; HARD-NEXT:    ldd [%i1], %f6
 ; HARD-NEXT:    std %f0, [%fp+-8]
 ; HARD-NEXT:    std %f2, [%fp+-16]
-; HARD-NEXT:    std %f4, [%fp+-32]
-; HARD-NEXT:    std %f6, [%fp+-24]
+; HARD-NEXT:    std %f4, [%fp+-24]
+; HARD-NEXT:    std %f6, [%fp+-32]
 ; HARD-NEXT:    add %fp, -16, %o0
 ; HARD-NEXT:    call _Q_cmp
 ; HARD-NEXT:    add %fp, -32, %o1
@@ -635,12 +635,12 @@ define i32 @cmps_strict(ptr %p, ptr %q) strictfp {
 ; HARD-NEXT:    .cfi_register %o7, %i7
 ; HARD-NEXT:    ldd [%i0+8], %f0
 ; HARD-NEXT:    ldd [%i0], %f2
-; HARD-NEXT:    ldd [%i1], %f4
-; HARD-NEXT:    ldd [%i1+8], %f6
+; HARD-NEXT:    ldd [%i1+8], %f4
+; HARD-NEXT:    ldd [%i1], %f6
 ; HARD-NEXT:    std %f0, [%fp+-8]
 ; HARD-NEXT:    std %f2, [%fp+-16]
-; HARD-NEXT:    std %f4, [%fp+-32]
-; HARD-NEXT:    std %f6, [%fp+-24]
+; HARD-NEXT:    std %f4, [%fp+-24]
+; HARD-NEXT:    std %f6, [%fp+-32]
 ; HARD-NEXT:    add %fp, -16, %o0
 ; HARD-NEXT:    call _Q_flt
 ; HARD-NEXT:    add %fp, -32, %o1

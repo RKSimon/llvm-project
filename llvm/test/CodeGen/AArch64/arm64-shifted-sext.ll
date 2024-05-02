@@ -420,8 +420,9 @@ entry:
 define i64 @sign_extend_inreg_isdef32(i64) {
 ; CHECK-SD-LABEL: sign_extend_inreg_isdef32:
 ; CHECK-SD:       ; %bb.0:
-; CHECK-SD-NEXT:    sbfx x8, x0, #32, #16
-; CHECK-SD-NEXT:    mov w0, w8
+; CHECK-SD-NEXT:    lsr x8, x0, #16
+; CHECK-SD-NEXT:    and w8, w8, #0xffff0000
+; CHECK-SD-NEXT:    asr w0, w8, #16
 ; CHECK-SD-NEXT:    ret
 ;
 ; CHECK-GI-LABEL: sign_extend_inreg_isdef32:

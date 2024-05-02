@@ -14,15 +14,15 @@ define i32 @test1(i1 %a, i32 %c) nounwind  {
 ;
 ; CHECK-CRB-LABEL: test1:
 ; CHECK-CRB:       # %bb.0:
-; CHECK-CRB-NEXT:    clrldi 3, 3, 63
-; CHECK-CRB-NEXT:    neg 3, 3
+; CHECK-CRB-NEXT:    sldi 3, 3, 63
+; CHECK-CRB-NEXT:    sradi 3, 3, 63
 ; CHECK-CRB-NEXT:    and 3, 3, 4
 ; CHECK-CRB-NEXT:    blr
 ;
 ; CHECK-NO-ISEL-LABEL: test1:
 ; CHECK-NO-ISEL:       # %bb.0:
-; CHECK-NO-ISEL-NEXT:    clrldi 3, 3, 63
-; CHECK-NO-ISEL-NEXT:    neg 3, 3
+; CHECK-NO-ISEL-NEXT:    sldi 3, 3, 63
+; CHECK-NO-ISEL-NEXT:    sradi 3, 3, 63
 ; CHECK-NO-ISEL-NEXT:    and 3, 3, 4
 ; CHECK-NO-ISEL-NEXT:    blr
   %x = select i1 %a, i32 %c, i32 0

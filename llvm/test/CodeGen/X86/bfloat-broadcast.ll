@@ -256,6 +256,7 @@ define void @splat_v16bf16_broadcast_load(ptr %p, <8 x bfloat> %other, ptr %dst1
 ; SSE-NEXT:    movq %rax, %rcx
 ; SSE-NEXT:    movq %rax, %r8
 ; SSE-NEXT:    movzwl (%rdi), %edi
+; SSE-NEXT:    movw %di, 30(%rsi)
 ; SSE-NEXT:    movw %di, 28(%rsi)
 ; SSE-NEXT:    movw %di, 26(%rsi)
 ; SSE-NEXT:    movw %di, 24(%rsi)
@@ -263,7 +264,6 @@ define void @splat_v16bf16_broadcast_load(ptr %p, <8 x bfloat> %other, ptr %dst1
 ; SSE-NEXT:    movw %di, 20(%rsi)
 ; SSE-NEXT:    movw %di, 18(%rsi)
 ; SSE-NEXT:    movw %di, 16(%rsi)
-; SSE-NEXT:    movw %di, 30(%rsi)
 ; SSE-NEXT:    movw %ax, 8(%rdx)
 ; SSE-NEXT:    movw %ax, (%rdx)
 ; SSE-NEXT:    # kill: def $eax killed $eax killed $rax
@@ -370,24 +370,14 @@ define void @rebroadcast_v8i32_from_v8bf16(ptr %src, ptr %dst1, ptr %dst2) nounw
 ; SSE-NEXT:    movdqa %xmm0, (%rdx)
 ; SSE-NEXT:    retq
 ;
-; AVX2-LABEL: rebroadcast_v8i32_from_v8bf16:
-; AVX2:       # %bb.0:
-; AVX2-NEXT:    vmovdqa (%rdi), %xmm0
-; AVX2-NEXT:    vpbroadcastw %xmm0, %xmm0
-; AVX2-NEXT:    vmovdqa %xmm0, (%rsi)
-; AVX2-NEXT:    vpbroadcastd %xmm0, %ymm0
-; AVX2-NEXT:    vmovdqa %ymm0, (%rdx)
-; AVX2-NEXT:    vzeroupper
-; AVX2-NEXT:    retq
-;
-; V16BF16-LABEL: rebroadcast_v8i32_from_v8bf16:
-; V16BF16:       # %bb.0:
-; V16BF16-NEXT:    vmovdqa (%rdi), %xmm0
-; V16BF16-NEXT:    vpbroadcastw %xmm0, %ymm0
-; V16BF16-NEXT:    vmovdqa %xmm0, (%rsi)
-; V16BF16-NEXT:    vmovdqa %ymm0, (%rdx)
-; V16BF16-NEXT:    vzeroupper
-; V16BF16-NEXT:    retq
+; AVX-LABEL: rebroadcast_v8i32_from_v8bf16:
+; AVX:       # %bb.0:
+; AVX-NEXT:    vmovdqa (%rdi), %xmm0
+; AVX-NEXT:    vpbroadcastw %xmm0, %ymm0
+; AVX-NEXT:    vmovdqa %xmm0, (%rsi)
+; AVX-NEXT:    vmovdqa %ymm0, (%rdx)
+; AVX-NEXT:    vzeroupper
+; AVX-NEXT:    retq
   %v = load volatile <8 x bfloat>, ptr %src
   %s8 = shufflevector <8 x bfloat> %v, <8 x bfloat> poison, <8 x i32> zeroinitializer
   store <8 x bfloat> %s8, ptr %dst1
@@ -401,9 +391,10 @@ define <4 x bfloat> @splat_fptrunc_v4bf16(float %x) nounwind {
 ; SSE-LABEL: splat_fptrunc_v4bf16:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    movd %xmm0, %eax
+; SSE-NEXT:    xorl %ecx, %ecx
 ; SSE-NEXT:    btl $16, %eax
-; SSE-NEXT:    movl %eax, %ecx
 ; SSE-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; SSE-NEXT:    addl %eax, %ecx
 ; SSE-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; SSE-NEXT:    ucomiss %xmm0, %xmm0
 ; SSE-NEXT:    cmovnpl %ecx, %eax
@@ -415,9 +406,10 @@ define <4 x bfloat> @splat_fptrunc_v4bf16(float %x) nounwind {
 ; AVX2-LABEL: splat_fptrunc_v4bf16:
 ; AVX2:       # %bb.0:
 ; AVX2-NEXT:    vmovd %xmm0, %eax
+; AVX2-NEXT:    xorl %ecx, %ecx
 ; AVX2-NEXT:    btl $16, %eax
-; AVX2-NEXT:    movl %eax, %ecx
 ; AVX2-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; AVX2-NEXT:    addl %eax, %ecx
 ; AVX2-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; AVX2-NEXT:    vucomiss %xmm0, %xmm0
 ; AVX2-NEXT:    cmovnpl %ecx, %eax
@@ -459,9 +451,10 @@ define <4 x bfloat> @splat_fptrunc_v4bf16(float %x) nounwind {
 ; AVX512BW-LABEL: splat_fptrunc_v4bf16:
 ; AVX512BW:       # %bb.0:
 ; AVX512BW-NEXT:    vmovd %xmm0, %eax
+; AVX512BW-NEXT:    xorl %ecx, %ecx
 ; AVX512BW-NEXT:    btl $16, %eax
-; AVX512BW-NEXT:    movl %eax, %ecx
 ; AVX512BW-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; AVX512BW-NEXT:    addl %eax, %ecx
 ; AVX512BW-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; AVX512BW-NEXT:    vucomiss %xmm0, %xmm0
 ; AVX512BW-NEXT:    cmovnpl %ecx, %eax
@@ -473,9 +466,10 @@ define <4 x bfloat> @splat_fptrunc_v4bf16(float %x) nounwind {
 ; AVX512VL-LABEL: splat_fptrunc_v4bf16:
 ; AVX512VL:       # %bb.0:
 ; AVX512VL-NEXT:    vmovd %xmm0, %eax
+; AVX512VL-NEXT:    xorl %ecx, %ecx
 ; AVX512VL-NEXT:    btl $16, %eax
-; AVX512VL-NEXT:    movl %eax, %ecx
 ; AVX512VL-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; AVX512VL-NEXT:    addl %eax, %ecx
 ; AVX512VL-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; AVX512VL-NEXT:    vucomiss %xmm0, %xmm0
 ; AVX512VL-NEXT:    cmovnpl %ecx, %eax
@@ -492,28 +486,31 @@ define <8 x bfloat> @splat_fptrunc_v8bf16(float %x) nounwind {
 ; SSE-LABEL: splat_fptrunc_v8bf16:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    movd %xmm0, %eax
+; SSE-NEXT:    xorl %ecx, %ecx
 ; SSE-NEXT:    btl $16, %eax
-; SSE-NEXT:    movl %eax, %ecx
 ; SSE-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; SSE-NEXT:    addl %eax, %ecx
 ; SSE-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; SSE-NEXT:    ucomiss %xmm0, %xmm0
 ; SSE-NEXT:    cmovnpl %ecx, %eax
 ; SSE-NEXT:    movl %eax, %ecx
 ; SSE-NEXT:    shrl $16, %ecx
-; SSE-NEXT:    shldl $16, %eax, %ecx
-; SSE-NEXT:    movq %rcx, %rax
-; SSE-NEXT:    shlq $32, %rax
-; SSE-NEXT:    orq %rcx, %rax
-; SSE-NEXT:    movq %rax, %xmm0
+; SSE-NEXT:    andl $-65536, %eax # imm = 0xFFFF0000
+; SSE-NEXT:    orl %ecx, %eax
+; SSE-NEXT:    movq %rax, %rcx
+; SSE-NEXT:    shlq $32, %rcx
+; SSE-NEXT:    orq %rax, %rcx
+; SSE-NEXT:    movq %rcx, %xmm0
 ; SSE-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[0,1,0,1]
 ; SSE-NEXT:    retq
 ;
 ; AVX2-LABEL: splat_fptrunc_v8bf16:
 ; AVX2:       # %bb.0:
 ; AVX2-NEXT:    vmovd %xmm0, %eax
+; AVX2-NEXT:    xorl %ecx, %ecx
 ; AVX2-NEXT:    btl $16, %eax
-; AVX2-NEXT:    movl %eax, %ecx
 ; AVX2-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; AVX2-NEXT:    addl %eax, %ecx
 ; AVX2-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; AVX2-NEXT:    vucomiss %xmm0, %xmm0
 ; AVX2-NEXT:    cmovnpl %ecx, %eax
@@ -531,9 +528,10 @@ define <8 x bfloat> @splat_fptrunc_v8bf16(float %x) nounwind {
 ; AVX512BW-LABEL: splat_fptrunc_v8bf16:
 ; AVX512BW:       # %bb.0:
 ; AVX512BW-NEXT:    vmovd %xmm0, %eax
+; AVX512BW-NEXT:    xorl %ecx, %ecx
 ; AVX512BW-NEXT:    btl $16, %eax
-; AVX512BW-NEXT:    movl %eax, %ecx
 ; AVX512BW-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; AVX512BW-NEXT:    addl %eax, %ecx
 ; AVX512BW-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; AVX512BW-NEXT:    vucomiss %xmm0, %xmm0
 ; AVX512BW-NEXT:    cmovnpl %ecx, %eax
@@ -545,9 +543,10 @@ define <8 x bfloat> @splat_fptrunc_v8bf16(float %x) nounwind {
 ; AVX512VL-LABEL: splat_fptrunc_v8bf16:
 ; AVX512VL:       # %bb.0:
 ; AVX512VL-NEXT:    vmovd %xmm0, %eax
+; AVX512VL-NEXT:    xorl %ecx, %ecx
 ; AVX512VL-NEXT:    btl $16, %eax
-; AVX512VL-NEXT:    movl %eax, %ecx
 ; AVX512VL-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; AVX512VL-NEXT:    addl %eax, %ecx
 ; AVX512VL-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; AVX512VL-NEXT:    vucomiss %xmm0, %xmm0
 ; AVX512VL-NEXT:    cmovnpl %ecx, %eax
@@ -564,19 +563,21 @@ define <16 x bfloat> @splat_fptrunc_v16bf16(float %x) nounwind {
 ; SSE-LABEL: splat_fptrunc_v16bf16:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    movd %xmm0, %eax
+; SSE-NEXT:    xorl %ecx, %ecx
 ; SSE-NEXT:    btl $16, %eax
-; SSE-NEXT:    movl %eax, %ecx
 ; SSE-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; SSE-NEXT:    addl %eax, %ecx
 ; SSE-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; SSE-NEXT:    ucomiss %xmm0, %xmm0
 ; SSE-NEXT:    cmovnpl %ecx, %eax
 ; SSE-NEXT:    movl %eax, %ecx
 ; SSE-NEXT:    shrl $16, %ecx
-; SSE-NEXT:    shldl $16, %eax, %ecx
-; SSE-NEXT:    movq %rcx, %rax
-; SSE-NEXT:    shlq $32, %rax
-; SSE-NEXT:    orq %rcx, %rax
-; SSE-NEXT:    movq %rax, %xmm0
+; SSE-NEXT:    andl $-65536, %eax # imm = 0xFFFF0000
+; SSE-NEXT:    orl %ecx, %eax
+; SSE-NEXT:    movq %rax, %rcx
+; SSE-NEXT:    shlq $32, %rcx
+; SSE-NEXT:    orq %rax, %rcx
+; SSE-NEXT:    movq %rcx, %xmm0
 ; SSE-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[0,1,0,1]
 ; SSE-NEXT:    movdqa %xmm0, %xmm1
 ; SSE-NEXT:    retq
@@ -584,9 +585,10 @@ define <16 x bfloat> @splat_fptrunc_v16bf16(float %x) nounwind {
 ; AVX2-LABEL: splat_fptrunc_v16bf16:
 ; AVX2:       # %bb.0:
 ; AVX2-NEXT:    vmovd %xmm0, %eax
+; AVX2-NEXT:    xorl %ecx, %ecx
 ; AVX2-NEXT:    btl $16, %eax
-; AVX2-NEXT:    movl %eax, %ecx
 ; AVX2-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; AVX2-NEXT:    addl %eax, %ecx
 ; AVX2-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; AVX2-NEXT:    vucomiss %xmm0, %xmm0
 ; AVX2-NEXT:    cmovnpl %ecx, %eax
@@ -631,9 +633,10 @@ define <16 x bfloat> @splat_fptrunc_v16bf16(float %x) nounwind {
 ; AVX512BW-LABEL: splat_fptrunc_v16bf16:
 ; AVX512BW:       # %bb.0:
 ; AVX512BW-NEXT:    vmovd %xmm0, %eax
+; AVX512BW-NEXT:    xorl %ecx, %ecx
 ; AVX512BW-NEXT:    btl $16, %eax
-; AVX512BW-NEXT:    movl %eax, %ecx
 ; AVX512BW-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; AVX512BW-NEXT:    addl %eax, %ecx
 ; AVX512BW-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; AVX512BW-NEXT:    vucomiss %xmm0, %xmm0
 ; AVX512BW-NEXT:    cmovnpl %ecx, %eax
@@ -645,9 +648,10 @@ define <16 x bfloat> @splat_fptrunc_v16bf16(float %x) nounwind {
 ; AVX512VL-LABEL: splat_fptrunc_v16bf16:
 ; AVX512VL:       # %bb.0:
 ; AVX512VL-NEXT:    vmovd %xmm0, %eax
+; AVX512VL-NEXT:    xorl %ecx, %ecx
 ; AVX512VL-NEXT:    btl $16, %eax
-; AVX512VL-NEXT:    movl %eax, %ecx
 ; AVX512VL-NEXT:    adcl $32767, %ecx # imm = 0x7FFF
+; AVX512VL-NEXT:    addl %eax, %ecx
 ; AVX512VL-NEXT:    orl $4194304, %eax # imm = 0x400000
 ; AVX512VL-NEXT:    vucomiss %xmm0, %xmm0
 ; AVX512VL-NEXT:    cmovnpl %ecx, %eax

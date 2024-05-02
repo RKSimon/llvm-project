@@ -85,11 +85,14 @@ define <4 x half> @build_v4f16(half %a, half %b, half %c, half %d) nounwind {
 ; MIPS64-LABEL: build_v4f16:
 ; MIPS64:       # %bb.0:
 ; MIPS64-NEXT:    daddiu $sp, $sp, -16
-; MIPS64-NEXT:    sh $7, 6($sp)
-; MIPS64-NEXT:    sh $6, 4($sp)
-; MIPS64-NEXT:    sh $5, 2($sp)
-; MIPS64-NEXT:    sh $4, 0($sp)
-; MIPS64-NEXT:    ld.d $w0, 0($sp)
+; MIPS64-NEXT:    sd $4, 0($sp)
+; MIPS64-NEXT:    sll $1, $5, 0
+; MIPS64-NEXT:    ld.h $w0, 0($sp)
+; MIPS64-NEXT:    insert.h $w0[1], $1
+; MIPS64-NEXT:    sll $1, $6, 0
+; MIPS64-NEXT:    insert.h $w0[2], $1
+; MIPS64-NEXT:    sll $1, $7, 0
+; MIPS64-NEXT:    insert.h $w0[3], $1
 ; MIPS64-NEXT:    copy_s.d $2, $w0[0]
 ; MIPS64-NEXT:    jr $ra
 ; MIPS64-NEXT:    daddiu $sp, $sp, 16
@@ -109,9 +112,9 @@ define <2 x half> @build_v2f16(half %a, half %b) nounwind {
 ; MIPS32-NEXT:    move $fp, $sp
 ; MIPS32-NEXT:    addiu $1, $zero, -16
 ; MIPS32-NEXT:    and $sp, $sp, $1
-; MIPS32-NEXT:    sh $6, 2($sp)
-; MIPS32-NEXT:    sh $5, 0($sp)
-; MIPS32-NEXT:    ld.w $w0, 0($sp)
+; MIPS32-NEXT:    sw $5, 0($sp)
+; MIPS32-NEXT:    ld.h $w0, 0($sp)
+; MIPS32-NEXT:    insert.h $w0[1], $6
 ; MIPS32-NEXT:    copy_s.w $1, $w0[0]
 ; MIPS32-NEXT:    sw $1, 0($4)
 ; MIPS32-NEXT:    move $sp, $fp
